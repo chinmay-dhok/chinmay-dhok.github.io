@@ -18,7 +18,7 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 - `gemini-spark.html` & `sparks/` — Gemini Spark personal AI workflow library and individual workflow pages
 - `cover-letter.html` — Interactive cover letter page
 - `parents.html` — Standalone family guide page
-- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v7`)
+- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v8`)
 - `manifest.json` & `icons/` — PWA web manifest, app icons, and screenshots
 - `Chinmay_Dhok_Resume_2026.pdf` & `Chinmay_Dhok_Cover_Letter.pdf` — Current PDF documents
 - `archived/` — Previous classic resume PDFs
