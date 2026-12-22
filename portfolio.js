@@ -168,41 +168,55 @@
     }
 
     // ----------------------------------------------------------------------
-    // 5. Interactive Zero-Trust Architecture Orbit + Pointer Parallax
+    // 5. Interactive 4-Pillar Security Architecture Orbit + Pointer Parallax
     // ----------------------------------------------------------------------
     const orbitData = {
-        identity: {
-            title: 'Identity & PAM',
-            tag: 'SC-300 / Entra ID',
-            desc: 'Least-privilege GCP PAM entitlements as code, Conditional Access policies, and Global Admin governance for 1,500+ user environments.'
+        cloud: {
+            title: 'Cloud Security',
+            tag: 'GCP · Azure · AWS',
+            color: 'var(--c-cloud)',
+            desc: 'Zero-Trust IAM & GCP PAM as Terraform code, UBLA/PAP bucket hardening, Tailscale replacing legacy VPNs, and 42 critical SCC findings resolved.',
+            chips: ['Terraform IaC', 'Zero Trust', 'Tailscale']
         },
-        zerotrust: {
-            title: 'Zero-Trust Network',
-            tag: 'Tailscale / UBLA',
-            desc: 'Replaced legacy VPNs with encrypted Tailscale mesh access, enforced UBLA & PAP on GCS buckets, and hardened DMARC/BIMI email auth.'
+        appsec: {
+            title: 'Application Security',
+            tag: 'Web · Mobile · API',
+            color: 'var(--c-app)',
+            desc: 'Offensive VAPT across web, mobile, and ad-tech platforms, CVSS risk re-rating, OWASP Top 10 remediation, and BIMI/DMARC p=reject defense.',
+            chips: ['Burp Suite', 'OWASP', 'CVSS Triage']
         },
-        terraform: {
-            title: 'Terraform & IaC',
-            tag: 'Immutable Infra',
-            desc: 'Version-controlled multi-cloud infrastructure across GCP, Azure, and AWS with CI/CD security checks and semantic version pinning.'
+        codesec: {
+            title: 'Code & Supply Chain',
+            tag: '524+ Repos Audited',
+            color: 'var(--c-code)',
+            desc: 'Org-wide repository auditing confirming zero active IOCs, CVE patching across 42 repos, strict semantic version pinning, and CI/CD dashboards.',
+            chips: ['GitHub Actions', 'SCA Pinning', 'CI/CD Gates']
         },
         grc: {
             title: 'GRC & Compliance',
-            tag: 'ISO 27001 / SOC 2',
-            desc: 'Led ISO 27001:2022 Stage-2 surveillance (zero major NCs), clean SOC 2 Type II audits, GDPR/CCPA reviews, and 54 modernized policies.'
+            tag: 'ISO 27001 · SOC 2',
+            color: 'var(--c-grc)',
+            desc: 'Led ISO 27001:2022 Stage-2 surveillance (zero major NCs), clean SOC 2 Type II lifecycle, GDPR/CCPA/DPDPA reviews, and 54 modernized policies.',
+            chips: ['ISO 27001', 'SOC 2 Type II', 'TPRM / DPIA']
         },
-        aisecops: {
-            title: 'AI SecOps & Supply Chain',
-            tag: '524+ Repos Audited',
-            desc: 'Automated org-wide repository auditing, AI-assisted VAPT triage across web/mobile/ad-tech, and LLM-powered TPRM questionnaire engines.'
+        aisec: {
+            title: 'AI SecOps Multiplier',
+            tag: 'Gemini · Claude · RAG',
+            color: 'var(--c-ai)',
+            desc: 'LLM knowledge base auto-answering vendor TPRM forms, AI-assisted VAPT replication & triage, and DevFlowBot human-in-the-loop PR automation.',
+            chips: ['LLM TPRM', 'Auto-Triage', 'DevFlowBot']
         }
     };
 
     const orbitNodes = document.querySelectorAll('.orbit-node');
     const orbitSpokes = document.querySelectorAll('.orbit-spoke');
+    const orbitPillBtns = document.querySelectorAll('.orbit-pill-btn');
+    const orbitReadout = document.getElementById('orbit-readout');
+    const orbitConsole = document.getElementById('orbit-console');
     const readoutTitle = document.getElementById('orbit-readout-title');
     const readoutTag = document.getElementById('orbit-readout-tag');
     const readoutDesc = document.getElementById('orbit-readout-desc');
+    const readoutChips = document.getElementById('orbit-readout-chips');
 
     const activateOrbitNode = (key) => {
         const info = orbitData[key];
@@ -216,10 +230,24 @@
         orbitSpokes.forEach((spoke) => {
             spoke.classList.toggle('is-active', spoke.dataset.spoke === key);
         });
+        orbitPillBtns.forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.orbitBtn === key);
+        });
 
+        if (orbitConsole) orbitConsole.style.setProperty('--active-pillar', info.color);
+        if (orbitReadout) orbitReadout.style.setProperty('--active-pillar', info.color);
         if (readoutTitle) readoutTitle.textContent = info.title;
         if (readoutTag) readoutTag.textContent = info.tag;
         if (readoutDesc) readoutDesc.textContent = info.desc;
+        if (readoutChips) {
+            const chipNodes = info.chips.map((label) => {
+                const span = document.createElement('span');
+                span.className = 'orbit-chip';
+                span.textContent = label;
+                return span;
+            });
+            readoutChips.replaceChildren(...chipNodes);
+        }
     };
 
     orbitNodes.forEach((node) => {
@@ -232,6 +260,10 @@
                 activateOrbitNode(key);
             }
         });
+    });
+
+    orbitPillBtns.forEach((btn) => {
+        btn.addEventListener('click', () => activateOrbitNode(btn.dataset.orbitBtn));
     });
 
     // Subtle pointer parallax on the orbit stage
