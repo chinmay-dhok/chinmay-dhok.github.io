@@ -1732,15 +1732,15 @@ footer {
    Scroll Reveal
    ========================================================================== */
 .reveal {
-    opacity: 0;
-    transform: translateY(24px);
+    opacity: 1;
+    transform: none;
     transition: opacity var(--t-slow) var(--ease-effects),
                 transform var(--t-slow) var(--ease-spatial);
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+.js-ready .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(24px);
 }
 
 /* ==========================================================================
@@ -1826,13 +1826,18 @@ footer {
         align-items: flex-start;
         gap: 0.75rem;
         transform: translateX(100%);
-        transition: transform var(--t-med) var(--ease-spatial);
+        visibility: hidden;
+        transition: transform var(--t-med) var(--ease-spatial),
+                    visibility 0s linear var(--t-med);
         z-index: 999;
         box-shadow: var(--shadow-lg);
     }
 
     .nav-links.open {
         transform: translateX(0);
+        visibility: visible;
+        transition: transform var(--t-med) var(--ease-spatial),
+                    visibility 0s linear 0s;
     }
 
     .nav-item {

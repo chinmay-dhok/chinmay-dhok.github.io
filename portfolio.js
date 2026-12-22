@@ -6,6 +6,8 @@
 (() => {
     'use strict';
 
+    document.documentElement.classList.add('js-ready');
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
@@ -95,17 +97,22 @@
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const navLinks = document.getElementById('nav-links');
     const navOverlay = document.getElementById('nav-overlay');
+    const desktopMedia = window.matchMedia('(min-width: 821px)');
 
     const setMobileNav = (open) => {
         if (!mobileMenuBtn || !navLinks || !navOverlay) return;
-        navLinks.classList.toggle('open', open);
-        navOverlay.classList.toggle('active', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        const isDesktop = desktopMedia.matches;
+        const shouldOpen = Boolean(open && !isDesktop);
+        navLinks.classList.toggle('open', shouldOpen);
+        navOverlay.classList.toggle('active', shouldOpen);
+        document.body.style.overflow = shouldOpen ? 'hidden' : '';
+        navLinks.inert = isDesktop ? false : !shouldOpen;
+        mobileMenuBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', shouldOpen ? 'Close navigation menu' : 'Open navigation menu');
     };
 
     if (mobileMenuBtn && navLinks && navOverlay) {
+        setMobileNav(false);
         mobileMenuBtn.addEventListener('click', () => {
             setMobileNav(!navLinks.classList.contains('open'));
         });
@@ -119,6 +126,7 @@
                 mobileMenuBtn.focus();
             }
         });
+        desktopMedia.addEventListener('change', () => setMobileNav(false));
     }
 
     // ----------------------------------------------------------------------
