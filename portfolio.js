@@ -763,26 +763,33 @@
     // 15. PWA Install Prompt & Service Worker Registration
     // ----------------------------------------------------------------------
     let deferredPrompt = null;
-    const installBtn = document.getElementById('install-btn');
+    const installBtns = [
+        document.getElementById('install-btn'),
+        document.getElementById('drawer-install-btn')
+    ].filter(Boolean);
+
+    const setInstallVisible = (show) => {
+        installBtns.forEach((b) => b.classList.toggle('show', show));
+    };
 
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        if (installBtn) installBtn.classList.add('show');
+        setInstallVisible(true);
     });
 
-    if (installBtn) {
-        installBtn.addEventListener('click', async () => {
+    installBtns.forEach((btn) => {
+        btn.addEventListener('click', async () => {
             if (!deferredPrompt) return;
             deferredPrompt.prompt();
             await deferredPrompt.userChoice;
             deferredPrompt = null;
-            installBtn.classList.remove('show');
+            setInstallVisible(false);
         });
-    }
+    });
 
     window.addEventListener('appinstalled', () => {
-        if (installBtn) installBtn.classList.remove('show');
+        setInstallVisible(false);
         deferredPrompt = null;
     });
 

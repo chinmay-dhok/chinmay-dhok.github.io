@@ -66,8 +66,10 @@
     --blur: blur(22px);
     --blur-sm: blur(14px);
 
-    /* Typography */
-    --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    /* Typography — Bespoke Editorial Pairing */
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Motion */
@@ -2439,4 +2441,271 @@ footer {
     .marquee-track { animation: none; }
     .radar-sweep { display: none; }
     .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   v9 Editorial Wordmark Logo, Learning-Inspired Accents & Mobile Polish
+   ========================================================================== */
+.brand-monogram {
+    flex-shrink: 0;
+    filter: drop-shadow(0 6px 14px rgba(66, 133, 244, 0.28));
+    transition: transform var(--t-med) var(--ease-spring);
+}
+
+.nav-brand:hover .brand-monogram {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.brand-wordmark,
+.footer-wordmark {
+    display: inline-grid;
+    grid-template-columns: auto auto auto;
+    align-items: baseline;
+    justify-content: start;
+    line-height: 1;
+    column-gap: 1px;
+    row-gap: 3px;
+    width: fit-content;
+}
+
+.wm-first {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text);
+}
+
+.wm-dot {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #34A853;
+    line-height: 0.7;
+}
+
+.wm-last {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.32rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--primary);
+}
+
+.wm-sub {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-top: 1px;
+    white-space: nowrap;
+}
+
+.footer-wordmark {
+    margin-bottom: 0.75rem;
+}
+
+.footer-wordmark .wm-first { font-size: 1.3rem; }
+.footer-wordmark .wm-last  { font-size: 1.52rem; }
+
+/* Hero Avatar + Learning-Inspired Geometric Cluster */
+.hero-identity-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0.15rem 0 0.85rem;
+}
+
+.hero-avatar-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    padding: 2.5px;
+    background: linear-gradient(135deg, #4285F4, #34A853, #FBBC04, #EA4335);
+    box-shadow: 0 10px 24px rgba(66, 133, 244, 0.25);
+    flex-shrink: 0;
+}
+
+.hero-avatar-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 15.5px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-geo-cluster {
+    height: 40px;
+    width: auto;
+    filter: drop-shadow(0 6px 14px rgba(66, 133, 244, 0.18));
+}
+
+/* Sculpted Editorial Hero Wordmark */
+.hero h1.hero-wordmark {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.22em;
+    background: none;
+    -webkit-text-fill-color: initial;
+    animation: none;
+    padding-bottom: 0.16em;
+    margin: 0 0 0.55rem;
+    font-size: clamp(2.8rem, 6.2vw, 5.1rem);
+    line-height: 0.98;
+}
+
+.hw-solid {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    color: var(--text);
+}
+
+.hw-editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    letter-spacing: -0.015em;
+    background: linear-gradient(115deg, #93c5fd 0%, #c4b5fd 52%, #f9a8d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hw-editorial {
+    background: linear-gradient(115deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hw-underline {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 310px;
+    height: 12px;
+    pointer-events: none;
+}
+
+.hero-headline {
+    font-family: var(--font-sans);
+    font-weight: 500;
+}
+
+.serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.24em;
+    color: #93c5fd;
+    letter-spacing: 0;
+}
+
+.serif-accent.accent-alt {
+    color: #6ee7b7;
+}
+
+[data-theme="light"] .serif-accent { color: #1d4ed8; }
+[data-theme="light"] .serif-accent.accent-alt { color: #047857; }
+
+/* Section Titles: Bricolage Grotesque + Instrument Serif Accent */
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.038em;
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: var(--text);
+    animation: none;
+}
+
+.title-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.15em;
+    letter-spacing: -0.01em;
+    background: var(--grad-title);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.06em;
+}
+
+.bento-value,
+.project-card h3,
+.doc-card h3,
+.timeline-role,
+.orbit-core-label {
+    font-family: var(--font-display);
+}
+
+/* Learning-Academy-Inspired Crisp Color Top Stripes on Bento Cards */
+.bento-card:nth-child(1) { border-top: 3px solid #34A853; }
+.bento-card:nth-child(2) { border-top: 3px solid #4285F4; }
+.bento-card:nth-child(3) { border-top: 3px solid #C58AF9; }
+.bento-card:nth-child(4) { border-top: 3px solid #FBBC04; }
+.bento-card:nth-child(5) { border-top: 3px solid #EA4335; }
+
+/* Keep Install button inside drawer cleanly on mobile */
+.drawer-install-btn {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.drawer-install-btn.show {
+    display: inline-flex;
+}
+
+@media (max-width: 860px) {
+    #install-btn.show {
+        display: none;
+    }
+    .navbar-inner { gap: 0.5rem; }
+    .nav-brand { gap: 0.48rem; min-width: 0; flex-shrink: 1; }
+    .brand-monogram { width: 32px; height: 32px; }
+    .nav-actions { gap: 0.36rem; }
+    .nav-actions .icon-btn,
+    .nav-actions .cmd-trigger { width: 36px; height: 36px; padding: 0; }
+    .wm-first { font-size: 1rem; }
+    .wm-last  { font-size: 1.18rem; }
+    .wm-sub   { font-size: 0.52rem; letter-spacing: 0.1em; }
+}
+
+@media (max-width: 420px) {
+    .wm-sub { display: none; }
+}
+
+/* Balanced 5×2 grid for the 10-icon STACK strip on mobile (ZERO orphans!) */
+@media (max-width: 640px) {
+    .hero-brand-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.5rem;
+        justify-items: center;
+    }
+    .hero-brand-label {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin-bottom: 0.1rem;
+    }
+    .hero-brand-icon {
+        width: 100%;
+        max-width: 56px;
+        height: 36px;
+    }
+    .hero h1.hero-wordmark {
+        font-size: clamp(2.55rem, 11vw, 3.2rem);
+    }
 }

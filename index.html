@@ -23,10 +23,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#07090f" id="meta-theme-color">
 
-    <!-- Fonts: Outfit + Material Symbols Rounded + JetBrains Mono -->
+    <!-- Fonts: Bricolage Grotesque + Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
 
     <!-- Icons / PWA -->
@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <link rel="stylesheet" href="portfolio.css?v=8">
+    <link rel="stylesheet" href="portfolio.css?v=9">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,6 +72,10 @@
             <a href="#experience" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">timeline</span>Experience</a>
             <a href="#certifications" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">workspace_premium</span>Certifications</a>
             <a href="#documents" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">description</span>Documents</a>
+            <button id="drawer-install-btn" class="btn btn-secondary drawer-install-btn" type="button">
+                <span class="material-symbols-rounded" aria-hidden="true">install_mobile</span>
+                Install App
+            </button>
             <a href="strategic-playbook.html" class="btn btn-primary drawer-cta">
                 <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
                 Strategic Playbook
@@ -82,9 +86,29 @@
     <!-- Header -->
     <header class="navbar" id="navbar">
         <div class="container navbar-inner">
-            <a href="#hero" class="nav-brand">
-                <span class="brand-avatar"><img src="main_profile.jpg?v=2" alt="Chinmay Dhok" width="32" height="32"></span>
-                <span>Chinmay Dhok</span>
+            <a href="#hero" class="nav-brand" aria-label="Chinmay Dhok — Home">
+                <svg class="brand-monogram" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#cdBgGrad)"/>
+                    <path d="M20 7.5 30 11.8v8.4c0 6.2-4.2 11.2-10 12.6-5.8-1.4-10-6.4-10-12.6v-8.4L20 7.5Z" fill="rgba(11,15,24,0.82)" stroke="url(#cdRimGrad)" stroke-width="1.6"/>
+                    <text x="20" y="24.2" fill="#F8FAFC" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="800" letter-spacing="-0.6" text-anchor="middle">CD</text>
+                    <circle cx="32.5" cy="9.5" r="3.4" fill="#34A853" stroke="#0b0f18" stroke-width="1.6"/>
+                    <defs>
+                        <linearGradient id="cdBgGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#4285F4"/>
+                            <stop offset="45%" stop-color="#A78BFA"/>
+                            <stop offset="100%" stop-color="#EA4335"/>
+                        </linearGradient>
+                        <linearGradient id="cdRimGrad" x1="10" y1="7" x2="30" y2="33">
+                            <stop offset="0%" stop-color="#A8C7FA"/>
+                            <stop offset="55%" stop-color="#34A853"/>
+                            <stop offset="100%" stop-color="#FBBC04"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="brand-wordmark">
+                    <span class="wm-first">chinmay</span><span class="wm-dot" aria-hidden="true">.</span><span class="wm-last">dhok</span>
+                    <span class="wm-sub">SEC · CLOUD · GRC</span>
+                </span>
             </a>
 
             <nav class="nav-desktop" aria-label="Primary">
@@ -144,9 +168,31 @@
                         <span class="pulse-dot" aria-hidden="true"></span>
                         <span>Cloud · App · Code · GRC Security</span>
                     </p>
-                    <h1>Chinmay Dhok</h1>
+                    <div class="hero-identity-row">
+                        <span class="hero-avatar-ring">
+                            <img src="main_profile.jpg?v=2" alt="Chinmay Dhok" width="54" height="54">
+                        </span>
+                        <svg class="hero-geo-cluster" width="118" height="44" viewBox="0 0 118 44" fill="none" aria-hidden="true">
+                            <polygon points="8,36 22,10 34,36" fill="#FBBC04"/>
+                            <circle cx="48" cy="24" r="14" fill="#4285F4" fill-opacity="0.95"/>
+                            <path d="M64 34 A12 12 0 0 1 88 34 Z" fill="#34A853"/>
+                            <path d="M68 20 A10 10 0 0 1 88 20 Z" fill="#34A853" fill-opacity="0.72"/>
+                            <g transform="translate(90, 8)">
+                                <path d="M13 0 C14.5 8 18 11.5 26 13 C18 14.5 14.5 18 13 26 C11.5 18 8 14.5 0 13 C8 11.5 11.5 8 13 0 Z" fill="#C58AF9"/>
+                                <circle cx="13" cy="13" r="3" fill="#EA4335"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <h1 class="hero-wordmark">
+                        <span class="hw-solid">Chinmay</span>
+                        <span class="hw-editorial">Dhok</span>
+                        <svg class="hw-underline" viewBox="0 0 280 14" fill="none" aria-hidden="true">
+                            <path d="M4 10 C68 2, 165 1, 276 8" stroke="url(#hwGrad)" stroke-width="3.5" stroke-linecap="round"/>
+                            <defs><linearGradient id="hwGrad" x1="0" y1="0" x2="280" y2="0"><stop offset="0%" stop-color="#4285F4"/><stop offset="35%" stop-color="#34A853"/><stop offset="70%" stop-color="#FBBC04"/><stop offset="100%" stop-color="#EA4335"/></linearGradient></defs>
+                        </svg>
+                    </h1>
                     <p class="hero-headline">
-                        Securing the full stack — from <span class="accent-word">cloud infrastructure</span> to <span class="accent-word">code &amp; audits</span>.
+                        Securing the full stack — from <em class="serif-accent">cloud infrastructure</em> to <em class="serif-accent accent-alt">code &amp; audits.</em>
                     </p>
                     <p class="hero-summary">
                         Senior Information Security Analyst with <strong>6+ years</strong> operating across <strong>Cloud Security</strong>, <strong>AppSec / VAPT</strong>, <strong>Code &amp; Supply Chain Security</strong>, and <strong>GRC &amp; Compliance</strong> — shipping faster defenses with AI automation.
@@ -347,7 +393,7 @@
             <div class="container">
                 <header class="section-header reveal">
                     <p class="section-kicker">Measured Impact</p>
-                    <h2 class="section-title">Proof Over Buzzwords</h2>
+                    <h2 class="section-title">Proof over <em class="title-serif">buzzwords.</em></h2>
                     <p class="section-desc">
                         Quantified outcomes across production cloud hardening, code supply chain audits, enterprise migrations, and compliance delivery.
                     </p>
@@ -474,7 +520,7 @@
             <div class="container">
                 <header class="section-header reveal">
                     <p class="section-kicker">4-Pillar Security Architecture</p>
-                    <h2 class="section-title">Cloud, App, Code &amp; GRC</h2>
+                    <h2 class="section-title">Cloud, App, Code <em class="title-serif">&amp; GRC.</em></h2>
                     <p class="section-desc">
                         Switch between pillars to inspect real deliverables, tooling, and control blueprints from production environments.
                     </p>
@@ -668,7 +714,7 @@
             <div class="container">
                 <header class="section-header reveal">
                     <p class="section-kicker">Selected Work</p>
-                    <h2 class="section-title">Featured Projects</h2>
+                    <h2 class="section-title">Featured <em class="title-serif">projects.</em></h2>
                     <p class="section-desc">
                         Live interactive platforms, open-source tooling, and clearly labeled methodology case studies.
                     </p>
@@ -695,22 +741,22 @@
                             <svg viewBox="0 0 380 86" fill="none">
                                 <rect x="8" y="12" width="80" height="62" rx="10" fill="rgba(96,165,250,0.16)" stroke="#60a5fa" stroke-width="1.3"/>
                                 <text x="48" y="38" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">PHASE 0</text>
-                                <text x="48" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="10" text-anchor="middle">Git &amp; Code</text>
+                                <text x="48" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Git &amp; Code</text>
                                 <path d="M88 43 H104" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3 3"/>
 
                                 <rect x="104" y="12" width="80" height="62" rx="10" fill="rgba(244,114,182,0.16)" stroke="#f472b6" stroke-width="1.3"/>
                                 <text x="144" y="38" fill="#f9a8d4" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">TRACK 1–2</text>
-                                <text x="144" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="10" text-anchor="middle">App &amp; Code</text>
+                                <text x="144" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">App &amp; Code</text>
                                 <path d="M184 43 H200" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3 3"/>
 
                                 <rect x="200" y="12" width="80" height="62" rx="10" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="1.3"/>
                                 <text x="240" y="38" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">TRACK 3</text>
-                                <text x="240" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="10" text-anchor="middle">GRC / SOC 2</text>
+                                <text x="240" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">GRC / SOC 2</text>
                                 <path d="M280 43 H296" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
 
                                 <rect x="296" y="12" width="76" height="62" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.3"/>
                                 <text x="334" y="38" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">WEEK 12</text>
-                                <text x="334" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="10" text-anchor="middle">Capstone</text>
+                                <text x="334" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Capstone</text>
                             </svg>
                         </div>
                         <div class="project-head">
@@ -742,19 +788,19 @@
                             <svg viewBox="0 0 380 86" fill="none">
                                 <rect x="10" y="18" width="90" height="50" rx="10" fill="rgba(217,119,6,0.18)" stroke="#f59e0b" stroke-width="1.3"/>
                                 <text x="55" y="39" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">BRONZE</text>
-                                <text x="55" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="9.5" text-anchor="middle">Raw Claims</text>
+                                <text x="55" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">Raw Claims</text>
 
                                 <path d="M100 43 H118 L113 38 M118 43 L113 48" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
 
                                 <rect x="120" y="18" width="90" height="50" rx="10" fill="rgba(148,163,184,0.18)" stroke="#cbd5e1" stroke-width="1.3"/>
                                 <text x="165" y="39" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">SILVER</text>
-                                <text x="165" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="9.5" text-anchor="middle">PySpark DQ</text>
+                                <text x="165" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">PySpark DQ</text>
 
                                 <path d="M210 43 H228 L223 38 M228 43 L223 48" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
 
                                 <rect x="230" y="18" width="84" height="50" rx="10" fill="rgba(250,204,21,0.18)" stroke="#eab308" stroke-width="1.3"/>
                                 <text x="272" y="39" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">GOLD</text>
-                                <text x="272" y="54" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="9.5" text-anchor="middle">Risk Marts</text>
+                                <text x="272" y="54" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">Risk Marts</text>
 
                                 <path d="M314 43 H328" stroke="#34d399" stroke-width="1.5"/>
                                 <rect x="328" y="24" width="44" height="38" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.3"/>
@@ -978,15 +1024,15 @@
                             <svg viewBox="0 0 380 80" fill="none">
                                 <rect x="10" y="16" width="82" height="48" rx="10" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="1.2"/>
                                 <text x="51" y="36" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">ISO / SOC2</text>
-                                <text x="51" y="51" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="9" text-anchor="middle">Controls</text>
+                                <text x="51" y="51" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">Controls</text>
                                 <path d="M94 40 H128" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="3 3"/>
                                 <rect x="130" y="16" width="110" height="48" rx="10" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" stroke-width="1.2"/>
                                 <text x="185" y="36" fill="#c4b5fd" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">LLM RAG KB</text>
-                                <text x="185" y="51" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="9" text-anchor="middle">54 Policies</text>
+                                <text x="185" y="51" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">54 Policies</text>
                                 <path d="M242 40 H276" stroke="#34d399" stroke-width="1.6"/>
                                 <rect x="278" y="16" width="92" height="48" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.2"/>
                                 <text x="324" y="36" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">TPRM / DPIA</text>
-                                <text x="324" y="51" fill="#cbd5e1" font-family="Outfit, sans-serif" font-size="9" text-anchor="middle">Auto-Answer</text>
+                                <text x="324" y="51" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9" text-anchor="middle">Auto-Answer</text>
                             </svg>
                         </div>
                         <div class="project-head">
@@ -1054,7 +1100,7 @@
             <div class="container">
                 <header class="section-header reveal">
                     <p class="section-kicker">Career Journey</p>
-                    <h2 class="section-title">From Systems to Full-Stack Security</h2>
+                    <h2 class="section-title">From systems to <em class="title-serif">full-stack security.</em></h2>
                     <p class="section-desc">
                         Progressive ownership across infrastructure engineering, cloud governance, offensive testing, and compliance leadership.
                     </p>
@@ -1117,7 +1163,7 @@
             <div class="container">
                 <header class="section-header reveal">
                     <p class="section-kicker">Verified Credentials</p>
-                    <h2 class="section-title">Microsoft Certifications</h2>
+                    <h2 class="section-title">Microsoft <em class="title-serif">certifications.</em></h2>
                     <p class="section-desc">
                         7 active Microsoft cloud, identity, networking, and security credentials — expand any row to inspect coverage.
                     </p>
@@ -1250,7 +1296,7 @@
             <div class="container">
                 <header class="section-header reveal">
                     <p class="section-kicker">Downloads &amp; Briefings</p>
-                    <h2 class="section-title">Documents Hub</h2>
+                    <h2 class="section-title">Documents <em class="title-serif">hub.</em></h2>
                     <p class="section-desc">
                         Up-to-date resume formats and cover letter ready for hiring teams and technical leaders.
                     </p>
@@ -1319,7 +1365,10 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3>Chinmay Dhok</h3>
+                    <div class="footer-wordmark">
+                        <span class="wm-first">chinmay</span><span class="wm-dot" aria-hidden="true">.</span><span class="wm-last">dhok</span>
+                        <span class="wm-sub">SEC · CLOUD · GRC</span>
+                    </div>
                     <p>Senior Information Security Analyst covering Cloud Security, Application Security, Code &amp; Supply Chain Security, and GRC &amp; Compliance.</p>
                 </div>
 
@@ -1357,6 +1406,6 @@
         </div>
     </footer>
 
-    <script src="portfolio.js?v=8" defer></script>
+    <script src="portfolio.js?v=9" defer></script>
 </body>
 </html>
