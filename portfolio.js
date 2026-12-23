@@ -39,7 +39,7 @@
         document.documentElement.setAttribute('data-theme', valid);
         document.body.setAttribute('data-theme', valid);
         if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', valid === 'dark' ? '#07090f' : '#f5f7fc');
+            metaThemeColor.setAttribute('content', valid === 'dark' ? '#131314' : '#ffffff');
         }
         if (themeToggle) {
             themeToggle.setAttribute('aria-pressed', valid === 'light' ? 'true' : 'false');

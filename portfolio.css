@@ -2709,3 +2709,317 @@ footer {
         font-size: clamp(2.55rem, 11vw, 3.2rem);
     }
 }
+
+/* ==========================================================================
+   v10 Official Google Material 3 Refinement (Google Sans + Clean Hierarchy)
+   Calm, high-legibility dark (#131314) & light (#ffffff) Google Site aesthetic
+   ========================================================================== */
+:root {
+    --bg: #131314;
+    --bg-elevated: #1e1f20;
+    --bg-panel: rgba(30, 31, 32, 0.86);
+    --bg-panel-solid: #1e1f20;
+    --bg-panel-hover: #282a2c;
+    --bg-glass-subtle: rgba(255, 255, 255, 0.05);
+
+    --text: #e3e3e3;
+    --text-secondary: #c4c7c5;
+    --text-muted: #8e918f;
+
+    --primary: #a8c7fa;
+    --primary-bright: #8ab4f8;
+    --primary-glow: rgba(168, 199, 250, 0.22);
+
+    --border: rgba(255, 255, 255, 0.12);
+    --border-hover: rgba(168, 199, 250, 0.45);
+    --border-strong: rgba(168, 199, 250, 0.65);
+
+    --grad-cta: #a8c7fa;
+    --cta-ink: #062e6f;
+
+    --font-display: 'Google Sans', 'Google Sans Flex', 'Roboto', system-ui, sans-serif;
+    --font-sans: 'Google Sans', 'Google Sans Flex', 'Roboto', system-ui, sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --c-cloud: #8ab4f8;
+    --c-app: #f28b82;
+    --c-code: #81c995;
+    --c-grc: #fdd663;
+    --c-ai: #c58af9;
+}
+
+[data-theme="light"] {
+    --bg: #ffffff;
+    --bg-elevated: #f8f9fa;
+    --bg-panel: #f8f9fa;
+    --bg-panel-solid: #ffffff;
+    --bg-panel-hover: #f0f4f9;
+    --bg-glass-subtle: rgba(60, 64, 67, 0.06);
+
+    --text: #1f1f1f;
+    --text-secondary: #444746;
+    --text-muted: #5f6368;
+
+    --primary: #0b57d0;
+    --primary-bright: #1a73e8;
+    --primary-glow: rgba(11, 87, 208, 0.16);
+
+    --border: #dadce0;
+    --border-hover: #a8c7fa;
+    --border-strong: #0b57d0;
+
+    --grad-cta: #0b57d0;
+    --cta-ink: #ffffff;
+}
+
+/* Soften background glow & dot noise for authentic Google calm */
+.aura { opacity: 0.24; }
+[data-theme="light"] .aura { opacity: 0.10; }
+.backdrop-grid { opacity: 0.22; }
+#security-field { opacity: 0.34; }
+[data-theme="light"] #security-field { opacity: 0.16; }
+
+/* Official Google Header Lockup */
+.navbar.scrolled {
+    background: rgba(19, 19, 20, 0.88);
+    border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .navbar.scrolled {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.nav-brand-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.nav-brand-text {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.nav-desktop {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0;
+    gap: 0.15rem;
+}
+
+.nav-item {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.nav-item.active {
+    background: rgba(168, 199, 250, 0.14);
+    color: var(--primary);
+}
+
+[data-theme="light"] .nav-item.active {
+    background: #d3e3fd;
+    color: #041e49;
+}
+
+.btn-nav-playbook {
+    background: var(--primary);
+    color: var(--cta-ink);
+    box-shadow: none;
+    font-weight: 500;
+    padding: 0 1.15rem;
+}
+
+.btn-nav-playbook:hover {
+    box-shadow: 0 2px 8px var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+/* Clean, Restrained Official Google Hero */
+.hero {
+    padding: 3.4rem 0 2.4rem;
+}
+
+.hero-eyebrow-plain {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--primary);
+}
+
+.hero h1.hero-title-clean {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.65rem, 5.6vw, 4.35rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    background: none;
+    -webkit-text-fill-color: initial;
+    animation: none;
+}
+
+.hero-headline-clean {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-sans);
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    font-weight: 400;
+    line-height: 1.48;
+    color: var(--text);
+    max-width: 44ch;
+}
+
+.hero-summary {
+    font-size: 0.98rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 52ch;
+    margin: 0 0 1.5rem;
+}
+
+/* Clean Google Pill Buttons (Zero Glow Halo) */
+.btn-primary {
+    background: var(--primary);
+    color: var(--cta-ink);
+    box-shadow: none;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 2px 10px var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    font-weight: 500;
+}
+
+.btn-secondary:hover {
+    background: var(--bg-glass-subtle);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+}
+
+.pillar-badge {
+    background: var(--bg-panel);
+    box-shadow: none;
+    font-weight: 500;
+    font-size: 0.82rem;
+}
+
+.pillar-dot {
+    box-shadow: none;
+}
+
+/* Clean Section Titles (Single Font, High Contrast, Zero Rainbow Fill) */
+.section-kicker {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin: 0 0 0.55rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 3.4vw, 2.55rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+    color: var(--text);
+    background: none;
+    -webkit-text-fill-color: initial;
+    animation: none;
+}
+
+.section-desc {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.bento-value,
+.project-card h3,
+.doc-card h3,
+.timeline-role,
+.cert-title,
+.orbit-core-label,
+.footer-brand-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+}
+
+.footer-brand-name {
+    font-size: 1.15rem;
+    margin: 0 0 0.55rem;
+    color: var(--text);
+}
+
+.tab-slider,
+.filter-btn.active {
+    background: var(--primary);
+    color: var(--cta-ink);
+    box-shadow: none;
+}
+
+.tab-btn[aria-selected="true"],
+.filter-btn.active {
+    color: var(--cta-ink);
+}
+
+/* Clean light-mode cards with crisp Google #dadce0 hairline */
+[data-theme="light"] .orbit-console,
+[data-theme="light"] .bento-card,
+[data-theme="light"] .tabpanel,
+[data-theme="light"] .project-card,
+[data-theme="light"] .timeline-item,
+[data-theme="light"] .cert-item,
+[data-theme="light"] .doc-card {
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08), 0 1px 2px rgba(60, 64, 67, 0.06);
+}
+
+[data-theme="light"] .project-card.is-featured {
+    background: #f0f4f9;
+}
+
+/* Calm radar console accents */
+.orbit-console {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* Keep mobile hero tight and balanced */
+@media (max-width: 640px) {
+    .hero { padding: 2rem 0 1.6rem; }
+    .hero h1.hero-title-clean { font-size: clamp(2.25rem, 9.5vw, 2.85rem); }
+    .hero-headline-clean { font-size: 1.05rem; }
+    .nav-brand-text { font-size: 1rem; }
+}
