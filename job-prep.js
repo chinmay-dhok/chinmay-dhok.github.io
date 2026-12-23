@@ -333,7 +333,7 @@
                     tag: 'Hands-On Academy',
                     title: 'CyberSkills Academy (Free 12-Week Path)',
                     desc: 'Interactive modules, labs, and guided exercises for AppSec, CodeSec, CloudSec & GRC.',
-                    href: 'https://chinmay-dhok.github.io/learning/'
+                    href: 'https://learning.chinmaydhok.com/'
                 }
             ];
             videoGridEl.replaceChildren(...videoTopics.map((v) => {
