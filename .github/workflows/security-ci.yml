@@ -1,0 +1,127 @@
+name: Security & Quality CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-csp:
+    name: JS Syntax, CSP Hygiene & Server Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in *.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Verify strict CSP & external link hygiene
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          html_files = sorted(
+              p for p in pathlib.Path(".").rglob("*.html")
+              if "archived" not in p.parts and ".git" not in p.parts
+          )
+          errors = []
+          for p in html_files:
+              text = p.read_text(encoding="utf-8", errors="replace")
+              for m in re.finditer(r"<script\b(?![^>]*\bsrc=)[^>]*>", text, re.I):
+                  errors.append(f"{p}: inline <script> tag found: {m.group(0)}")
+              for m in re.finditer(r"<[^>]+?\s(on[a-z]+)\s*=", text, re.I):
+                  errors.append(f"{p}: inline event handler '{m.group(1)}' found")
+              for m in re.finditer(r"<a\b[^>]*target=[\"']_blank[\"'][^>]*>", text, re.I):
+                  tag = m.group(0)
+                  if not re.search(r"rel=[\"'][^\"']*noopener[^\"']*[\"']", tag, re.I):
+                      errors.append(f"{p}: target=_blank missing rel=noopener: {tag[:80]}")
+
+          if errors:
+              print("Hygiene check failed:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print(f"OK: {len(html_files)} HTML files passed strict CSP & link hygiene checks.")
+          EOF
+
+      - name: Smoke test Cloud Run server & security headers
+        run: |
+          node server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/healthz)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/server.js)" = "404"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.git/HEAD)" = "404"
+
+          HEADERS=$(curl -sI http://127.0.0.1:8080/)
+          echo "$HEADERS" | grep -iq '^content-security-policy:'
+          echo "$HEADERS" | grep -iq '^x-frame-options: DENY'
+          echo "$HEADERS" | grep -iq '^x-content-type-options: nosniff'
+          echo "$HEADERS" | grep -iq '^strict-transport-security:'
+          echo "OK: server.js routes, blocked files, and security headers verified."
+
+  trivy-scan:
+    name: Trivy Security Scan (Vuln, Secret, Misconfig)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Run Trivy filesystem scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          skip-dirs: .git,archived
+          format: table
+          exit-code: '1'
+
+  gitleaks:
+    name: Gitleaks Secret History Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
