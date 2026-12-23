@@ -353,11 +353,11 @@
             ['circle', { cx: 6, cy: 6, r: 2, fill: '#64748B' }],
             ['circle', { cx: 12, cy: 6, r: 2, fill: '#64748B' }],
             ['circle', { cx: 18, cy: 6, r: 2, fill: '#64748B' }],
-            ['circle', { cx: 6, cy: 12, r: 2, fill: '#E3E3E3' }],
-            ['circle', { cx: 12, cy: 12, r: 2, fill: '#E3E3E3' }],
-            ['circle', { cx: 18, cy: 12, r: 2, fill: '#E3E3E3' }],
+            ['circle', { cx: 6, cy: 12, r: 2, fill: 'currentColor' }],
+            ['circle', { cx: 12, cy: 12, r: 2, fill: 'currentColor' }],
+            ['circle', { cx: 18, cy: 12, r: 2, fill: 'currentColor' }],
             ['circle', { cx: 6, cy: 18, r: 2, fill: '#64748B' }],
-            ['circle', { cx: 12, cy: 18, r: 2, fill: '#E3E3E3' }],
+            ['circle', { cx: 12, cy: 18, r: 2, fill: 'currentColor' }],
             ['circle', { cx: 18, cy: 18, r: 2, fill: '#64748B' }]
         ]),
         burp: () => makeSvg('0 0 24 24', 14, [
@@ -478,7 +478,11 @@
             node.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         orbitSpokes.forEach((spoke) => spoke.classList.toggle('is-active', spoke.dataset.spoke === key));
-        orbitPillBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.orbitBtn === key));
+        orbitPillBtns.forEach((btn) => {
+            const active = btn.dataset.orbitBtn === key;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
 
         if (orbitConsole) orbitConsole.style.setProperty('--active-pillar', info.color);
         if (orbitReadout) orbitReadout.style.setProperty('--active-pillar', info.color);
