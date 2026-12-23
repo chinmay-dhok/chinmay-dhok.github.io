@@ -1,1204 +1,169 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cover Letter - Chinmay Dhok</title>
-    <!-- Security Headers (Quick Fixes) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self' 'unsafe-inline';">
-    <meta name="referrer" content="no-referrer-when-downgrade">
-    <!-- Google Fonts: Outfit and Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
-    
-    <!-- Favicon / PWA Web App Icon -->
-    <link rel="icon" type="image/jpeg" href="main_profile.jpg">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <meta name="theme-color" content="#0f1115" id="meta-theme-color">
-    <link rel="manifest" href="manifest.json">
-    
-    <style>
-        :root {
-            /* Material 3 Dark Colors */
-            --md-sys-color-background: #0f1115;
-            --md-sys-color-on-background: #e1e2e8;
-            --md-sys-color-primary: #a8c7fa;
-            --md-sys-color-secondary: #c2c7cf;
-            --md-sys-color-tertiary: #38bdf8;
-            --md-sys-color-surface: rgba(20, 22, 27, 0.6);
-            --md-sys-color-surface-variant: rgba(68, 71, 78, 0.4);
-            --md-sys-color-outline: rgba(142, 145, 153, 0.2);
-            --glass-blur: blur(24px);
-
-            /* === M3 Expressive Motion Tokens (Spring Physics) === */
-            --md-motion-expressive-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.90);
-            --md-motion-expressive-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1.00);
-            --md-motion-expressive-slow-spatial: cubic-bezier(0.39, 1.29, 0.35, 0.98);
-            --md-motion-expressive-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1.00);
-            --md-motion-expressive-default-effects: cubic-bezier(0.34, 0.80, 0.34, 1.00);
-            --md-motion-expressive-slow-effects: cubic-bezier(0.34, 0.88, 0.34, 1.00);
-            --md-motion-standard-fast-spatial: cubic-bezier(0.27, 1.06, 0.18, 1.00);
-
-            /* Duration Tokens */
-            --md-motion-duration-fast: 150ms;
-            --md-motion-duration-medium: 350ms;
-            --md-motion-duration-default: 500ms;
-            --md-motion-duration-slow: 650ms;
-
-            /* M3 Expressive Shape Tokens */
-            --md-shape-corner-xl: 28px;
-            --md-shape-corner-lg: 20px;
-            --md-shape-corner-md: 16px;
-            --md-shape-corner-sm: 12px;
-            --md-shape-corner-full: 100px;
-
-            /* Spacing (8dp scale) */
-            --md-spacing-xs: 4px;
-            --md-spacing-sm: 8px;
-            --md-spacing-md: 16px;
-            --md-spacing-lg: 24px;
-            --md-spacing-xl: 32px;
-            --md-spacing-2xl: 48px;
-            --md-spacing-3xl: 64px;
-        }
-
-        [data-theme="light"] {
-            /* Material 3 Light Colors */
-            --md-sys-color-background: #f8fafc;
-            --md-sys-color-on-background: #0f172a;
-            --md-sys-color-primary: #2563eb;
-            --md-sys-color-secondary: #475569;
-            --md-sys-color-tertiary: #0ea5e9;
-            --md-sys-color-surface: rgba(255, 255, 255, 0.7);
-            --md-sys-color-surface-variant: rgba(241, 245, 249, 0.6);
-            --md-sys-color-outline: rgba(148, 163, 184, 0.3);
-        }
-
-        /* === Focus Visible (Accessibility) === */
-        :focus-visible {
-            outline: 2px solid var(--md-sys-color-primary);
-            outline-offset: 4px;
-            border-radius: 8px;
-        }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--md-sys-color-background);
-            color: var(--md-sys-color-on-background);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background-color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects),
-                        color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-
-        /* === Scroll Reveal System === */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity var(--md-motion-duration-default) var(--md-motion-expressive-default-effects),
-                        transform var(--md-motion-duration-default) var(--md-motion-expressive-default-spatial);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* Staggered children */
-        .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0ms; }
-        .reveal-stagger > .reveal:nth-child(2) { transition-delay: 80ms; }
-        .reveal-stagger > .reveal:nth-child(3) { transition-delay: 160ms; }
-        .reveal-stagger > .reveal:nth-child(4) { transition-delay: 240ms; }
-        .reveal-stagger > .reveal:nth-child(5) { transition-delay: 320ms; }
-        .reveal-stagger > .reveal:nth-child(6) { transition-delay: 400ms; }
-
-        /* Hero stagger */
-        .hero-stagger-1 { transition-delay: 0ms; }
-        .hero-stagger-2 { transition-delay: 100ms; }
-        .hero-stagger-3 { transition-delay: 200ms; }
-        .hero-stagger-4 { transition-delay: 300ms; }
-
-        /* Abstract blurred background shapes - Neural Expressive */
-        .bg-shape {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(140px);
-            z-index: -1;
-            opacity: 0.6;
-            animation: float 25s infinite ease-in-out alternate;
-            transition: background-color var(--md-motion-duration-default) var(--md-motion-expressive-slow-effects);
-        }
-        .shape-1 {
-            width: 600px; height: 600px;
-            background: rgba(66, 133, 244, 0.25);
-            top: -150px; left: -150px;
-        }
-        [data-theme="light"] .shape-1 { background: rgba(37, 99, 235, 0.15); }
-        
-        .shape-2 {
-            width: 700px; height: 700px;
-            background: rgba(142, 117, 178, 0.2);
-            bottom: -100px; right: -200px;
-            animation-delay: -10s;
-        }
-        [data-theme="light"] .shape-2 { background: rgba(14, 165, 233, 0.12); }
-
-        .shape-3 {
-            width: 450px; height: 450px;
-            background: rgba(233, 67, 122, 0.15);
-            top: 30%; left: 20%;
-            animation-delay: -5s;
-        }
-        [data-theme="light"] .shape-3 { background: rgba(37, 99, 235, 0.08); }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(60px, -40px) scale(1.15); }
-            100% { transform: translate(-30px, 80px) scale(0.95); }
-        }
-
-        /* === Navbar === */
-        .navbar {
-            width: 100%;
-            background-color: transparent;
-            padding: 1.5rem 0;
-            display: flex;
-            justify-content: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            transition: background-color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects),
-                        padding var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects),
-                        box-shadow var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-        
-        .navbar.scrolled {
-            background-color: var(--md-sys-color-surface);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            padding: 1rem 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .navbar-content {
-            max-width: 100%;
-            width: 100%;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-sizing: border-box;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--md-sys-color-on-background);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-            transition: color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-        .nav-brand img {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--md-sys-color-primary);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
-
-        .nav-links a.nav-item {
-            color: var(--md-sys-color-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            position: relative;
-            transition: color var(--md-motion-duration-fast) var(--md-motion-expressive-fast-effects);
-        }
-        /* Active indicator underline */
-        .nav-links a.nav-item::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: var(--md-sys-color-primary);
-            border-radius: 1px;
-            transition: width var(--md-motion-duration-medium) var(--md-motion-expressive-default-spatial),
-                        left var(--md-motion-duration-medium) var(--md-motion-expressive-default-spatial);
-        }
-        .nav-links a.nav-item:hover::after,
-        .nav-links a.nav-item.active::after {
-            width: 100%;
-            left: 0;
-        }
-
-        .nav-links a.nav-item:hover {
-            color: var(--md-sys-color-primary);
-        }
-
-        .nav-btn {
-            background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
-            color: #0f1115 !important;
-            padding: 0.5rem 1.2rem;
-            border-radius: var(--md-shape-corner-full);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: transform var(--md-motion-duration-fast) var(--md-motion-expressive-fast-effects),
-                        box-shadow var(--md-motion-duration-fast) var(--md-motion-expressive-fast-effects);
-        }
-
-        .nav-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(168, 199, 250, 0.4);
-        }
-
-        /* Theme Toggle (inside navbar) */
-        #theme-toggle {
-            background: var(--md-sys-color-surface-variant);
-            border: 1px solid var(--md-sys-color-outline);
-            color: var(--md-sys-color-on-background);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            transition: all var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            flex-shrink: 0;
-        }
-        #theme-toggle:hover {
-            transform: scale(1.1);
-            border-color: var(--md-sys-color-primary);
-        }
-        #theme-toggle svg {
-            transition: transform var(--md-motion-duration-medium) var(--md-motion-expressive-default-spatial);
-        }
-        #theme-toggle:active svg {
-            transform: rotate(30deg);
-        }
-
-        /* Install App Button */
-        .install-btn {
-            display: none;
-            align-items: center;
-            gap: 0.4rem;
-            border: none;
-            cursor: pointer;
-            font-family: 'Outfit', sans-serif;
-        }
-        .install-btn.show {
-            display: inline-flex;
-        }
-
-        /* Mobile Menu Button */
-        .mobile-menu-btn {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            background: var(--md-sys-color-surface-variant);
-            border: 1px solid var(--md-sys-color-outline);
-            color: var(--md-sys-color-on-background);
-            border-radius: var(--md-shape-corner-md);
-            width: 44px;
-            height: 44px;
-            cursor: pointer;
-            transition: all var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-        .mobile-menu-btn:hover {
-            border-color: var(--md-sys-color-primary);
-        }
-
-        /* Mobile nav overlay */
-        .nav-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 998;
-            opacity: 0;
-            transition: opacity var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-        .nav-overlay.active {
-            opacity: 1;
-        }
-
-        /* Sections */
-        section {
-            padding: var(--md-spacing-3xl) var(--md-spacing-xl);
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-            box-sizing: border-box;
-        }
-
-        .section-title {
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-top: 0;
-            margin-bottom: var(--md-spacing-xl);
-            text-align: center;
-            background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
-            background-size: 200% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            width: 100%;
-            line-height: 1.2;
-            animation: shimmer 6s ease-in-out infinite;
-        }
-
-        @keyframes shimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 55vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding-top: 2rem;
-            padding-bottom: 2rem;
-        }
-
-        .hero h1 {
-            font-size: 4.5rem;
-            font-weight: 800;
-            margin: 0 0 1rem 0;
-            color: var(--md-sys-color-on-background);
-            letter-spacing: -2px;
-        }
-
-        .hero h2 {
-            font-size: 1.8rem;
-            font-weight: 400;
-            color: var(--md-sys-color-primary);
-            margin: 0 0 1.5rem 0;
-        }
-
-        .hero-tagline {
-            font-size: 1.25rem;
-            color: var(--md-sys-color-secondary);
-            font-weight: 300;
-            max-width: 700px;
-            line-height: 1.6;
-            margin: 0 0 3rem 0;
-            font-style: italic;
-        }
-
-        /* About Section */
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--md-spacing-3xl);
-            align-items: start;
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--md-sys-color-secondary);
-        }
-        .about-text strong {
-            color: var(--md-sys-color-on-background);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--md-spacing-xl);
-        }
-
-        .skill-card {
-            background-color: var(--md-sys-color-surface);
-            border: none;
-            border-radius: var(--md-shape-corner-lg);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            transition: transform var(--md-motion-duration-default) var(--md-motion-expressive-default-spatial),
-                        box-shadow var(--md-motion-duration-default) var(--md-motion-expressive-default-effects);
-        }
-        [data-theme="light"] .skill-card { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04); }
-        .skill-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(66, 133, 244, 0.12); }
-
-        .skill-card h3 {
-            color: var(--md-sys-color-on-background);
-            font-size: 1.2rem;
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            justify-content: center;
-        }
-
-        .badge {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--md-sys-color-surface-variant);
-            color: var(--md-sys-color-on-background);
-            padding: 0.5rem 1rem;
-            border-radius: var(--md-shape-corner-full);
-            font-size: 0.9rem;
-            border: 1px solid var(--md-sys-color-outline);
-            font-weight: 500;
-            transition: all var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-        .badge:hover {
-            background: var(--md-sys-color-surface);
-            border-color: var(--md-sys-color-primary);
-            transform: translateY(-2px);
-        }
-        .badge img {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Generic Grid for Projects & Docs */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: var(--md-spacing-xl);
-        }
-
-        .card {
-            background-color: var(--md-sys-color-surface);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: none;
-            border-radius: var(--md-shape-corner-xl);
-            padding: 2.5rem;
-            transition: all var(--md-motion-duration-default) var(--md-motion-expressive-default-spatial);
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            position: relative;
-            overflow: hidden;
-        }
-        [data-theme="light"] .card { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04); }
-
-        /* Material Ripple Effect */
-        .card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
-                        rgba(168, 199, 250, 0.12) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .card:hover::after {
-            opacity: 1;
-        }
-
-        .card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 24px 60px rgba(66, 133, 244, 0.15);
-        }
-
-        /* Press feedback */
-        .card:active {
-            transform: scale(0.97);
-            transition-duration: var(--md-motion-duration-fast);
-        }
-
-        /* Document cards — smaller corners */
-        #career-docs .card {
-            border-radius: var(--md-shape-corner-lg);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1.25rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .card-icon {
-            background-color: var(--md-sys-color-surface-variant);
-            color: var(--md-sys-color-primary);
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 1.2rem;
-            transition: border-radius var(--md-motion-duration-medium) var(--md-motion-expressive-default-spatial),
-                        background-color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects),
-                        color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-        }
-        
-        .card:hover .card-icon {
-            background-color: var(--md-sys-color-primary);
-            color: var(--md-sys-color-background);
-            border-radius: var(--md-shape-corner-md); /* Circle → Rounded Square morph */
-        }
-
-        .card h2 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin: 0;
-            color: var(--md-sys-color-on-background);
-            transition: color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-            position: relative;
-            z-index: 1;
-        }
-
-        .card p {
-            color: var(--md-sys-color-secondary);
-            font-size: 1rem;
-            margin: 0 0 2rem 0;
-            line-height: 1.6;
-            font-weight: 300;
-            flex-grow: 1;
-            transition: color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-            position: relative;
-            z-index: 1;
-        }
-
-        .btn-text {
-            color: var(--md-sys-color-primary);
-            font-weight: 500;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            margin-top: auto;
-            transition: color var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-            position: relative;
-            z-index: 1;
-        }
-
-        .btn-text .material-symbols-rounded {
-            margin-left: 0.25rem;
-            font-size: 1.25rem;
-            transition: transform var(--md-motion-duration-medium) var(--md-motion-expressive-default-spatial);
-        }
-
-        .card:hover .btn-text .material-symbols-rounded {
-            transform: translateX(8px);
-        }
-
-        /* Spark Card Special Styling */
-        .spark-card {
-            background: linear-gradient(145deg, rgba(66, 133, 244, 0.05) 0%, var(--md-sys-color-surface) 100%);
-            border-radius: var(--md-shape-corner-xl) var(--md-shape-corner-xl) var(--md-shape-corner-sm) var(--md-shape-corner-xl);
-        }
-        .spark-card .card-icon {
-            background-color: rgba(66, 133, 244, 0.15);
-            color: #4285F4;
-        }
-        .spark-card:hover {
-            box-shadow: 0 24px 60px rgba(66, 133, 244, 0.25);
-        }
-        .spark-card:hover .card-icon {
-            background-color: #4285F4;
-            color: #fff;
-        }
-        .spark-card h2 {
-            color: #4285F4;
-        }
-        .spark-card .btn-text {
-            color: #4285F4;
-        }
-
-        /* === Footer (Restructured 3-column) === */
-        footer {
-            background-color: var(--md-sys-color-surface);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border-top: 1px solid var(--md-sys-color-outline);
-            width: 100%;
-            padding: var(--md-spacing-3xl) 0 var(--md-spacing-xl) 0;
-            margin-top: auto;
-        }
-
-        .footer-content {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 var(--md-spacing-xl);
-            display: grid;
-            grid-template-columns: 1.2fr 1fr 1fr;
-            gap: var(--md-spacing-2xl);
-            align-items: start;
-        }
-
-        .footer-brand h3 {
-            margin: 0 0 0.5rem 0;
-            font-size: 1.2rem;
-            color: var(--md-sys-color-on-background);
-        }
-        .footer-brand p {
-            margin: 0;
-            color: var(--md-sys-color-secondary);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            font-weight: 300;
-        }
-
-        .footer-links h4,
-        .footer-social h4 {
-            margin: 0 0 1rem 0;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--md-sys-color-secondary);
-            font-weight: 600;
-        }
-
-        .footer-links a {
-            display: block;
-            color: var(--md-sys-color-on-background);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 400;
-            padding: 0.3rem 0;
-            transition: color var(--md-motion-duration-fast) var(--md-motion-expressive-fast-effects);
-        }
-        .footer-links a:hover {
-            color: var(--md-sys-color-primary);
-        }
-
-        .footer-social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .footer-social-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--md-sys-color-on-background);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 400;
-            padding: 0.3rem 0;
-            transition: color var(--md-motion-duration-fast) var(--md-motion-expressive-fast-effects);
-        }
-        .footer-social-links a:hover {
-            color: var(--md-sys-color-primary);
-        }
-        .footer-social-links svg { width: 18px; height: 18px; flex-shrink: 0; }
-
-        .footer-bottom {
-            max-width: 1100px;
-            margin: var(--md-spacing-xl) auto 0;
-            padding: var(--md-spacing-lg) var(--md-spacing-xl) 0;
-            border-top: 1px solid var(--md-sys-color-outline);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .copyright { color: var(--md-sys-color-secondary); font-size: 0.85rem; margin: 0; }
-
-        .footer-qr {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            cursor: pointer;
-        }
-        .footer-qr span {
-            color: var(--md-sys-color-secondary);
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-        .footer-qr img {
-            width: 48px;
-            height: 48px;
-            border-radius: 8px;
-            border: 1px solid var(--md-sys-color-outline);
-            background: white;
-            padding: 2px;
-            transition: transform var(--md-motion-duration-medium) var(--md-motion-expressive-default-spatial);
-        }
-        .footer-qr:hover img {
-            transform: scale(1.15);
-        }
-
-        /* Hero contact links */
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 0;
-        }
-
-        .contact-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background-color: var(--md-sys-color-surface-variant);
-            color: var(--md-sys-color-on-background);
-            text-decoration: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: var(--md-shape-corner-full);
-            border: 1px solid var(--md-sys-color-outline);
-            transition: all var(--md-motion-duration-medium) var(--md-motion-expressive-default-effects);
-            font-weight: 500;
-        }
-
-        .contact-links a:hover {
-            background-color: rgba(168, 199, 250, 0.15);
-            border-color: var(--md-sys-color-primary);
-            color: var(--md-sys-color-primary);
-            transform: translateY(-2px);
-        }
-
-        .contact-links svg { width: 20px; height: 20px; }
-
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (max-width: 1000px) {
-            .about-layout { grid-template-columns: 1fr; gap: var(--md-spacing-2xl); }
-            .footer-content { grid-template-columns: 1fr; gap: var(--md-spacing-xl); }
-        }
-
-        .cover-main { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 4rem 1.5rem; position: relative; z-index: 10; min-height: 80vh; }
-        .cover-card { max-width: 1000px; width: 100%; padding: 4rem; background: var(--md-sys-color-surface); border-radius: var(--md-shape-corner-xl); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--md-sys-color-outline); box-shadow: 0 20px 40px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
-        .cover-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; border-bottom: 1px solid var(--md-sys-color-outline); padding-bottom: 2.5rem; position: relative; }
-        
-        @media (max-width: 768px) {
-            .cover-main { padding: 2rem 1rem; }
-            .cover-card { padding: 2rem 1.5rem; }
-            .cover-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-            .hero h1 { font-size: 2.5rem; }
-            /* Mobile Navigation Drawer */
-            .mobile-menu-btn { display: flex; }
-            .nav-overlay { display: block; pointer-events: none; }
-            .nav-overlay.active { pointer-events: auto; }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                height: 100dvh;
-                flex-direction: column;
-                background: var(--md-sys-color-surface);
-                backdrop-filter: var(--glass-blur);
-                -webkit-backdrop-filter: var(--glass-blur);
-                padding: 5rem 2rem 2rem;
-                gap: 1.5rem;
-                transition: right var(--md-motion-duration-default) var(--md-motion-expressive-default-spatial);
-                z-index: 999;
-                box-shadow: -10px 0 40px rgba(0,0,0,0.2);
-                align-items: flex-start;
-            }
-            .nav-links.open {
-                right: 0;
-            }
-            .nav-links a.nav-item {
-                font-size: 1.1rem;
-                padding: 0.5rem 0;
-            }
-            .nav-links a.nav-item::after {
-                bottom: 0;
-            }
-            .nav-links .nav-btn {
-                width: 100%;
-                text-align: center;
-                justify-content: center;
-                display: inline-flex;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-        /* === Reduced Motion === */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
+    <title>Cover Letter — Chinmay Dhok</title>
+    <meta name="description" content="Cover letter and technical highlights for Chinmay Dhok, Senior Information Security Analyst.">
+    <meta name="theme-color" content="#131314">
+    <link rel="icon" type="image/jpeg" href="./main_profile.jpg">
+    <link rel="apple-touch-icon" href="./main_profile.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared-page.css?v=12">
 </head>
 <body data-theme="dark">
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <div class="bg-shape shape-1"></div>
-    <div class="bg-shape shape-2"></div>
-    <div class="bg-shape shape-3"></div>
-
-    <!-- Mobile nav overlay -->
-    <div class="nav-overlay" id="nav-overlay"></div>
-
-    <nav class="navbar">
-        <div class="navbar-content">
-            <a href="/" class="nav-brand">
-                <img src="main_profile.jpg?v=2" alt="Chinmay Dhok" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iI2E4YzdmYSI+PGNpcmNsZSBjeD0iMTgiIGN5PSIxOCIgcj0iMTgiLz48L3N2Zz4='">
-                Chinmay Dhok
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="navbar-inner">
+            <a class="nav-brand" href="./">
+                <img class="nav-brand-avatar" src="./main_profile.jpg" alt="Chinmay Dhok" width="32" height="32">
+                <span>Chinmay Dhok</span>
             </a>
-            <div class="nav-links" id="nav-links">
-                <a href="./#about" class="nav-item">About</a>
-                <a href="./#projects" class="nav-item">Projects</a>
-                <a href="./#career-docs" class="nav-item">Documents</a>
-                <a href="./strategic-playbook.html" class="nav-btn">Strategic Playbook</a>
-                <a href="/" class="nav-btn">Back to Portfolio</a>
-                <button id="install-btn" class="nav-btn install-btn" aria-label="Install App">
-                    <span class="material-symbols-rounded" style="font-size: 18px;">install_mobile</span>
-                    Install App
-                </button>
+            <div class="nav-desktop">
+                <a class="nav-item" href="./#about">About</a>
+                <a class="nav-item" href="./#projects">Projects</a>
+                <a class="nav-item" href="./#career-docs">Documents</a>
+                <a class="nav-item" href="./strategic-playbook.html">Playbook</a>
+                <a class="nav-item" href="./gemini-spark.html">Gemini Tasks</a>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <button id="theme-toggle" aria-label="Toggle Dark Mode">
-                    <svg id="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg id="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+                    <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
-                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
-                    <span class="material-symbols-rounded">menu</span>
+                <a class="btn btn-primary btn-sm" href="Chinmay_Dhok_Cover_Letter.pdf">Download PDF</a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
                 </button>
             </div>
         </div>
     </nav>
 
-    
-    
-    
-    <main class="cover-main">
-        <div class="reveal cover-card">
-            
-            <!-- Fluid Glass Accent -->
-            <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--md-sys-color-tertiary); filter: blur(80px); opacity: 0.2; border-radius: 50%; pointer-events: none;"></div>
-            <div style="position: absolute; bottom: -50px; left: -50px; width: 250px; height: 250px; background: var(--md-sys-color-primary); filter: blur(90px); opacity: 0.15; border-radius: 50%; pointer-events: none;"></div>
+    <div class="drawer-portal" id="drawer-portal" aria-hidden="true">
+        <div class="nav-overlay" id="nav-overlay"></div>
+        <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+            <div class="drawer-head">
+                <span class="nav-brand">Chinmay Dhok</span>
+                <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <a class="drawer-link" href="./#about">About</a>
+            <a class="drawer-link" href="./#projects">Projects</a>
+            <a class="drawer-link" href="./#career-docs">Documents</a>
+            <a class="drawer-link" href="./strategic-playbook.html">Playbook</a>
+            <a class="drawer-link" href="./gemini-spark.html">Gemini Tasks</a>
+            <a class="btn btn-primary drawer-cta" href="Chinmay_Dhok_Cover_Letter.pdf">Download PDF</a>
+        </aside>
+    </div>
 
-            <div class="cover-header">
-                <div style="display: flex; align-items: center; gap: 1.5rem;">
-                    <img src="main_profile.jpg" alt="Chinmay Dhok" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 2px solid var(--md-sys-color-primary); box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
-                    <div>
-                        <h1 style="color: var(--md-sys-color-primary); margin: 0; font-size: 2.5rem; letter-spacing: -1px; font-weight: 700;">Chinmay Dhok</h1>
-                        <p style="color: var(--md-sys-color-secondary); margin: 0; font-size: 1.2rem; font-weight: 500; margin-top: 0.3rem;">Senior Information Security Analyst</p>
+    <main id="main-content">
+        <div class="container container-narrow">
+            <header class="page-hero">
+                <a class="back-link" href="./"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Portfolio</a>
+                <p class="page-eyebrow">Executive Cover Letter</p>
+                <div class="profile-row">
+                    <div class="profile-identity">
+                        <img class="profile-photo" src="main_profile.jpg" alt="Chinmay Dhok" width="76" height="76">
+                        <div>
+                            <h1 class="page-title">Chinmay Dhok</h1>
+                            <p class="page-subtitle">Senior Information Security Analyst · Cloud, AppSec, CodeSec &amp; GRC</p>
+                        </div>
                     </div>
+                    <a class="btn btn-primary" href="Chinmay_Dhok_Cover_Letter.pdf" download>
+                        <span class="material-symbols-rounded" aria-hidden="true">download</span>
+                        Download PDF
+                    </a>
                 </div>
-                <!-- Download PDF Button placed at the top -->
-                <a href="Chinmay_Dhok_Cover_Letter.pdf" download class="nav-btn" style="display: flex; align-items: center; gap: 0.5rem;">
-                    <span class="material-symbols-rounded" style="font-size: 1.2rem;">download</span>
-                    Download PDF
-                </a>
-            </div>
+            </header>
 
-            <h2 style="margin-top: 1.5rem; font-size: 1.75rem; color: var(--md-sys-color-on-background); font-weight: 600;">To Whom It May Concern,</h2>
-            
-            <p style="line-height: 1.8; font-size: 1.2rem; color: var(--md-sys-color-on-background); font-weight: 300;">
-                I am writing to express my strong interest in senior-level Information Security and Cloud Architecture roles. Over the past 6 years, I have successfully scaled enterprise cloud environments across GCP, Azure, and AWS, specializing in Zero-Trust architectures and security automation.
-            </p>
+            <section class="letter-sheet reveal" aria-label="Cover letter">
+                <h2 class="section-heading">To Whom It May Concern,</h2>
+                <p>I am writing to express my strong interest in senior-level Information Security and Cloud Architecture roles. Over the past 6 years, I have successfully scaled enterprise cloud environments across GCP, Azure, and AWS, specializing in Zero-Trust architectures and security automation.</p>
+                <p>Beyond technical execution, my core strength lies in translating complex security requirements into actionable business outcomes. I have a proven track record of leading cross-functional engineering teams, guiding organizations through rigorous compliance audits, and fostering a culture of security-first development without compromising deployment velocity. I invite you to explore my <a href="/">interactive portfolio</a> to see a comprehensive view of my strategic playbook and career progression.</p>
+                <div class="letter-sig">
+                    <strong>Chinmay Dhok</strong>
+                    <span>Senior Information Security Analyst</span>
+                </div>
+            </section>
 
-            <p style="line-height: 1.8; font-size: 1.2rem; color: var(--md-sys-color-on-background); font-weight: 300;">
-                Beyond technical execution, my core strength lies in translating complex security requirements into actionable business outcomes. I have a proven track record of leading cross-functional engineering teams, guiding organizations through rigorous compliance audits, and fostering a culture of security-first development without compromising deployment velocity. I invite you to explore my <a href="/" style="color: var(--md-sys-color-primary); font-weight: 500; text-decoration: none;">interactive portfolio</a> to see a comprehensive view of my strategic playbook and career progression.
-            </p>
-            
-            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; font-size: 1.4rem; color: var(--md-sys-color-on-background); font-weight: 600;">Technical Arsenal</h3>
-            <div class="skill-badges" style="justify-content: flex-start; margin-bottom: 3rem;">
-                <span class="badge">Google Cloud (GCP)</span>
-                <span class="badge">Azure</span>
-                <span class="badge">AWS</span>
-                <span class="badge">Terraform</span>
-                <span class="badge">Kubernetes</span>
-                <span class="badge">Docker</span>
-                <span class="badge">GitHub Actions</span>
-                <span class="badge">Tailscale</span>
-                <span class="badge">Python</span>
-            </div>
+            <section class="section-block reveal">
+                <h2 class="section-heading">Technical Arsenal</h2>
+                <p class="section-lead">Core platforms, security tooling, and automation stacks used across cloud, application, code, and compliance engineering.</p>
+                <div class="chip-row">
+                    <span class="chip">Google Cloud (GCP)</span>
+                    <span class="chip">Azure</span>
+                    <span class="chip">AWS</span>
+                    <span class="chip">Terraform</span>
+                    <span class="chip">Kubernetes</span>
+                    <span class="chip">Docker</span>
+                    <span class="chip">GitHub Actions</span>
+                    <span class="chip">Tailscale</span>
+                    <span class="chip">Python</span>
+                </div>
+            </section>
 
-            <p style="line-height: 1.8; font-size: 1.2rem; margin-bottom: 2rem; color: var(--md-sys-color-on-background); font-weight: 300;">
-                Rather than repeating my resume, here are a few key highlights of my technical achievements:
-            </p>
-
-            <div class="grid" style="margin-bottom: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-                <a href="gemini-spark.html" class="card reveal" style="padding: 1.5rem; text-decoration: none;">
-                    <div class="card-header" style="margin-bottom: 0.75rem;">
-                        <div class="card-icon" style="width: 40px; height: 40px; margin-right: 0.8rem;"><span class="material-symbols-rounded" style="font-size: 1.2rem;">auto_awesome</span></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; color: var(--md-sys-color-on-background);">Gemini Spark</h3>
-                    </div>
-                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--md-sys-color-secondary); margin: 0;">Master everyday life with AI. My autonomous personal operating system orchestrating routine logistics and administrative workflows.</p>
-                </a>
-
-                <a href="https://github.com/chinmay-dhok/GCP-Zero-Trust-Architecture" target="_blank" class="card reveal" style="padding: 1.5rem; text-decoration: none;" rel="noopener noreferrer">
-                    <div class="card-header" style="margin-bottom: 0.75rem;">
-                        <div class="card-icon" style="width: 40px; height: 40px; margin-right: 0.8rem;"><span class="material-symbols-rounded" style="font-size: 1.2rem;">shield</span></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; color: var(--md-sys-color-on-background);">GCP Zero-Trust Architecture</h3>
-                    </div>
-                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--md-sys-color-secondary); margin: 0;">Production-grade PAM framework and VPN-to-Tailscale migration defined as IaC.</p>
-                </a>
-
-                <a href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" class="card reveal" style="padding: 1.5rem; text-decoration: none;" rel="noopener noreferrer">
-                    <div class="card-header" style="margin-bottom: 0.75rem;">
-                        <div class="card-icon" style="width: 40px; height: 40px; margin-right: 0.8rem;"><span class="material-symbols-rounded" style="font-size: 1.2rem;">bug_report</span></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; color: var(--md-sys-color-on-background);">Internal VAPT AI Workflow</h3>
-                    </div>
-                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--md-sys-color-secondary); margin: 0;">AI-assisted methodology for replicating vulnerabilities, re-rating CVSS, and producing reports.</p>
-                </a>
-
-                <a href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" class="card reveal" style="padding: 1.5rem; text-decoration: none;" rel="noopener noreferrer">
-                    <div class="card-header" style="margin-bottom: 0.75rem;">
-                        <div class="card-icon" style="width: 40px; height: 40px; margin-right: 0.8rem;"><span class="material-symbols-rounded" style="font-size: 1.2rem;">fact_check</span></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; color: var(--md-sys-color-on-background);">Automated Compliance Auditor</h3>
-                    </div>
-                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--md-sys-color-secondary); margin: 0;">LLM-powered platform to monitor ISO 27001/SOC 2 and auto-answer vendor questionnaires.</p>
-                </a>
-
-                <a href="https://github.com/chinmay-dhok/Supply-Chain-Security-Hardening" target="_blank" class="card reveal" style="padding: 1.5rem; text-decoration: none;" rel="noopener noreferrer">
-                    <div class="card-header" style="margin-bottom: 0.75rem;">
-                        <div class="card-icon" style="width: 40px; height: 40px; margin-right: 0.8rem;"><span class="material-symbols-rounded" style="font-size: 1.2rem;">link</span></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; color: var(--md-sys-color-on-background);">Supply Chain Security Hardening</h3>
-                    </div>
-                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--md-sys-color-secondary); margin: 0;">Org-wide dependency auditing, CVE remediation, and CI/CD security pipelines.</p>
-                </a>
-
-                <a href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" class="card reveal" style="padding: 1.5rem; text-decoration: none;" rel="noopener noreferrer">
-                    <div class="card-header" style="margin-bottom: 0.75rem;">
-                        <div class="card-icon" style="width: 40px; height: 40px; margin-right: 0.8rem;"><span class="material-symbols-rounded" style="font-size: 1.2rem;">smart_toy</span></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; color: var(--md-sys-color-on-background);">DevFlowBot (AI PR Agent)</h3>
-                    </div>
-                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--md-sys-color-secondary); margin: 0;">Autonomous agent for automating frontend workflows with human-in-the-loop QA gates.</p>
-                </a>
-            </div>
-            
-            <div style="line-height: 1.8; font-size: 1.2rem; color: var(--md-sys-color-on-background); position: relative;">
-                Sincerely,<br>
-                <strong style="font-size: 1.4rem; color: var(--md-sys-color-primary); display: inline-block; margin-top: 0.5rem;">Chinmay Dhok</strong><br>
-            </div>
+            <section class="section-block reveal">
+                <h2 class="section-heading">Highlighted Work</h2>
+                <p class="section-lead">Rather than repeating my resume, here are a few key highlights of my technical achievements:</p>
+                <div class="card-grid-2">
+                    <a class="surface-card surface-card-hover link-card reveal" href="gemini-spark.html">
+                        <span class="icon-well"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span></span>
+                        <h3>Gemini Tasks</h3>
+                        <p>Master everyday life with AI. My autonomous personal operating system orchestrating routine logistics and administrative workflows.</p>
+                        <span class="card-cta">Explore <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                    <a class="surface-card surface-card-hover link-card reveal" href="https://github.com/chinmay-dhok/GCP-Zero-Trust-Architecture" target="_blank" rel="noopener noreferrer">
+                        <span class="icon-well"><span class="material-symbols-rounded" aria-hidden="true">shield</span></span>
+                        <h3>GCP Zero-Trust Architecture</h3>
+                        <p>Production-grade PAM framework and VPN-to-Tailscale migration defined as IaC.</p>
+                        <span class="card-cta">View on GitHub <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                    <a class="surface-card surface-card-hover link-card reveal" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">
+                        <span class="icon-well"><span class="material-symbols-rounded" aria-hidden="true">bug_report</span></span>
+                        <h3>Internal VAPT AI Workflow</h3>
+                        <p>AI-assisted methodology for replicating vulnerabilities, re-rating CVSS, and producing reports.</p>
+                        <span class="card-cta">View on GitHub <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                    <a class="surface-card surface-card-hover link-card reveal" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">
+                        <span class="icon-well"><span class="material-symbols-rounded" aria-hidden="true">fact_check</span></span>
+                        <h3>Automated Compliance Auditor</h3>
+                        <p>LLM-powered platform to monitor ISO 27001/SOC 2 and auto-answer vendor questionnaires.</p>
+                        <span class="card-cta">View on GitHub <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                    <a class="surface-card surface-card-hover link-card reveal" href="https://github.com/chinmay-dhok/Supply-Chain-Security-Hardening" target="_blank" rel="noopener noreferrer">
+                        <span class="icon-well"><span class="material-symbols-rounded" aria-hidden="true">link</span></span>
+                        <h3>Supply Chain Security Hardening</h3>
+                        <p>Org-wide dependency auditing, CVE remediation, and CI/CD security pipelines.</p>
+                        <span class="card-cta">View on GitHub <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                    <a class="surface-card surface-card-hover link-card reveal" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">
+                        <span class="icon-well"><span class="material-symbols-rounded" aria-hidden="true">smart_toy</span></span>
+                        <h3>DevFlowBot (AI PR Agent)</h3>
+                        <p>Autonomous agent for automating frontend workflows with human-in-the-loop QA gates.</p>
+                        <span class="card-cta">View on GitHub <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                </div>
+            </section>
         </div>
     </main>
 
-
-<footer>
-        <div class="footer-content reveal">
-            <div class="footer-brand">
-                <h3>Chinmay Dhok</h3>
-                <p>Bridging the gap between high-velocity engineering and rigorous enterprise compliance. Security architect, cloud engineer, and AI workflow builder.</p>
-            </div>
+    <footer>
+        <div class="footer-inner">
             <div class="footer-links">
-                <h4>Quick Links</h4>
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#career-docs">Documents</a>
-                <a href="/playbook/">Strategic Playbook</a>
-                <a href="gemini-spark.html">Gemini Spark</a>
+                <a href="mailto:chinmaydhok2013@gmail.com">chinmaydhok2013@gmail.com</a>
+                <a href="https://linkedin.com/in/chinmaydhok" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/chinmay-dhok" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="./">Portfolio Home</a>
             </div>
-            <div class="footer-social">
-                <h4>Connect</h4>
-                <div class="footer-social-links">
-                    <a href="mailto:chinmaydhok2013@gmail.com">
-                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
-                        chinmaydhok2013@gmail.com
-                    </a>
-                    <a href="https://linkedin.com/in/chinmaydhok" target="_blank" rel="noopener noreferrer">
-                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/chinmay-dhok" target="_blank" rel="noopener noreferrer">
-                        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p class="copyright">&copy; 2026 Chinmay Dhok. Built with ❤️ and secured by Cloudflare.</p>
-            <div class="footer-qr" title="Scan to share this portfolio">
-                <span>Share</span>
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://chinmaydhok.pages.dev/" alt="Portfolio QR Code">
-            </div>
+            <p class="copyright">© 2026 Chinmay Dhok · Hosted on Cloudflare Pages</p>
         </div>
     </footer>
 
-    <script>
-        // === Theme Toggle ===
-        const toggleBtn = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('sun-icon');
-        const moonIcon = document.getElementById('moon-icon');
-        const metaThemeColor = document.getElementById('meta-theme-color');
-        
-        const savedTheme = localStorage.getItem('theme');
-        const defaultTheme = savedTheme === 'light' ? 'light' : 'dark';
-        
-        document.documentElement.setAttribute('data-theme', defaultTheme);
-        document.body.setAttribute('data-theme', defaultTheme);
-        updateIcons(defaultTheme);
-        updateMetaTheme(defaultTheme);
-
-        toggleBtn.addEventListener('click', () => {
-            const currentTheme = document.body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            document.documentElement.setAttribute('data-theme', newTheme);
-            document.body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateIcons(newTheme);
-            updateMetaTheme(newTheme);
-        });
-
-        function updateIcons(theme) {
-            if (theme === 'dark') {
-                sunIcon.style.display = 'block';
-                moonIcon.style.display = 'none';
-            } else {
-                sunIcon.style.display = 'none';
-                moonIcon.style.display = 'block';
-            }
-        }
-
-        function updateMetaTheme(theme) {
-            metaThemeColor.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f8fafc');
-        }
-
-        // === Navbar Scroll Effect ===
-        const navbar = document.querySelector('.navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // === Active Nav Indicator (Intersection Observer) ===
-        const sections = document.querySelectorAll('section[id]');
-        const navItems = document.querySelectorAll('.nav-links a.nav-item');
-        
-        const navObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navItems.forEach(item => item.classList.remove('active'));
-                    const activeLink = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-                    if (activeLink) activeLink.classList.add('active');
-                }
-            });
-        }, { threshold: 0.3, rootMargin: '-100px 0px -50% 0px' });
-
-        sections.forEach(section => navObserver.observe(section));
-
-        // === Scroll Reveal ===
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-        // === Ripple Effect (track mouse position) ===
-        document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                const y = ((e.clientY - rect.top) / rect.height) * 100;
-                card.style.setProperty('--ripple-x', x + '%');
-                card.style.setProperty('--ripple-y', y + '%');
-            });
-        });
-
-        // === Mobile Navigation Drawer ===
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const navLinksEl = document.getElementById('nav-links');
-        const navOverlay = document.getElementById('nav-overlay');
-
-        function openMobileNav() {
-            navLinksEl.classList.add('open');
-            navOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMobileNav() {
-            navLinksEl.classList.remove('open');
-            navOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        mobileMenuBtn.addEventListener('click', () => {
-            if (navLinksEl.classList.contains('open')) {
-                closeMobileNav();
-            } else {
-                openMobileNav();
-            }
-        });
-
-        navOverlay.addEventListener('click', closeMobileNav);
-
-        // Close drawer on link click
-        navLinksEl.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMobileNav);
-        });
-
-        // === PWA Install Prompt ===
-        let deferredPrompt;
-        const installBtn = document.getElementById('install-btn');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installBtn.classList.add('show');
-        });
-
-        installBtn.addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                await deferredPrompt.userChoice;
-                deferredPrompt = null;
-                installBtn.classList.remove('show');
-            }
-        });
-
-        window.addEventListener('appinstalled', () => {
-            installBtn.classList.remove('show');
-            deferredPrompt = null;
-        });
-
-        // === Service Worker Registration ===
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service-worker.js')
-                .catch(err => console.error('SW registration failed:', err));
-        }
-    </script>
+    <script src="./shared-page.js?v=12" defer></script>
 </body>
 </html>
