@@ -322,41 +322,138 @@
     // ----------------------------------------------------------------------
     // 9. Interactive 4-Pillar Security Architecture Radar Console
     // ----------------------------------------------------------------------
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const makeSvg = (viewBox, size, shapes) => {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', viewBox);
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('aria-hidden', 'true');
+        svg.classList.add('brand-svg');
+        shapes.forEach(([tag, attrs]) => {
+            const el = document.createElementNS(SVG_NS, tag);
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            svg.appendChild(el);
+        });
+        return svg;
+    };
+
+    const chipIcons = {
+        terraform: () => makeSvg('0 0 24 24', 14, [
+            ['path', { fill: '#8B5CF6', d: 'M3 4.5 9.2 8v7L3 11.5v-7Z' }],
+            ['path', { fill: '#A78BFA', d: 'M9.9 8.4 16 12v7l-6.1-3.5v-7Z' }],
+            ['path', { fill: '#7C3AED', d: 'M16.7 8.4 22.8 5v7l-6.1 3.5v-7Z' }],
+            ['path', { fill: '#6D28D9', d: 'M9.9 16.3 16 19.8v3.7l-6.1-3.5v-3.7Z' }]
+        ]),
+        zerotrust: () => makeSvg('0 0 24 24', 14, [
+            ['path', { fill: '#8ab4f8', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
+            ['path', { fill: 'none', stroke: '#131314', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
+        ]),
+        tailscale: () => makeSvg('0 0 24 24', 14, [
+            ['circle', { cx: 6, cy: 6, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 12, cy: 6, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 18, cy: 6, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 6, cy: 12, r: 2, fill: '#E3E3E3' }],
+            ['circle', { cx: 12, cy: 12, r: 2, fill: '#E3E3E3' }],
+            ['circle', { cx: 18, cy: 12, r: 2, fill: '#E3E3E3' }],
+            ['circle', { cx: 6, cy: 18, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 12, cy: 18, r: 2, fill: '#E3E3E3' }],
+            ['circle', { cx: 18, cy: 18, r: 2, fill: '#64748B' }]
+        ]),
+        burp: () => makeSvg('0 0 24 24', 14, [
+            ['path', { fill: '#FB923C', d: 'M12 2 4 6.5v11L12 22l8-4.5v-11L12 2Z' }],
+            ['path', { fill: '#0F172A', d: 'M11 6h2v4l3.2 2-3.2 2v4h-2v-3l-3.2-2L11 11V6Z' }]
+        ]),
+        owasp: () => makeSvg('0 0 24 24', 14, [
+            ['path', { fill: '#f28b82', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
+            ['circle', { cx: 12, cy: 11, r: 3.4, fill: '#131314' }]
+        ]),
+        cvss: () => makeSvg('0 0 16 16', 14, [
+            ['path', { fill: 'none', stroke: '#f28b82', 'stroke-width': '1.5', d: 'M2 12 6 8l3 2.5L14 4' }],
+            ['circle', { cx: 14, cy: 4, r: 1.5, fill: '#f28b82' }]
+        ]),
+        github: () => makeSvg('0 0 24 24', 14, [
+            ['path', { fill: '#8ab4f8', d: 'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z' }]
+        ]),
+        sca: () => makeSvg('0 0 16 16', 14, [
+            ['path', { fill: 'none', stroke: '#81c995', 'stroke-width': '1.5', 'stroke-linecap': 'round', d: 'M5.4 4.5 2 8l3.4 3.5M10.6 4.5 14 8l-3.4 3.5M9.1 3.2 6.9 12.8' }]
+        ]),
+        cicd: () => makeSvg('0 0 16 16', 14, [
+            ['circle', { cx: 4, cy: 8, r: 2.2, fill: '#81c995' }],
+            ['circle', { cx: 12, cy: 8, r: 2.2, fill: '#8ab4f8' }],
+            ['path', { fill: 'none', stroke: '#81c995', 'stroke-width': '1.5', d: 'M6.2 8h3.6' }]
+        ]),
+        iso: () => makeSvg('0 0 24 24', 14, [
+            ['circle', { cx: 12, cy: 12, r: 9.2, fill: 'none', stroke: '#fdd663', 'stroke-width': '1.9' }],
+            ['path', { fill: 'none', stroke: '#fdd663', 'stroke-width': '1.9', d: 'm8.5 12.2 2.5 2.5 4.8-5.2' }]
+        ]),
+        soc2: () => makeSvg('0 0 24 24', 14, [
+            ['path', { fill: '#81c995', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
+            ['path', { fill: 'none', stroke: '#131314', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
+        ]),
+        tprm: () => makeSvg('0 0 16 16', 14, [
+            ['rect', { x: 2.5, y: 2, width: 11, height: 12, rx: 2, fill: 'none', stroke: '#fdd663', 'stroke-width': '1.4' }],
+            ['path', { fill: 'none', stroke: '#fdd663', 'stroke-width': '1.3', 'stroke-linecap': 'round', d: 'M5.5 6h5M5.5 9h5M5.5 11.8h3' }]
+        ]),
+        gemini: () => makeSvg('0 0 16 16', 14, [
+            ['path', { fill: '#c58af9', d: 'M8 1.2c.5 3.7 3.1 6.3 6.8 6.8-3.7.5-6.3 3.1-6.8 6.8-.5-3.7-3.1-6.3-6.8-6.8 3.7-.5 6.3-3.1 6.8-6.8Z' }]
+        ]),
+        cloud: () => makeSvg('0 0 16 16', 16, [
+            ['path', { fill: '#8ab4f8', d: 'M12.5 11.5H4.2a2.7 2.7 0 0 1-.4-5.4A3.8 3.8 0 0 1 11.1 5a3.3 3.3 0 0 1 1.4 6.5Z' }]
+        ]),
+        appsec: () => makeSvg('0 0 16 16', 16, [
+            ['path', { fill: 'none', stroke: '#f28b82', 'stroke-width': '1.5', d: 'M8 1.5 2.5 3.8v4.1c0 3.4 2.3 6.5 5.5 7.4 3.2-.9 5.5-4 5.5-7.4V3.8L8 1.5Z' }],
+            ['circle', { cx: 8, cy: 8.2, r: 2.1, fill: '#f28b82' }]
+        ]),
+        codesec: () => makeSvg('0 0 16 16', 16, [
+            ['path', { fill: 'none', stroke: '#81c995', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'M5.4 4.5 2 8l3.4 3.5M10.6 4.5 14 8l-3.4 3.5M9.1 3.2 6.9 12.8' }]
+        ]),
+        grc: () => makeSvg('0 0 16 16', 16, [
+            ['path', { fill: 'none', stroke: '#fdd663', 'stroke-width': '1.4', d: 'M8 1.5 2.5 3.8v4.1c0 3.4 2.3 6.5 5.5 7.4 3.2-.9 5.5-4 5.5-7.4V3.8L8 1.5Z' }],
+            ['path', { fill: 'none', stroke: '#fdd663', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm5.6 8.2 1.7 1.7 3.3-3.4' }]
+        ])
+    };
+
     const orbitData = {
         cloud: {
             title: 'Cloud Security',
             tag: 'GCP · Azure · AWS',
             color: 'var(--c-cloud)',
+            icon: 'cloud',
             desc: 'Zero-Trust IAM & GCP PAM as Terraform code, UBLA/PAP bucket hardening, Tailscale replacing legacy VPNs, and 42 critical SCC findings resolved.',
-            chips: ['Terraform IaC', 'Zero Trust', 'Tailscale']
+            chips: [['Terraform IaC', 'terraform'], ['Zero Trust', 'zerotrust'], ['Tailscale', 'tailscale']]
         },
         appsec: {
             title: 'Application Security',
             tag: 'Web · Mobile · API',
             color: 'var(--c-app)',
+            icon: 'appsec',
             desc: 'Offensive VAPT across web, mobile, and ad-tech platforms, CVSS risk re-rating, OWASP Top 10 remediation, and BIMI/DMARC p=reject defense.',
-            chips: ['Burp Suite', 'OWASP', 'CVSS Triage']
+            chips: [['Burp Suite', 'burp'], ['OWASP', 'owasp'], ['CVSS Triage', 'cvss']]
         },
         codesec: {
             title: 'Code & Supply Chain',
             tag: '524+ Repos Audited',
             color: 'var(--c-code)',
+            icon: 'codesec',
             desc: 'Org-wide repository auditing confirming zero active IOCs, CVE patching across 42 repos, strict semantic version pinning, and CI/CD dashboards.',
-            chips: ['GitHub Actions', 'SCA Pinning', 'CI/CD Gates']
+            chips: [['GitHub Actions', 'github'], ['SCA Pinning', 'sca'], ['CI/CD Gates', 'cicd']]
         },
         grc: {
             title: 'GRC & Compliance',
             tag: 'ISO 27001 · SOC 2',
             color: 'var(--c-grc)',
+            icon: 'grc',
             desc: 'Led ISO 27001:2022 Stage-2 surveillance (zero major NCs), clean SOC 2 Type II lifecycle, GDPR/CCPA/DPDPA reviews, and 54 modernized policies.',
-            chips: ['ISO 27001', 'SOC 2 Type II', 'TPRM / DPIA']
+            chips: [['ISO 27001', 'iso'], ['SOC 2 Type II', 'soc2'], ['TPRM / DPIA', 'tprm']]
         },
         aisec: {
             title: 'AI SecOps Multiplier',
             tag: 'Gemini · Claude · RAG',
             color: 'var(--c-ai)',
+            icon: 'gemini',
             desc: 'LLM knowledge base auto-answering vendor TPRM forms, AI-assisted VAPT replication & triage, and DevFlowBot human-in-the-loop PR automation.',
-            chips: ['LLM TPRM', 'Auto-Triage', 'DevFlowBot']
+            chips: [['LLM TPRM', 'gemini'], ['Auto-Triage', 'cvss'], ['DevFlowBot', 'github']]
         }
     };
 
@@ -365,6 +462,7 @@
     const orbitPillBtns = document.querySelectorAll('.orbit-pill-btn');
     const orbitReadout = document.getElementById('orbit-readout');
     const orbitConsole = document.getElementById('orbit-console');
+    const readoutBadge = document.getElementById('orbit-readout-badge');
     const readoutTitle = document.getElementById('orbit-readout-title');
     const readoutTag = document.getElementById('orbit-readout-tag');
     const readoutDesc = document.getElementById('orbit-readout-desc');
@@ -384,14 +482,20 @@
 
         if (orbitConsole) orbitConsole.style.setProperty('--active-pillar', info.color);
         if (orbitReadout) orbitReadout.style.setProperty('--active-pillar', info.color);
+        if (readoutBadge && chipIcons[info.icon]) {
+            readoutBadge.replaceChildren(chipIcons[info.icon]());
+        }
         if (readoutTitle) readoutTitle.textContent = info.title;
         if (readoutTag) readoutTag.textContent = info.tag;
         if (readoutDesc) readoutDesc.textContent = info.desc;
         if (readoutChips) {
-            const nodesToMount = info.chips.map((label) => {
+            const nodesToMount = info.chips.map(([label, iconKey]) => {
                 const span = document.createElement('span');
                 span.className = 'orbit-chip';
-                span.textContent = label;
+                if (chipIcons[iconKey]) span.appendChild(chipIcons[iconKey]());
+                const text = document.createElement('span');
+                text.textContent = label;
+                span.appendChild(text);
                 return span;
             });
             readoutChips.replaceChildren(...nodesToMount);

@@ -3023,3 +3023,58 @@ footer {
     .hero-headline-clean { font-size: 1.05rem; }
     .nav-brand-text { font-size: 1rem; }
 }
+
+/* ==========================================================================
+   v11 Defense-Matrix Radar Security SVG Icon Wells & Brand Chips
+   ========================================================================== */
+.orbit-node-well {
+    stroke-width: 1;
+}
+
+.well-cloud { fill: rgba(138, 180, 248, 0.16); stroke: rgba(138, 180, 248, 0.40); }
+.well-app   { fill: rgba(242, 139, 130, 0.16); stroke: rgba(242, 139, 130, 0.40); }
+.well-code  { fill: rgba(129, 201, 149, 0.16); stroke: rgba(129, 201, 149, 0.40); }
+.well-grc   { fill: rgba(253, 214, 99, 0.16);  stroke: rgba(253, 214, 99, 0.40); }
+.well-ai    { fill: rgba(197, 138, 249, 0.18); stroke: rgba(197, 138, 249, 0.42); }
+
+.orbit-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.3rem 0.68rem;
+}
+
+.orbit-pill-svg {
+    flex-shrink: 0;
+    display: block;
+}
+
+.orbit-readout-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.52rem;
+}
+
+.orbit-readout-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--bg-glass-subtle);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.orbit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.22rem 0.58rem;
+}
+
+.orbit-chip .brand-svg {
+    width: 14px;
+    height: 14px;
+}
