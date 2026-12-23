@@ -1,10 +1,10 @@
 # Chinmay Dhok — Personal Portfolio
 
-Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmaydhok.pages.dev](https://chinmaydhok.pages.dev/), featuring a custom Zero-Trust architecture showcase, modular vanilla CSS/JS, and hardened HTTP security headers.
+Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmaydhok.com](https://chinmaydhok.com/), featuring a custom Zero-Trust architecture showcase, modular vanilla CSS/JS, and hardened HTTP security headers.
 
 ## Architecture & Deployment
 
-- **Hosting**: Cloudflare Pages ([https://chinmaydhok.pages.dev/](https://chinmaydhok.pages.dev/))
+- **Hosting**: Cloudflare Pages ([https://chinmaydhok.com/](https://chinmaydhok.com/))
 - **Stack**: Zero-framework HTML, modular Material 3 CSS (`portfolio.css`, `shared-page.css`), ES6 JavaScript (`portfolio.js`, `shared-page.js`), and a PWA Service Worker (`service-worker.js`)
 - **Security**: Custom `_headers` enforces HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and strict Content Security Policy (CSP) with `script-src 'self'`. Every HTML page has zero inline `<script>` tags and zero inline event handlers, and all external `target="_blank"` links include `rel="noopener noreferrer"`.
 
@@ -25,4 +25,4 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 
 ## Deployment
 
-Deployments are automated via Cloudflare Pages. Pushing changes to `main` builds and publishes updates to [https://chinmaydhok.pages.dev/](https://chinmaydhok.pages.dev/).
+Deployments are automated via Cloudflare Pages. Pushing changes to `main` builds and publishes updates to [https://chinmaydhok.com/](https://chinmaydhok.com/).

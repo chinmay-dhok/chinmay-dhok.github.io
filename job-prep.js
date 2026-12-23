@@ -9,7 +9,7 @@
     const DNS_SIGNATURES = [
         { pattern: /_spf\.google\.com|google-site-verification|gappssmtp/i, name: 'Google Workspace / GCP', cat: 'Cloud & Email' },
         { pattern: /protection\.outlook\.com|selector[12]\._domainkey|microsoft|ms=/i, name: 'Microsoft 365 / Entra ID', cat: 'Identity & Email' },
-        { pattern: /amazonses\.com|aws|cloudfront|route53/i, name: 'AWS / Amazon SES', cat: 'Cloud & Email' },
+        { pattern: /amazonses\.com|\baws\b|cloudfront|route53/i, name: 'AWS / Amazon SES', cat: 'Cloud & Email' },
         { pattern: /salesforce|exacttarget|pardot|sfmc/i, name: 'Salesforce / Marketing Cloud', cat: 'CRM' },
         { pattern: /zendesk/i, name: 'Zendesk', cat: 'Support' },
         { pattern: /freshdesk|freshworks/i, name: 'Freshworks', cat: 'Support' },
@@ -234,7 +234,7 @@
         resultTitle.textContent = `${role} — Readiness Snapshot`;
         scoreNum.textContent = score === null ? '—' : `${score}%`;
         meterTrack.setAttribute('aria-valuenow', String(score ?? 0));
-        meterFill.style.width = `${score ?? 0}%`;
+        meterFill.style.transform = `scaleX(${(score ?? 0) / 100})`;
         scoreMeta.textContent = required.length
             ? `Matched ${matches.length} of ${required.length} detected skills from the JD, plus ${dnsHits.length} DKIM/DNS vendor signals. Tailored for ${levelInfo.label}.`
             : `No standard catalog terms detected — use the Personalized Prompt tab for a custom deep-dive.`;
