@@ -161,62 +161,118 @@
                         <p class="jp-score-meta" id="jp-score-meta" style="margin:0.75rem 0 0"></p>
                     </article>
 
-                    <div class="jp-two-col">
-                        <article class="surface-card">
+                    <div class="jp-tabs" role="tablist" aria-label="Prep workspace sections">
+                        <button type="button" class="jp-tab-btn is-active" role="tab" aria-selected="true" data-jp-tab="overview">
+                            <span class="material-symbols-rounded" aria-hidden="true">dashboard</span>
+                            Overview &amp; Checklist
+                        </button>
+                        <button type="button" class="jp-tab-btn" role="tab" aria-selected="false" data-jp-tab="company">
+                            <span class="material-symbols-rounded" aria-hidden="true">apartment</span>
+                            Company Intel
+                        </button>
+                        <button type="button" class="jp-tab-btn" role="tab" aria-selected="false" data-jp-tab="videos">
+                            <span class="material-symbols-rounded" aria-hidden="true">play_circle</span>
+                            Videos &amp; Resources
+                        </button>
+                        <button type="button" class="jp-tab-btn" role="tab" aria-selected="false" data-jp-tab="prompt">
+                            <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                            Personalized Prompt
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: Overview & Checklist -->
+                    <div class="jp-panel" data-jp-panel="overview">
+                        <div class="jp-two-col" style="margin-bottom:1.25rem">
+                            <article class="surface-card">
+                                <h3 class="jp-card-title" style="margin-bottom:0.85rem">
+                                    <span class="material-symbols-rounded" aria-hidden="true">verified</span>
+                                    Strong Overlap (Your Strengths)
+                                </h3>
+                                <div class="jp-chip-group" id="jp-match-chips"></div>
+                            </article>
+
+                            <article class="surface-card">
+                                <h3 class="jp-card-title" style="margin-bottom:0.85rem">
+                                    <span class="material-symbols-rounded" aria-hidden="true">target</span>
+                                    Priority Gaps to Prepare
+                                </h3>
+                                <div class="jp-chip-group" id="jp-gap-chips"></div>
+                            </article>
+                        </div>
+
+                        <div class="jp-two-col" style="margin-bottom:1.25rem">
+                            <article class="surface-card">
+                                <h3 class="jp-card-title" style="margin-bottom:0.85rem">
+                                    <span class="material-symbols-rounded" aria-hidden="true">quiz</span>
+                                    Likely Interview Topics
+                                </h3>
+                                <ul class="jp-q-list" id="jp-questions"></ul>
+                            </article>
+
+                            <article class="surface-card">
+                                <div class="jp-card-head" style="margin-bottom:0.85rem">
+                                    <h3 class="jp-card-title">
+                                        <span class="material-symbols-rounded" aria-hidden="true">checklist</span>
+                                        Preparation Checklist
+                                    </h3>
+                                    <span class="jp-check-progress" id="jp-check-progress">0 / 0 done</span>
+                                </div>
+                                <ul class="jp-checklist" id="jp-checklist"></ul>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Company Intel & DKIM/DNS Recon -->
+                    <div class="jp-panel" data-jp-panel="company" hidden>
+                        <article class="surface-card" style="margin-bottom:1.25rem">
                             <h3 class="jp-card-title" style="margin-bottom:0.85rem">
                                 <span class="material-symbols-rounded" aria-hidden="true">dns</span>
-                                Detected Tech Stack (DKIM / DNS)
+                                Detected Tech Stack (DKIM / SPF / DMARC)
                             </h3>
                             <div class="jp-chip-group" id="jp-dns-chips"></div>
                         </article>
 
                         <article class="surface-card">
                             <h3 class="jp-card-title" style="margin-bottom:0.85rem">
-                                <span class="material-symbols-rounded" aria-hidden="true">verified</span>
-                                Strong Overlap (Your Strengths)
+                                <span class="material-symbols-rounded" aria-hidden="true">travel_explore</span>
+                                Company Research &amp; Public Recon Links
                             </h3>
-                            <div class="jp-chip-group" id="jp-match-chips"></div>
+                            <div class="jp-recon-grid" id="jp-recon-grid"></div>
                         </article>
                     </div>
 
-                    <div class="jp-two-col">
+                    <!-- Tab 3: Curated Videos & Study Resources -->
+                    <div class="jp-panel" data-jp-panel="videos" hidden>
                         <article class="surface-card">
                             <h3 class="jp-card-title" style="margin-bottom:0.85rem">
-                                <span class="material-symbols-rounded" aria-hidden="true">target</span>
-                                Priority Gaps to Prepare
+                                <span class="material-symbols-rounded" aria-hidden="true">play_circle</span>
+                                Tailored Video Guides &amp; Practice Labs
                             </h3>
-                            <div class="jp-chip-group" id="jp-gap-chips"></div>
-                        </article>
-
-                        <article class="surface-card">
-                            <h3 class="jp-card-title" style="margin-bottom:0.85rem">
-                                <span class="material-symbols-rounded" aria-hidden="true">quiz</span>
-                                Likely Interview Topics
-                            </h3>
-                            <ul class="jp-q-list" id="jp-questions"></ul>
+                            <div class="jp-video-grid" id="jp-video-grid"></div>
                         </article>
                     </div>
 
-                    <article class="surface-card">
-                        <h3 class="jp-card-title" style="margin-bottom:0.85rem">
-                            <span class="material-symbols-rounded" aria-hidden="true">checklist</span>
-                            Preparation Checklist
-                        </h3>
-                        <ul class="jp-checklist" id="jp-checklist"></ul>
-                    </article>
-
-                    <div class="prompt-card">
-                        <div class="prompt-head">
-                            <span class="prompt-label">
-                                <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
-                                Deep-Dive AI Coaching Prompt (Gemini / Claude / ChatGPT)
-                            </span>
-                            <button type="button" class="copy-btn" data-copy-target="jp-ai-prompt" aria-label="Copy AI coaching prompt">
-                                <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-                                <span class="copy-label">Copy prompt</span>
-                            </button>
+                    <!-- Tab 4: Personalized AI Prompt Studio -->
+                    <div class="jp-panel" data-jp-panel="prompt" hidden>
+                        <div class="prompt-card">
+                            <div class="prompt-head">
+                                <span class="prompt-label">
+                                    <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                                    Personalized AI Coaching Prompt (Gemini / Claude / ChatGPT)
+                                </span>
+                                <button type="button" class="copy-btn" data-copy-target="jp-ai-prompt" aria-label="Copy AI coaching prompt">
+                                    <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+                                    <span class="copy-label">Copy prompt</span>
+                                </button>
+                            </div>
+                            <div class="jp-prompt-modes" role="group" aria-label="Choose prompt mode">
+                                <button type="button" class="jp-mode-pill is-active" data-jp-mode="plan" aria-pressed="true">7-Day Study Plan</button>
+                                <button type="button" class="jp-mode-pill" data-jp-mode="mock" aria-pressed="false">Mock Interviewer</button>
+                                <button type="button" class="jp-mode-pill" data-jp-mode="pitch" aria-pressed="false">Resume &amp; Pitch</button>
+                                <button type="button" class="jp-mode-pill" data-jp-mode="design" aria-pressed="false">System Design Drill</button>
+                            </div>
+                            <p class="prompt-body" id="jp-ai-prompt"></p>
                         </div>
-                        <p class="prompt-body" id="jp-ai-prompt"></p>
                     </div>
                 </section>
             </div>

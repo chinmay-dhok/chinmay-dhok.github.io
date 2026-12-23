@@ -264,9 +264,189 @@
     font-weight: 500;
 }
 
+/* Interactive Results Navigation Tabs */
+.jp-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.35rem;
+    border-radius: var(--r-full);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    width: fit-content;
+    max-width: 100%;
+}
+
+.jp-tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-full);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.jp-tab-btn:hover {
+    color: var(--text);
+    background: var(--surface-variant);
+}
+
+.jp-tab-btn.is-active {
+    background: var(--primary);
+    color: var(--cta-ink);
+}
+
+.jp-tab-btn .material-symbols-rounded {
+    font-size: 17px;
+}
+
+.jp-panel[hidden] {
+    display: none;
+}
+
+/* Company Info & Recon Grid */
+.jp-recon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.jp-recon-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.jp-recon-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.jp-recon-card .material-symbols-rounded {
+    color: var(--primary);
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.jp-recon-card strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+}
+
+.jp-recon-card span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Curated Video Resource Cards */
+.jp-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.jp-video-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.jp-video-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.jp-video-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.jp-video-card strong {
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.jp-video-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Personalized Prompt Mode Pills */
+.jp-prompt-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+}
+
+.jp-mode-pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.36rem 0.78rem;
+    border-radius: var(--r-full);
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.jp-mode-pill.is-active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.jp-check-progress {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
 @media (max-width: 860px) {
     .jp-form-grid,
-    .jp-two-col {
+    .jp-two-col,
+    .jp-recon-grid,
+    .jp-video-grid {
         grid-template-columns: 1fr;
+    }
+    .jp-tabs {
+        width: 100%;
+        border-radius: var(--r-sm);
     }
 }

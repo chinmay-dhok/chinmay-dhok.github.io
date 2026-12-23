@@ -97,7 +97,63 @@
     const gapChips = document.getElementById('jp-gap-chips');
     const questionsEl = document.getElementById('jp-questions');
     const checklistEl = document.getElementById('jp-checklist');
+    const checkProgressEl = document.getElementById('jp-check-progress');
+    const reconGridEl = document.getElementById('jp-recon-grid');
+    const videoGridEl = document.getElementById('jp-video-grid');
     const aiPromptEl = document.getElementById('jp-ai-prompt');
+    const tabBtns = document.querySelectorAll('.jp-tab-btn');
+    const tabPanels = document.querySelectorAll('.jp-panel');
+    const modePills = document.querySelectorAll('.jp-mode-pill');
+
+    let currentMode = 'plan';
+    let lastContext = null;
+
+    const activateTab = (tabName) => {
+        tabBtns.forEach((btn) => {
+            const active = btn.dataset.jpTab === tabName;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach((panel) => {
+            panel.hidden = panel.dataset.jpPanel !== tabName;
+        });
+    };
+
+    tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.jpTab));
+    });
+
+    const buildPrompt = (ctx, mode) => {
+        const header = [
+            `Act as a ${ctx.levelInfo.coachRole} preparing me for the "${ctx.role}" role at ${ctx.company} (${ctx.domain}).`,
+            `Experience level: ${ctx.levelInfo.label}. Focus on ${ctx.levelInfo.focus}.`,
+            ctx.dnsHits.length ? `Company tech-stack clues from DKIM/SPF/DMARC DNS records: ${ctx.dnsHits.join('; ')}.` : 'No DNS/DKIM clues provided yet.',
+            `My existing skills: ${ctx.skillsText || 'Not specified'}.`,
+            `Matched JD skills: ${ctx.matches.join(', ') || 'None'}.`,
+            `Gaps to close: ${ctx.gaps.join(', ') || 'None'}.`
+        ];
+        const taskByMode = {
+            plan: `Based on the JD below, create a 7-day focused prep schedule with daily topics, mini hands-on tasks, and 3 smart questions to ask the interviewers.`,
+            mock: `Run an interactive mock interview with me for this role. Ask me ONE realistic question at a time (mixing fundamentals, scenarios, and gap areas), wait for my answer, then grade it and suggest how to make it stronger.`,
+            pitch: `Write (1) a crisp 45-second "Tell me about yourself" pitch tailored to ${ctx.company}, (2) 3 quantified resume bullet ideas highlighting my matched skills, and (3) a brief note framing how I am closing the gaps.`,
+            design: `Give me 2 realistic system-design or troubleshooting scenarios tailored to ${ctx.company}'s stack and this JD, walk through what a strong ${ctx.levelInfo.label} answer covers, and quiz me on trade-offs.`
+        };
+        return [...header, `${taskByMode[mode] || taskByMode.plan}\n\nJD:\n${ctx.jdText}`].join('\n');
+    };
+
+    modePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            currentMode = pill.dataset.jpMode || 'plan';
+            modePills.forEach((p) => {
+                const active = p === pill;
+                p.classList.toggle('is-active', active);
+                p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            if (lastContext && aiPromptEl) {
+                aiPromptEl.textContent = buildPrompt(lastContext, currentMode);
+            }
+        });
+    });
 
     const renderChips = (container, items, cls, emptyMsg) => {
         if (!container) return;
@@ -118,6 +174,30 @@
     };
 
     const escapeWordRegex = (term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    const makeLinkCard = (cls, href, icon, title, subtitle) => {
+        const a = document.createElement('a');
+        a.className = cls;
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        if (icon) {
+            const i = document.createElement('span');
+            i.className = 'material-symbols-rounded';
+            i.setAttribute('aria-hidden', 'true');
+            i.textContent = icon;
+            a.appendChild(i);
+        }
+        const wrap = document.createElement('div');
+        const st = document.createElement('strong');
+        st.textContent = title;
+        const sp = document.createElement('span');
+        sp.textContent = subtitle;
+        wrap.appendChild(st);
+        wrap.appendChild(sp);
+        a.appendChild(wrap);
+        return a;
+    };
 
     const analyze = () => {
         const company = elCompany.value.trim() || 'Target Company';
@@ -157,7 +237,7 @@
         meterFill.style.width = `${score ?? 0}%`;
         scoreMeta.textContent = required.length
             ? `Matched ${matches.length} of ${required.length} detected skills from the JD, plus ${dnsHits.length} DKIM/DNS vendor signals. Tailored for ${levelInfo.label}.`
-            : `No standard catalog terms detected — use the AI coaching prompt below for a custom deep-dive.`;
+            : `No standard catalog terms detected — use the Personalized Prompt tab for a custom deep-dive.`;
 
         renderChips(dnsChips, dnsHits, 'jp-chip-dns', 'Paste SPF, DKIM, or DMARC records above to infer email, cloud, SSO, and security vendors.');
         renderChips(matchChips, matches, 'jp-chip-match', 'Add your current skills above to highlight overlapping strengths.');
@@ -190,6 +270,12 @@
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { saved = {}; }
 
+        const updateProgress = () => {
+            if (!checkProgressEl) return;
+            const doneCount = checkSteps.filter((s) => Boolean(saved[s])).length;
+            checkProgressEl.textContent = `${doneCount} / ${checkSteps.length} done`;
+        };
+
         checklistEl.replaceChildren(...checkSteps.map((step) => {
             const li = document.createElement('li');
             const label = document.createElement('label');
@@ -202,6 +288,7 @@
                 label.classList.toggle('is-done', cb.checked);
                 saved[step] = cb.checked;
                 try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch { /* ignore */ }
+                updateProgress();
             });
             const span = document.createElement('span');
             span.textContent = step;
@@ -210,19 +297,75 @@
             li.appendChild(label);
             return li;
         }));
+        updateProgress();
 
-        // 5. Copyable AI coaching prompt
-        const promptParts = [
-            `Act as a ${levelInfo.coachRole} preparing me for the "${role}" role at ${company} (${domain}).`,
-            `Experience level: ${levelInfo.label}. Focus on ${levelInfo.focus}.`,
-            dnsHits.length ? `Company tech-stack clues from DKIM/SPF/DMARC DNS records: ${dnsHits.join('; ')}.` : 'No DNS/DKIM clues provided yet.',
-            `My existing skills: ${skillsText || 'Not specified'}.`,
-            `Matched JD skills: ${matches.join(', ') || 'None'}.`,
-            `Gaps to close: ${gaps.join(', ') || 'None'}.`,
-            `Based on the JD below, give me: (1) a 7-day focused prep schedule, (2) 5 realistic interview questions with strong answer outlines for a ${levelInfo.label} candidate, and (3) smart questions to ask the interviewers.\n\nJD:\n${jdText}`
-        ];
-        aiPromptEl.textContent = promptParts.join('\n');
+        // 5. Company Research & Public Recon Links
+        if (reconGridEl) {
+            const qCompany = encodeURIComponent(company);
+            const qDomain = encodeURIComponent(domain);
+            const qRole = encodeURIComponent(`${company} ${role} interview questions`);
+            const qTech = encodeURIComponent(`"${company}" engineering blog tech stack`);
+            const reconCards = [
+                makeLinkCard('jp-recon-card', `https://mxtoolbox.com/SuperTool.aspx?action=spf%3a${qDomain}&run=toolpage`, 'dns', 'Inspect SPF / DNS Records', `Look up live mail & cloud records for ${domain}`),
+                makeLinkCard('jp-recon-card', `https://www.google.com/search?q=${qTech}`, 'article', 'Engineering Blog & Stack', `Search public architecture & tooling posts from ${company}`),
+                makeLinkCard('jp-recon-card', `https://www.google.com/search?q=${qRole}`, 'forum', 'Interview Experiences', `Find common questions asked for ${role} at ${company}`),
+                makeLinkCard('jp-recon-card', `https://www.linkedin.com/search/results/people/?keywords=${qCompany}%20${encodeURIComponent(role)}`, 'group', 'Find Team Peers on LinkedIn', `Explore who currently works in similar roles at ${company}`)
+            ];
+            reconGridEl.replaceChildren(...reconCards);
+        }
 
+        // 6. Tailored Video Guides & Practice Labs
+        if (videoGridEl) {
+            const videoTopics = [
+                {
+                    tag: 'Core Role Prep',
+                    title: `${role} — Interview Walkthrough`,
+                    desc: `Targeted video walkthroughs for ${levelInfo.label} candidates.`,
+                    href: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${role} interview questions ${levelKey}`)}`
+                },
+                ...(gaps.slice(0, 2).map((gap) => ({
+                    tag: 'Gap Closer',
+                    title: `Learn ${gap} Fast (Crash Course)`,
+                    desc: `High-signal tutorials to close this JD skill gap quickly.`,
+                    href: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${gap} crash course tutorial interview`)}`
+                }))),
+                {
+                    tag: 'Hands-On Academy',
+                    title: 'CyberSkills Academy (Free 12-Week Path)',
+                    desc: 'Interactive modules, labs, and guided exercises for AppSec, CodeSec, CloudSec & GRC.',
+                    href: 'https://chinmay-dhok.github.io/learning/'
+                }
+            ];
+            videoGridEl.replaceChildren(...videoTopics.map((v) => {
+                const a = document.createElement('a');
+                a.className = 'jp-video-card';
+                a.href = v.href;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                const tag = document.createElement('span');
+                tag.className = 'jp-video-tag';
+                const ic = document.createElement('span');
+                ic.className = 'material-symbols-rounded';
+                ic.setAttribute('aria-hidden', 'true');
+                ic.textContent = v.tag === 'Hands-On Academy' ? 'school' : 'play_circle';
+                tag.appendChild(ic);
+                tag.appendChild(document.createTextNode(v.tag));
+                const st = document.createElement('strong');
+                st.textContent = v.title;
+                const p = document.createElement('p');
+                p.textContent = v.desc;
+                a.appendChild(tag);
+                a.appendChild(st);
+                a.appendChild(p);
+                return a;
+            }));
+        }
+
+        // 7. Personalized AI Coaching Prompt
+        lastContext = { company, domain, role, levelInfo, dnsHits, jdText, skillsText, matches, gaps };
+        if (aiPromptEl) aiPromptEl.textContent = buildPrompt(lastContext, currentMode);
+
+        activateTab('overview');
         results.hidden = false;
         results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
