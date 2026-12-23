@@ -88,7 +88,7 @@
                         <div class="jp-form-grid">
                             <div class="jp-field">
                                 <label class="jp-label" for="jp-company">Company Name</label>
-                                <input class="jp-input" id="jp-company" type="text" placeholder="e.g. Acme Financial" autocomplete="off">
+                                <input class="jp-input" id="jp-company" type="text" placeholder="e.g. Acme Corp" autocomplete="off">
                             </div>
                             <div class="jp-field">
                                 <label class="jp-label" for="jp-domain">Company Domain</label>
@@ -96,8 +96,20 @@
                             </div>
                             <div class="jp-field">
                                 <label class="jp-label" for="jp-role">Target Role Title</label>
-                                <input class="jp-input" id="jp-role" type="text" placeholder="e.g. Senior Cloud Security Engineer" autocomplete="off">
+                                <input class="jp-input" id="jp-role" type="text" placeholder="e.g. Cloud Security Analyst" autocomplete="off">
                             </div>
+                        </div>
+
+                        <div class="jp-field">
+                            <label class="jp-label" for="jp-level">
+                                <span>Experience Level</span>
+                                <span class="jp-hint">Tailors interview questions, checklist &amp; AI prompt</span>
+                            </label>
+                            <select class="jp-input" id="jp-level">
+                                <option value="fresher">Fresher / Entry-Level (0–2 yrs)</option>
+                                <option value="intermediate" selected>Intermediate (2–5 yrs)</option>
+                                <option value="senior">Senior / Lead (5+ yrs)</option>
+                            </select>
                         </div>
 
                         <div class="jp-field">
@@ -105,7 +117,7 @@
                                 <span>DKIM / SPF / DMARC / DNS TXT Signals</span>
                                 <span class="jp-hint">Optional — detects email, cloud, CRM, SSO &amp; security vendors</span>
                             </label>
-                            <textarea class="jp-textarea jp-textarea-mono" id="jp-dns" placeholder="Paste DNS TXT, SPF, DKIM selector, or email headers (e.g. v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:servers.mcsv.net ... selector1._domainkey)"></textarea>
+                            <textarea class="jp-textarea jp-textarea-mono" id="jp-dns" placeholder="Paste DNS TXT, SPF, DKIM selector, or email headers (e.g. v=spf1 include:_spf.google.com include:spf.protection.outlook.com ... selector1._domainkey)"></textarea>
                         </div>
 
                         <div class="jp-field">
@@ -119,9 +131,9 @@
                         <div class="jp-field">
                             <label class="jp-label" for="jp-skills">
                                 <span>Your Knowledge &amp; Experience</span>
-                                <span class="jp-hint">Pre-filled with a baseline — edit anytime</span>
+                                <span class="jp-hint">Edit with your own skills (comma-separated)</span>
                             </label>
-                            <textarea class="jp-textarea" id="jp-skills">GCP, Azure, AWS, Terraform, IAM, Zero Trust, Tailscale, Kubernetes, Docker, GitHub Actions, CI/CD, Python, SQL, Burp Suite, OWASP, VAPT, SAST, SCA, ISO 27001, SOC 2, GDPR, TPRM, NIST CSF, LLM Security</textarea>
+                            <textarea class="jp-textarea" id="jp-skills" placeholder="e.g. Python, SQL, Linux, Git, AWS, Docker, Networking, OWASP, Communication..."></textarea>
                         </div>
 
                         <div class="jp-actions">
@@ -129,11 +141,8 @@
                                 <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
                                 Generate Prep Blueprint
                             </button>
-                            <a class="btn btn-secondary" href="https://chinmay-dhok.github.io/marsh-de-interview-bootcamp/" target="_blank" rel="noopener noreferrer">
-                                Reference: Data Engineering Academy
-                            </a>
                         </div>
-                        <p class="jp-privacy-note">Runs 100% locally in your browser. Nothing you paste is sent to any server.</p>
+                        <p class="jp-privacy-note">Built for everyone — freshers, career switchers, intermediate, and senior engineers. Runs 100% locally in your browser.</p>
                     </form>
                 </section>
 

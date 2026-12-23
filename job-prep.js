@@ -44,11 +44,34 @@
     ];
 
     const SAMPLE_DATA = {
-        company: 'Northstar Risk Analytics',
-        domain: 'northstarrisk.example',
-        role: 'Senior Security & Data Platform Engineer',
-        dns: 'v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:sendgrid.net include:pphosted.com -all\nselector1._domainkey.northstarrisk.example\nv=DMARC1; p=reject; rua=mailto:dmarc@northstarrisk.example',
-        jd: 'We are looking for a Senior Security & Data Platform Engineer to secure our multi-cloud (GCP, Azure) and modern data stack (PySpark, Databricks, SQL, FastAPI, Airflow, Medallion Architecture). Responsibilities include Zero Trust IAM, Terraform IaC hardening, CI/CD security gates (GitHub Actions, SAST, SCA, SBOM), OWASP API testing, SOC 2 and ISO 27001 compliance readiness, TPRM vendor assessments, and email authentication governance (DMARC, DKIM, SPF).'
+        company: 'Acme Cloud Systems',
+        domain: 'acmecloud.example',
+        role: 'Cybersecurity & Cloud Engineer',
+        level: 'intermediate',
+        dns: 'v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:sendgrid.net include:pphosted.com -all\nselector1._domainkey.acmecloud.example\nv=DMARC1; p=reject; rua=mailto:dmarc@acmecloud.example',
+        jd: 'We are looking for a Cybersecurity & Cloud Engineer to help secure our cloud infrastructure (GCP, AWS, Azure), automate CI/CD security checks (GitHub Actions, SAST, SCA, Docker), manage IAM and Zero Trust access, and support SOC 2 and ISO 27001 compliance. Hands-on familiarity with Python, SQL, OWASP testing, Terraform, and email authentication (DMARC, DKIM, SPF) is a plus.',
+        skills: 'Linux, Git, Python, SQL, AWS, Docker, IAM, OWASP, GitHub Actions'
+    };
+
+    const LEVEL_META = {
+        fresher: {
+            label: 'Fresher / Entry-Level (0–2 yrs)',
+            coachRole: 'supportive senior mentor and hiring manager',
+            focus: 'core fundamentals, hands-on mini-projects, clear thinking, and willingness to learn',
+            qExtra: 'Walk through a college project, lab, or home-lab exercise where you applied a concept from this JD.'
+        },
+        intermediate: {
+            label: 'Intermediate (2–5 yrs)',
+            coachRole: 'hands-on engineering manager',
+            focus: 'real-world troubleshooting, delivery ownership, and practical architecture trade-offs',
+            qExtra: 'Describe a production issue or incident you resolved and what guardrails you added afterward.'
+        },
+        senior: {
+            label: 'Senior / Lead (5+ yrs)',
+            coachRole: 'Principal architect and VP of Engineering',
+            focus: 'system design at scale, cross-team governance, risk prioritization, and measurable business outcomes',
+            qExtra: 'How do you balance delivery speed with security controls, compliance readiness, and stakeholder alignment?'
+        }
     };
 
     const form = document.getElementById('jp-form');
@@ -57,6 +80,7 @@
     const elCompany = document.getElementById('jp-company');
     const elDomain = document.getElementById('jp-domain');
     const elRole = document.getElementById('jp-role');
+    const elLevel = document.getElementById('jp-level');
     const elDns = document.getElementById('jp-dns');
     const elJd = document.getElementById('jp-jd');
     const elSkills = document.getElementById('jp-skills');
@@ -99,6 +123,8 @@
         const company = elCompany.value.trim() || 'Target Company';
         const domain = elDomain.value.trim() || 'company domain';
         const role = elRole.value.trim() || 'Target Role';
+        const levelKey = elLevel?.value || 'intermediate';
+        const levelInfo = LEVEL_META[levelKey] || LEVEL_META.intermediate;
         const dnsText = elDns.value.trim();
         const jdText = elJd.value.trim();
         const skillsText = elSkills.value.trim();
@@ -121,25 +147,25 @@
 
         const score = required.length ? Math.round((matches.length / required.length) * 100) : 70;
 
-        resultEyebrow.textContent = `${company} (${domain})`;
+        resultEyebrow.textContent = `${company} (${domain}) · ${levelInfo.label}`;
         resultTitle.textContent = `${role} — Readiness Snapshot`;
         scoreNum.textContent = `${score}%`;
         meterTrack.setAttribute('aria-valuenow', String(score));
         meterFill.style.width = `${score}%`;
         scoreMeta.textContent = required.length
-            ? `Matched ${matches.length} of ${required.length} detected technologies/frameworks from the JD, plus ${dnsHits.length} DKIM/DNS vendor signals.`
+            ? `Matched ${matches.length} of ${required.length} detected skills from the JD, plus ${dnsHits.length} DKIM/DNS vendor signals. Tailored for ${levelInfo.label}.`
             : `No standard catalog terms detected — use the AI coaching prompt below for a custom deep-dive.`;
 
         renderChips(dnsChips, dnsHits, 'jp-chip-dns', 'Paste SPF, DKIM, or DMARC records above to infer email, cloud, SSO, and security vendors.');
-        renderChips(matchChips, matches, 'jp-chip-match', 'Add your skills above to highlight overlapping strengths.');
-        renderChips(gapChips, gaps, 'jp-chip-gap', 'No major keyword gaps detected — focus on system design depth and metrics.');
+        renderChips(matchChips, matches, 'jp-chip-match', 'Add your current skills above to highlight overlapping strengths.');
+        renderChips(gapChips, gaps, 'jp-chip-gap', 'No major keyword gaps detected — focus on fundamentals, examples, and clear communication.');
 
-        // 3. Build targeted interview questions
+        // 3. Build targeted interview questions for selected level
         const qItems = [
-            ['Architecture & Stack', `Walk through how you would design a secure ${role} workflow at ${company}, incorporating ${matches.slice(0, 3).join(', ') || 'their core platform'}.`],
-            ['Gap Deep-Dive', gaps.length ? `How would you ramp up quickly on ${gaps.slice(0, 3).join(', ')} using hands-on labs or sandbox proofs of concept?` : 'Which past architecture decision had the biggest measurable impact on risk reduction or latency?'],
-            ['Operational Signals', dnsHits.length ? `Their DNS/DKIM suggests ${dnsHits.slice(0, 2).map((x) => x.split(' · ')[0]).join(' and ')}. Be ready to discuss SSO, email hardening (DMARC/DKIM/SPF), and vendor risk integration.` : 'Prepare questions about their identity provider, CI/CD release gates, and incident response SLAs.'],
-            ['Compliance & Trade-offs', `How do you balance delivery speed with security controls and audit readiness for a team like ${company}?`]
+            ['Role Fundamentals', `Explain how your strengths in ${matches.slice(0, 3).join(', ') || 'your core area'} help you succeed as a ${levelInfo.label} ${role} at ${company}.`],
+            ['Gap Deep-Dive', gaps.length ? `How would you ramp up quickly on ${gaps.slice(0, 3).join(', ')} using hands-on labs or small practice projects?` : 'Which past project best demonstrates your impact and problem-solving approach?'],
+            ['Operational Signals', dnsHits.length ? `Their DNS/DKIM suggests ${dnsHits.slice(0, 2).map((x) => x.split(' · ')[0]).join(' and ')}. Be ready to discuss SSO, email hardening (DMARC/DKIM/SPF), and vendor integration.` : 'Prepare questions about their team workflow, tooling stack, and how success is measured in the first 90 days.'],
+            ['Level-Specific Scenario', levelInfo.qExtra]
         ];
         questionsEl.replaceChildren(...qItems.map(([head, body]) => {
             const li = document.createElement('li');
@@ -152,12 +178,12 @@
 
         // 4. Interactive preparation checklist
         const checkSteps = [
-            `Map your top 2 STAR stories directly to ${matches.slice(0, 2).join(' & ') || 'the role core responsibilities'}.`,
-            gaps.length ? `Study core concepts & trade-offs for: ${gaps.slice(0, 4).join(', ')}.` : 'Review advanced system-design trade-offs and failure modes for the JD.',
-            dnsHits.length ? `Verify ${company}'s stack clues (${dnsHits.slice(0, 3).map((x) => x.split(' · ')[0]).join(', ')}) and prepare 1–2 relevant integration points.` : `Check public DNS / SPF / DKIM records for ${domain} to understand their SaaS & cloud footprint.`,
-            `Draft 3 sharp questions for the hiring manager about ${company}'s roadmap, security/data maturity, and 90-day success metrics.`
+            `Prepare 2 clear STAR stories mapped to ${matches.slice(0, 2).join(' & ') || 'the core role responsibilities'}.`,
+            gaps.length ? `Study fundamentals & build a quick practice note for: ${gaps.slice(0, 4).join(', ')}.` : `Deepen your examples around ${levelInfo.focus}.`,
+            dnsHits.length ? `Review ${company}'s stack clues (${dnsHits.slice(0, 3).map((x) => x.split(' · ')[0]).join(', ')}) and how they fit the role.` : `Check public DNS / SPF / DKIM records for ${domain} to understand their SaaS & cloud footprint.`,
+            `Draft 3 thoughtful questions for the interviewers tailored to a ${levelInfo.label} hire.`
         ];
-        const storageKey = `jp-checks-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        const storageKey = `jp-checks-${levelKey}-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { saved = {}; }
 
@@ -183,12 +209,13 @@
 
         // 5. Copyable AI coaching prompt
         const promptParts = [
-            `Act as a Principal hiring manager preparing me for the "${role}" role at ${company} (${domain}).`,
+            `Act as a ${levelInfo.coachRole} preparing me for the "${role}" role at ${company} (${domain}).`,
+            `Experience level: ${levelInfo.label}. Focus on ${levelInfo.focus}.`,
             dnsHits.length ? `Company tech-stack clues from DKIM/SPF/DMARC DNS records: ${dnsHits.join('; ')}.` : 'No DNS/DKIM clues provided yet.',
             `My existing skills: ${skillsText || 'Not specified'}.`,
             `Matched JD skills: ${matches.join(', ') || 'None'}.`,
             `Gaps to close: ${gaps.join(', ') || 'None'}.`,
-            `Based on the JD below, give me: (1) a 7-day focused prep schedule, (2) 5 realistic technical + scenario interview questions with strong answer outlines, and (3) smart questions to ask the interviewers.\n\nJD:\n${jdText}`
+            `Based on the JD below, give me: (1) a 7-day focused prep schedule, (2) 5 realistic interview questions with strong answer outlines for a ${levelInfo.label} candidate, and (3) smart questions to ask the interviewers.\n\nJD:\n${jdText}`
         ];
         aiPromptEl.textContent = promptParts.join('\n');
 
@@ -205,8 +232,10 @@
         elCompany.value = SAMPLE_DATA.company;
         elDomain.value = SAMPLE_DATA.domain;
         elRole.value = SAMPLE_DATA.role;
+        if (elLevel) elLevel.value = SAMPLE_DATA.level;
         elDns.value = SAMPLE_DATA.dns;
         elJd.value = SAMPLE_DATA.jd;
+        if (!elSkills.value.trim()) elSkills.value = SAMPLE_DATA.skills;
         analyze();
     });
 
