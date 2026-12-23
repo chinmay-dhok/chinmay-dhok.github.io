@@ -29,5 +29,14 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 
 ## Deployment
 
-- **Cloudflare Pages**: Pushes to `main` build and publish to [https://chinmaydhok.com/](https://chinmaydhok.com/).
+- **Cloudflare Pages**: Pushes to `main` build and publish to [https://chinmaydhok.com/](https://chinmaydhok.com/) (SSL/TLS **Full (strict)**, **Always Use HTTPS** enabled).
 - **Google Cloud Run**: Runs directly from `server.js` (`nodejs22`, `--no-build`) with identical hardened security headers and gzip compression.
+
+### Live Ecosystem (Cloudflare Pages)
+
+| App | Live URL | Source Repo |
+| :--- | :--- | :--- |
+| **Portfolio & Subpages** | [https://chinmaydhok.com/](https://chinmaydhok.com/) (`www.chinmaydhok.com`) | `chinmay-dhok/chinmay-dhok.github.io` |
+| **CyberSkills Academy** | [https://learning.chinmaydhok.com/](https://learning.chinmaydhok.com/) | `chinmay-dhok/learning` |
+| **Risk & Claims Medallion Platform** | [https://bootcamp.chinmaydhok.com/](https://bootcamp.chinmaydhok.com/) | `chinmay-dhok/marsh-de-interview-bootcamp` (`docs/`) |
+| **Strategic Playbook** | [https://chinmaydhok.com/strategic-playbook.html](https://chinmaydhok.com/strategic-playbook.html) | `chinmay-dhok/chinmay-dhok.github.io` |
