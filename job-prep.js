@@ -139,19 +139,22 @@
             .filter((sig) => sig.pattern.test(dnsText))
             .map((sig) => `${sig.name} · ${sig.cat}`);
 
-        // 2. Match skills mentioned in JD vs user's skills
-        const required = TECH_CATALOG.filter((term) => new RegExp(`\\b${escapeWordRegex(term)}\\b`, 'i').test(jdText));
-        const userLower = skillsText.toLowerCase();
-        const matches = required.filter((term) => userLower.includes(term.toLowerCase()));
-        const gaps = required.filter((term) => !userLower.includes(term.toLowerCase()));
+        // 2. Match skills mentioned in JD vs user's skills (hyphen-safe boundaries so "go-to-market" != "Go" and "Django" != "Go")
+        const hasTerm = (haystack, term) => {
+            const esc = escapeWordRegex(term);
+            return new RegExp(`(?:^|[\\s,;/()|:])${esc}(?:$|[\\s,;/()|:.!?])`, 'i').test(haystack);
+        };
+        const required = TECH_CATALOG.filter((term) => hasTerm(jdText, term));
+        const matches = required.filter((term) => hasTerm(skillsText, term));
+        const gaps = required.filter((term) => !hasTerm(skillsText, term));
 
-        const score = required.length ? Math.round((matches.length / required.length) * 100) : 70;
+        const score = required.length ? Math.round((matches.length / required.length) * 100) : null;
 
         resultEyebrow.textContent = `${company} (${domain}) · ${levelInfo.label}`;
         resultTitle.textContent = `${role} — Readiness Snapshot`;
-        scoreNum.textContent = `${score}%`;
-        meterTrack.setAttribute('aria-valuenow', String(score));
-        meterFill.style.width = `${score}%`;
+        scoreNum.textContent = score === null ? '—' : `${score}%`;
+        meterTrack.setAttribute('aria-valuenow', String(score ?? 0));
+        meterFill.style.width = `${score ?? 0}%`;
         scoreMeta.textContent = required.length
             ? `Matched ${matches.length} of ${required.length} detected skills from the JD, plus ${dnsHits.length} DKIM/DNS vendor signals. Tailored for ${levelInfo.label}.`
             : `No standard catalog terms detected — use the AI coaching prompt below for a custom deep-dive.`;
@@ -176,7 +179,7 @@
             return li;
         }));
 
-        // 4. Interactive preparation checklist
+        // 4. Interactive preparation checklist (keyed by step text so stale indexes never leak)
         const checkSteps = [
             `Prepare 2 clear STAR stories mapped to ${matches.slice(0, 2).join(' & ') || 'the core role responsibilities'}.`,
             gaps.length ? `Study fundamentals & build a quick practice note for: ${gaps.slice(0, 4).join(', ')}.` : `Deepen your examples around ${levelInfo.focus}.`,
@@ -187,16 +190,17 @@
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { saved = {}; }
 
-        checklistEl.replaceChildren(...checkSteps.map((step, idx) => {
+        checklistEl.replaceChildren(...checkSteps.map((step) => {
             const li = document.createElement('li');
             const label = document.createElement('label');
-            label.className = 'jp-check-item' + (saved[idx] ? ' is-done' : '');
+            const checked = Boolean(saved[step]);
+            label.className = 'jp-check-item' + (checked ? ' is-done' : '');
             const cb = document.createElement('input');
             cb.type = 'checkbox';
-            cb.checked = Boolean(saved[idx]);
+            cb.checked = checked;
             cb.addEventListener('change', () => {
                 label.classList.toggle('is-done', cb.checked);
-                saved[idx] = cb.checked;
+                saved[step] = cb.checked;
                 try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch { /* ignore */ }
             });
             const span = document.createElement('span');
