@@ -14,15 +14,20 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 - `portfolio.css` / `portfolio.js` — Main portfolio Material 3 dark-default & light-theme design system and interactivity
 - `shared-page.css` / `shared-page.js` — Shared Material 3 stylesheet and zero-inline-JS script powering all 9 internal pages (theme sync, mobile drawer, scroll reveals, clipboard copy buttons, SW registration)
 - `strategic-playbook.html` — Strategic IT & Cloud Security Playbook sub-page
+- `job-prep.html` / `job-prep.css` / `job-prep.js` — Job Prep & Role Intelligence Studio (DKIM/DNS vendor detection + JD gap analyzer)
 - `gemini-spark.html` & `sparks/` — Gemini Tasks & Scheduled Agents (formerly Spark) workflow library and individual workflow blueprints
 - `cover-letter.html` — Interactive cover letter & print-ready sheet
 - `parents.html` — Marathi + English family portfolio overview
-- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v12`)
+- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v15`) covering all 11 HTML pages
 - `manifest.json` & `icons/` — PWA web manifest, app icons, and screenshots
+- `robots.txt` & `sitemap.xml` — Search engine crawling and sitemap for `https://chinmaydhok.com/`
+- `server.js` & `package.json` — Zero-dependency Node.js 22 Cloud Run server with hardened headers, gzip compression, and `/healthz`
+- `.github/workflows/security-ci.yml` — Automated JS syntax, strict CSP hygiene, server smoke test, Trivy scan, and Gitleaks secret scan
 - `Chinmay_Dhok_Resume_2026.pdf` & `Chinmay_Dhok_Cover_Letter.pdf` — Current PDF documents
 - `archived/` — Previous classic resume PDFs
 - `_headers` — Cloudflare Pages HTTP security header configuration
 
 ## Deployment
 
-Deployments are automated via Cloudflare Pages. Pushing changes to `main` builds and publishes updates to [https://chinmaydhok.com/](https://chinmaydhok.com/).
+- **Cloudflare Pages**: Pushes to `main` build and publish to [https://chinmaydhok.com/](https://chinmaydhok.com/).
+- **Google Cloud Run**: Runs directly from `server.js` (`nodejs22`, `--no-build`) with identical hardened security headers and gzip compression.
