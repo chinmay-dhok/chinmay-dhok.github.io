@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SecBot — Auto-Adapting Festival Mascot, Threat Brief & AI Pulse
+   SecBot v2 — Auto-Adapting Security Shield Mascot, Official Advisories & Game
    Strict CSP safe: zero inline scripts, zero inline event handlers, DOM APIs only.
    ========================================================================== */
 (() => {
@@ -23,50 +23,50 @@
         return node;
     };
 
-    // Year-aware festival calendar (India + global highlights)
+    // Automatic date-driven festival calendar (no manual picker)
     const FESTIVALS = [
         {
             id: 'christmas',
-            label: 'Christmas',
-            badge: '🎅 Christmas Edition',
-            accent: '#ef4444',
-            greeting: 'Merry Christmas! Keep your buckets private & your audit list checked twice.',
-            glyphs: ['❄', '✦', '·', '✻'],
+            badge: '🎅 Christmas Watch',
+            accent: '#f87171',
+            greeting: 'Merry Christmas! Let it snow — zero public buckets & strict CSP.',
+            autoFx: true,
+            glyphs: ['❄', '❅', '·', '✦'],
             match: (y, m, d) => m === 12 && d >= 20 && d <= 27
         },
         {
             id: 'newyear',
-            label: 'New Year',
             badge: '🎉 New Year Edition',
-            accent: '#a855f7',
-            greeting: 'Happy New Year! Wishing you 99.99% uptime and zero critical CVEs.',
+            accent: '#c084fc',
+            greeting: 'Happy New Year! May your uptime hit 99.99% and CVEs stay zero.',
+            autoFx: true,
             glyphs: ['✦', '★', '·', '✧'],
             match: (y, m, d) => (m === 12 && d >= 28) || (m === 1 && d <= 3)
         },
         {
             id: 'sankranti',
-            label: 'Sankranti',
             badge: '🪁 Makar Sankranti',
-            accent: '#f59e0b',
-            greeting: 'Happy Makar Sankranti & Pongal! Fly high, keep egress locked tight.',
-            glyphs: ['◆', '✦', '·', '◇'],
+            accent: '#fbbf24',
+            greeting: 'Happy Makar Sankranti & Pongal! Fly high with tight egress rules.',
+            autoFx: false,
+            glyphs: ['◆', '✦', '·'],
             match: (y, m, d) => m === 1 && d >= 13 && d <= 16
         },
         {
             id: 'republic',
-            label: 'Republic Day',
             badge: '🇮🇳 Republic Day',
-            accent: '#f97316',
-            greeting: 'Happy Republic Day! Resilient systems, sovereign trust, Zero-Trust by design.',
+            accent: '#fb923c',
+            greeting: 'Happy Republic Day! Resilient systems & Zero-Trust by design.',
+            autoFx: false,
             glyphs: ['●', '✦', '·'],
             match: (y, m, d) => m === 1 && d >= 25 && d <= 27
         },
         {
             id: 'holi',
-            label: 'Holi',
             badge: '🎨 Holi Edition',
-            accent: '#ec4899',
-            greeting: 'Happy Holi! Splash colors on the UI, keep your CSP headers crystal strict.',
+            accent: '#f472b6',
+            greeting: 'Happy Holi! Splash color on the UI, keep CSP crystal strict.',
+            autoFx: true,
             glyphs: ['●', '✦', '◉', '·'],
             match: (y, m, d) =>
                 (y === 2026 && m === 3 && d >= 3 && d <= 5) ||
@@ -75,19 +75,19 @@
         },
         {
             id: 'independence',
-            label: 'Independence',
             badge: '🇮🇳 Independence Day',
-            accent: '#22c55e',
-            greeting: 'Happy Independence Day! Celebrate freedom from static keys & legacy VPNs.',
+            accent: '#4ade80',
+            greeting: 'Happy Independence Day! Freedom from static keys & legacy VPNs.',
+            autoFx: false,
             glyphs: ['●', '✦', '·'],
             match: (y, m, d) => m === 8 && d >= 14 && d <= 16
         },
         {
             id: 'ganesh',
-            label: 'Ganeshotsav',
             badge: '🪔 Ganesh Chaturthi',
             accent: '#fb923c',
-            greeting: 'Ganpati Bappa Morya! Removing obstacles, bugs, and cloud misconfigs.',
+            greeting: 'Ganpati Bappa Morya! Clearing obstacles, bugs & misconfigs.',
+            autoFx: false,
             glyphs: ['✦', '·', '✧'],
             match: (y, m, d) =>
                 (y === 2026 && m === 9 && d >= 13 && d <= 24) ||
@@ -95,10 +95,10 @@
         },
         {
             id: 'dussehra',
-            label: 'Dussehra',
             badge: '🏹 Navratri / Dussehra',
-            accent: '#f59e0b',
-            greeting: 'Happy Dussehra! Victory of least privilege over IAM wildcard chaos.',
+            accent: '#fbbf24',
+            greeting: 'Happy Dussehra! Victory of least privilege over IAM * chaos.',
+            autoFx: false,
             glyphs: ['✦', '★', '·'],
             match: (y, m, d) =>
                 (y === 2026 && m === 10 && d >= 18 && d <= 22) ||
@@ -106,10 +106,10 @@
         },
         {
             id: 'diwali',
-            label: 'Diwali',
             badge: '🪔 Diwali Edition',
             accent: '#facc15',
-            greeting: 'Happy Diwali! Bright lights, clean logs, and zero dark-web leaks.',
+            greeting: 'Happy Diwali! Bright lights, clean logs & zero dark-web leaks.',
+            autoFx: true,
             glyphs: ['✦', '✧', '·', '★'],
             match: (y, m, d) =>
                 (y === 2026 && m === 11 && d >= 6 && d <= 11) ||
@@ -120,10 +120,10 @@
 
     const DEFAULT_MODE = {
         id: 'default',
-        label: 'Classic',
         badge: '🛡️ Zero-Trust SecBot',
         accent: '#60a5fa',
-        greeting: 'All shields nominal. Tap me for trending threats, AI updates, or a quick laugh.',
+        greeting: 'Shields up! Tap me for CERT-In, CISA, Hacker News & AI briefs.',
+        autoFx: false,
         glyphs: ['✦', '·']
     };
 
@@ -135,163 +135,199 @@
         return FESTIVALS.find((f) => f.match(y, m, d)) || DEFAULT_MODE;
     };
 
-    // Curated Threat / AI / Quip feeds (static-safe, easy to auto-refresh via GitHub Actions JSON later)
+    // Official advisories, reputed security newsletters & AI feeds
     const FEEDS = {
         threats: [
             {
-                tag: 'ZERO-DAY WATCH',
-                title: 'Edge Appliance & VPN Exploitation',
-                detail: 'Attackers keep targeting internet-facing VPNs, firewalls, and SSO gateways before patch windows close.',
+                tag: 'OFFICIAL · INDIA',
+                title: 'CERT-In Advisories & Vulnerability Notes',
+                detail: 'India\'s national cyber emergency response team publishes critical advisories, CVEs & incident guidance.',
+                url: 'https://www.cert-in.org.in/',
+                cta: 'Open CERT-In'
+            },
+            {
+                tag: 'OFFICIAL · US',
+                title: 'CISA Known Exploited Vulnerabilities',
+                detail: 'Live authoritative catalog of actively exploited zero-days and edge/VPN flaws requiring urgent patching.',
                 url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
                 cta: 'Check CISA KEV'
             },
             {
-                tag: 'SUPPLY CHAIN',
-                title: 'Malicious Packages & Poisoned CI Actions',
-                detail: 'Pin dependencies, enforce SHA-pinned GitHub Actions, and run automated secret + Trivy scans on every PR.',
+                tag: 'THREAT INTEL',
+                title: 'The Hacker News — Breaches & 0-Days',
+                detail: 'Daily coverage of active ransomware campaigns, cloud breaches, malware, and enterprise zero-days.',
                 url: 'https://thehackernews.com/',
-                cta: 'The Hacker News'
+                cta: 'Read The Hacker News'
             },
             {
-                tag: 'IDENTITY / PHISHING',
-                title: 'Adversary-in-the-Middle (AiTM) MFA Replay',
-                detail: 'Session-token phishing bypasses legacy OTP codes — move critical admins to phishing-resistant FIDO2/Passkeys.',
-                url: 'https://www.bleepingcomputer.com/',
-                cta: 'BleepingComputer'
+                tag: 'NEWSLETTER',
+                title: 'tl;dr sec — Curated AppSec & CloudSec',
+                detail: 'Clint Gibler\'s high-signal weekly newsletter covering AppSec, supply-chain security, and AI defense.',
+                url: 'https://tldrsec.com/',
+                cta: 'Visit tl;dr sec'
             },
             {
-                tag: 'CLOUD SECURITY',
-                title: 'Misconfigured Storage & Over-Scoped Tokens',
-                detail: 'Enforce Public Access Prevention, UBLA, and short-lived Workload Identity Federation instead of static keys.',
+                tag: 'INVESTIGATION',
+                title: 'Krebs on Security & BleepingComputer',
+                detail: 'In-depth cybercrime investigations, breach breakdowns, and rapid-response security news.',
+                url: 'https://krebsonsecurity.com/',
+                cta: 'Krebs on Security'
+            },
+            {
+                tag: 'SOC / BLUE TEAM',
+                title: 'SANS Internet Storm Center (ISC)',
+                detail: 'Daily threat diaries, honeypot telemetry, and analyst write-ups from the global SOC community.',
+                url: 'https://isc.sans.edu/',
+                cta: 'Open SANS ISC'
+            },
+            {
+                tag: 'ON-SITE BRIEF',
+                title: 'Automated Daily Security News Workflow',
+                detail: 'Blueprint of my scheduled Gemini agent workflow that aggregates high-signal cyber news every morning.',
                 url: 'sparks/daily-news.html',
                 cta: 'Daily Security Brief'
             }
         ],
         ai: [
             {
-                tag: 'AGENTIC AI',
-                title: 'Tool-Using Models & MCP Ecosystems',
-                detail: 'Frontier models now ship with long-context reasoning, autonomous coding loops, and standardized tool protocols.',
-                url: 'gemini-spark.html',
-                cta: 'Explore AI Agents'
+                tag: 'TECH COMMUNITY',
+                title: 'Hacker News (Y Combinator)',
+                detail: 'Top engineering & AI discussions covering new model launches, CVEs, infra outages, and security research.',
+                url: 'https://news.ycombinator.com/',
+                cta: 'Open Hacker News'
             },
             {
-                tag: 'AI SECURITY',
-                title: 'Prompt Injection & Least-Privilege Agents',
-                detail: 'Treat every LLM output as untrusted input: sandbox tool execution, scope credentials, and log every action.',
-                url: 'strategic-playbook.html',
-                cta: 'AI Strategy Playbook'
+                tag: 'GOOGLE AI',
+                title: 'Google AI Blog — Gemini & Models',
+                detail: 'Official announcements on Gemini releases, multimodal capabilities, and developer agent tooling.',
+                url: 'https://blog.google/technology/ai/',
+                cta: 'Google AI Blog'
             },
             {
-                tag: 'MODEL RELEASES',
-                title: 'Faster Flash & Reasoning Model Tiers',
-                detail: 'Teams pair lightweight low-latency models for triage with deeper reasoning models for architecture & code audits.',
+                tag: 'FRONTIER LAB',
+                title: 'OpenAI News & Model Updates',
+                detail: 'Release notes on reasoning models, API safety controls, and production agentic workflows.',
                 url: 'https://openai.com/news/',
                 cta: 'OpenAI News'
             },
             {
-                tag: 'GOOGLE AI',
-                title: 'Gemini Updates & Multimodal Workflows',
-                detail: 'Native multimodal understanding, code execution, and scheduled agent workflows accelerate everyday SecOps.',
-                url: 'https://blog.google/technology/ai/',
-                cta: 'Google AI Blog'
+                tag: 'NEWSLETTER',
+                title: 'BleepingComputer — AI & Cyber Coverage',
+                detail: 'Tracking AI-assisted phishing, LLM prompt injection flaws, and emerging defender tooling.',
+                url: 'https://www.bleepingcomputer.com/',
+                cta: 'BleepingComputer'
+            },
+            {
+                tag: 'ON-SITE PLAYBOOK',
+                title: 'AI Strategy & Gemini Agent Library',
+                detail: 'Practical Zero-Trust patterns for securing tool-using agents, MCP integrations, and prompt boundaries.',
+                url: 'strategic-playbook.html',
+                cta: 'Open Playbook'
             }
         ],
         quips: [
             { tag: 'DNS LAW', title: "It's never DNS.", detail: "There's no way it's DNS. Spoiler alert: it was DNS." },
-            { tag: 'IAM WISDOM', title: 'Temporary Admin Access', detail: 'Nothing in cloud engineering is more permanent than a "temporary" wildcard policy.' },
+            { tag: 'IAM WISDOM', title: 'Temporary Admin Access', detail: 'Nothing in cloud engineering is more permanent than a "temporary" wildcard IAM policy.' },
             { tag: 'APPSEC', title: 'Zero Inline Scripts', detail: 'Adding unsafe-inline to fix one button is like removing the front door because you lost your keys.' },
-            { tag: 'GRC', title: 'Audit Season', detail: 'Santa makes a list and checks it twice — basically an ISO 27001 Stage-2 audit with cookies.' }
+            { tag: 'GRC', title: 'Audit Season', detail: 'Santa makes a list and checks it twice — basically an ISO 27001 Stage-2 audit with cookies.' },
+            { tag: 'ZERO-DAY', title: 'Friday Deploys', detail: 'Patch early, keep backups offline, and never push IAM changes right before dinner.' }
         ]
     };
 
-    let currentFest = detectFestival();
+    const currentFest = detectFestival();
     let activeTab = 'threats';
     let feedIdx = { threats: 0, ai: 0, quips: 0 };
     let snowLayer = null;
+    let patchedCount = 0;
 
-    // Build adorable SVG SecBot mascot with dynamic festival hat/accessory
+    // Upgraded Shield-Bot Security Logo SVG
     const buildMascotSvg = (festId) => {
-        const s = svgEl('svg', { viewBox: '0 0 80 84', width: '58', height: '62', 'aria-hidden': 'true', class: 'secbot-svg' });
+        const s = svgEl('svg', { viewBox: '0 0 84 86', width: '58', height: '60', 'aria-hidden': 'true', class: 'secbot-svg' });
 
-        // Soft shadow
-        s.appendChild(svgEl('ellipse', { cx: '40', cy: '76', rx: '20', ry: '4.5', fill: 'rgba(0,0,0,0.35)' }));
+        // Soft glow ring behind shield
+        s.appendChild(svgEl('circle', { cx: '42', cy: '44', r: '30', fill: currentFest.accent, opacity: '0.14', class: 'secbot-halo' }));
 
-        // Antenna
-        s.appendChild(svgEl('line', { x1: '40', y1: '24', x2: '40', y2: '15', stroke: 'currentColor', 'stroke-width': '3', 'stroke-linecap': 'round' }));
-        s.appendChild(svgEl('circle', { cx: '40', cy: '13', r: '3.6', fill: currentFest.accent, class: 'secbot-antenna-dot' }));
+        // Outer security shield chassis
+        s.appendChild(svgEl('path', {
+            d: 'M42 14 L68 24 V44 C68 60 56.5 70.5 42 76 C27.5 70.5 16 60 16 44 V24 Z',
+            fill: '#0f141e',
+            stroke: currentFest.accent,
+            'stroke-width': '2.8',
+            'stroke-linejoin': 'round'
+        }));
 
-        // Ears / side sensors
-        s.appendChild(svgEl('rect', { x: '11', y: '39', width: '6', height: '14', rx: '3', fill: currentFest.accent }));
-        s.appendChild(svgEl('rect', { x: '63', y: '39', width: '6', height: '14', rx: '3', fill: currentFest.accent }));
+        // Inner bevel rim
+        s.appendChild(svgEl('path', {
+            d: 'M42 19 L63 27 V43.5 C63 56.5 53.5 65.2 42 70 C30.5 65.2 21 56.5 21 43.5 V27 Z',
+            fill: '#161e2e',
+            stroke: 'rgba(255,255,255,0.12)',
+            'stroke-width': '1'
+        }));
 
-        // Rounded head/body
-        s.appendChild(svgEl('rect', { x: '16', y: '24', width: '48', height: '42', rx: '16', fill: '#181d27', stroke: currentFest.accent, 'stroke-width': '2.5' }));
+        // Cute cyber-visor screen
+        s.appendChild(svgEl('rect', { x: '26', y: '34', width: '32', height: '16', rx: '8', fill: '#070a10', stroke: 'rgba(125,211,252,0.28)', 'stroke-width': '1' }));
 
-        // Visor screen
-        s.appendChild(svgEl('rect', { x: '23', y: '33', width: '34', height: '20', rx: '9', fill: '#0b0e14' }));
+        // Blinking glowing visor eyes + friendly smile
+        s.appendChild(svgEl('rect', { x: '32', y: '39', width: '6', height: '5.5', rx: '2.8', fill: '#7dd3fc', class: 'secbot-eye' }));
+        s.appendChild(svgEl('rect', { x: '46', y: '39', width: '6', height: '5.5', rx: '2.8', fill: '#7dd3fc', class: 'secbot-eye' }));
 
-        // Cute glowing eyes + smile
-        s.appendChild(svgEl('circle', { cx: '33', cy: '42', r: '3.5', fill: '#7dd3fc', class: 'secbot-eye' }));
-        s.appendChild(svgEl('circle', { cx: '47', cy: '42', r: '3.5', fill: '#7dd3fc', class: 'secbot-eye' }));
-        s.appendChild(svgEl('path', { d: 'M34 48.5 Q40 52.5 46 48.5', fill: 'none', stroke: '#7dd3fc', 'stroke-width': '2', 'stroke-linecap': 'round' }));
+        // Core keyhole / verified lock emblem below visor
+        s.appendChild(svgEl('circle', { cx: '42', cy: '57.5', r: '3.2', fill: currentFest.accent }));
+        s.appendChild(svgEl('path', { d: 'M40.3 59.5 L42 65 L43.7 59.5 Z', fill: currentFest.accent }));
 
-        // Tiny shield badge on belly
-        s.appendChild(svgEl('path', { d: 'M40 56 L45 58 V62 C45 64.5 42.7 66 40 67 C37.3 66 35 64.5 35 62 V58 Z', fill: currentFest.accent }));
-
-        // Dynamic Festival Accessory
+        // Automatic festival accessory
         if (festId === 'christmas') {
-            // Santa Hat
-            s.appendChild(svgEl('path', { d: 'M21 26 Q40 3 62 24 Z', fill: '#dc2626' }));
-            s.appendChild(svgEl('rect', { x: '18', y: '22', width: '44', height: '6.5', rx: '3.2', fill: '#f8fafc' }));
-            s.appendChild(svgEl('circle', { cx: '63', cy: '23', r: '4.2', fill: '#f8fafc' }));
+            s.appendChild(svgEl('path', { d: 'M24 23 Q43 2 64 21 Z', fill: '#dc2626' }));
+            s.appendChild(svgEl('rect', { x: '21', y: '19.5', width: '42', height: '6', rx: '3', fill: '#f8fafc' }));
+            s.appendChild(svgEl('circle', { cx: '65', cy: '20', r: '4.2', fill: '#f8fafc' }));
         } else if (festId === 'newyear') {
-            // Party Hat
-            s.appendChild(svgEl('path', { d: 'M27 25 L40 4 L53 25 Z', fill: '#9333ea' }));
-            s.appendChild(svgEl('path', { d: 'M31 19 H49 M34 13 H46', stroke: '#facc15', 'stroke-width': '2', 'stroke-linecap': 'round' }));
-            s.appendChild(svgEl('circle', { cx: '40', cy: '4', r: '3.8', fill: '#facc15' }));
+            s.appendChild(svgEl('path', { d: 'M29 22 L42 3 L55 22 Z', fill: '#9333ea' }));
+            s.appendChild(svgEl('path', { d: 'M33 16 H51 M36 10 H48', stroke: '#facc15', 'stroke-width': '2', 'stroke-linecap': 'round' }));
+            s.appendChild(svgEl('circle', { cx: '42', cy: '3', r: '3.5', fill: '#facc15' }));
         } else if (festId === 'diwali' || festId === 'ganesh' || festId === 'dussehra') {
-            // Festive glowing tilak + crown sparkle
-            s.appendChild(svgEl('path', { d: 'M40 5 C43 10 43 14 40 16 C37 14 37 10 40 5 Z', fill: '#facc15' }));
-            s.appendChild(svgEl('circle', { cx: '40', cy: '28.5', r: '2', fill: '#fb923c' }));
+            s.appendChild(svgEl('path', { d: 'M42 2 C45.5 8 45.5 12 42 14.5 C38.5 12 38.5 8 42 2 Z', fill: '#facc15' }));
+            s.appendChild(svgEl('circle', { cx: '42', cy: '25.5', r: '2.2', fill: '#fb923c' }));
         } else if (festId === 'republic' || festId === 'independence') {
-            // Tricolor headband ribbon
-            s.appendChild(svgEl('rect', { x: '20', y: '24', width: '40', height: '2.6', rx: '1.3', fill: '#ff9933' }));
-            s.appendChild(svgEl('rect', { x: '20', y: '26.6', width: '40', height: '2.4', rx: '1', fill: '#ffffff' }));
-            s.appendChild(svgEl('rect', { x: '20', y: '29', width: '40', height: '2.6', rx: '1.3', fill: '#138808' }));
+            s.appendChild(svgEl('rect', { x: '25', y: '19', width: '34', height: '2.4', rx: '1.2', fill: '#ff9933' }));
+            s.appendChild(svgEl('rect', { x: '25', y: '21.4', width: '34', height: '2.2', rx: '1', fill: '#ffffff' }));
+            s.appendChild(svgEl('rect', { x: '25', y: '23.6', width: '34', height: '2.4', rx: '1.2', fill: '#138808' }));
         } else if (festId === 'holi') {
-            // Colorful gulal dots on cheeks/hat
-            s.appendChild(svgEl('circle', { cx: '26', cy: '26', r: '3.2', fill: '#ec4899' }));
-            s.appendChild(svgEl('circle', { cx: '35', cy: '24', r: '2.8', fill: '#facc15' }));
-            s.appendChild(svgEl('circle', { cx: '45', cy: '24', r: '3.1', fill: '#22c55e' }));
-            s.appendChild(svgEl('circle', { cx: '54', cy: '26', r: '2.9', fill: '#38bdf8' }));
+            s.appendChild(svgEl('circle', { cx: '27', cy: '22', r: '3', fill: '#ec4899' }));
+            s.appendChild(svgEl('circle', { cx: '37', cy: '19', r: '2.7', fill: '#facc15' }));
+            s.appendChild(svgEl('circle', { cx: '47', cy: '19', r: '2.9', fill: '#22c55e' }));
+            s.appendChild(svgEl('circle', { cx: '57', cy: '22', r: '2.7', fill: '#38bdf8' }));
         } else if (festId === 'sankranti') {
-            // Mini diamond kite perched on top
-            s.appendChild(svgEl('polygon', { points: '40,4 50,14 40,24 30,14', fill: '#f59e0b', stroke: '#fef08a', 'stroke-width': '1.2' }));
+            s.appendChild(svgEl('polygon', { points: '42,2 51,10.5 42,19 33,10.5', fill: '#f59e0b', stroke: '#fef08a', 'stroke-width': '1.2' }));
+        } else {
+            // Classic radar dot crest
+            s.appendChild(svgEl('circle', { cx: '42', cy: '10', r: '3.2', fill: currentFest.accent, class: 'secbot-antenna-dot' }));
         }
 
         return s;
     };
 
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const root = el('aside', { id: 'secbot-root', class: 'secbot-root', 'aria-label': 'Interactive SecBot assistant' });
     root.style.setProperty('--secbot-accent', currentFest.accent);
 
-    // Quick floating speech bubble
     const bubble = el('button', { type: 'button', class: 'secbot-bubble' }, currentFest.greeting);
     root.appendChild(bubble);
 
-    // Popover panel (Threats / AI / Quips + Festival Preview)
     const panel = el('section', { class: 'secbot-panel', 'aria-live': 'polite', hidden: '' });
 
     const panelHead = el('div', { class: 'secbot-panel-head' });
     const festBadge = el('span', { class: 'secbot-fest-badge' }, currentFest.badge);
+    const patchScore = el('span', { class: 'secbot-patch-pill', id: 'secbot-patch-count' }, 'Patched: 0');
     const closeBtn = el('button', { type: 'button', class: 'secbot-icon-btn', 'aria-label': 'Close SecBot panel' }, '×');
-    panelHead.append(festBadge, closeBtn);
+    const headRight = el('div', { class: 'secbot-head-right' });
+    headRight.append(patchScore, closeBtn);
+    panelHead.append(festBadge, headRight);
 
     const tabs = el('div', { class: 'secbot-tabs', role: 'tablist' });
     const tabButtons = [
-        { id: 'threats', label: 'Threats & 0-Days' },
-        { id: 'ai', label: 'AI & Models' },
+        { id: 'threats', label: 'Threats' },
+        { id: 'ai', label: 'AI & HN' },
         { id: 'quips', label: 'Quips' }
     ].map((t) => {
         const b = el('button', { type: 'button', class: 'secbot-tab', role: 'tab', 'data-tab': t.id }, t.label);
@@ -306,34 +342,33 @@
     const cardLink = el('a', { class: 'secbot-feed-link', target: '_blank', rel: 'noopener noreferrer' });
     card.append(cardTag, cardTitle, cardDetail, cardLink);
 
-    const foot = el('div', { class: 'secbot-panel-foot' });
-    const nextItemBtn = el('button', { type: 'button', class: 'secbot-mini-btn' }, 'Next Brief →');
-    const fxBtn = el('button', { type: 'button', class: 'secbot-mini-btn', 'aria-pressed': 'false' }, 'Sparkles');
-    foot.append(nextItemBtn, fxBtn);
-
-    const festRow = el('div', { class: 'secbot-fest-row', 'aria-label': 'Preview festival theme' });
-    const previewList = [
-        FESTIVALS.find((f) => f.id === 'christmas'),
-        FESTIVALS.find((f) => f.id === 'newyear'),
-        FESTIVALS.find((f) => f.id === 'holi'),
-        FESTIVALS.find((f) => f.id === 'diwali'),
-        DEFAULT_MODE
-    ].filter(Boolean);
-
-    const previewBtns = previewList.map((f) => {
-        const b = el('button', { type: 'button', class: 'secbot-fest-chip', 'data-fest': f.id }, f.label);
-        b.addEventListener('click', () => applyFestival(f));
-        festRow.appendChild(b);
-        return b;
+    // Quick-access official advisory chips
+    const sourceRow = el('div', { class: 'secbot-source-row', 'aria-label': 'Official security sources' });
+    [
+        { label: 'CERT-In', href: 'https://www.cert-in.org.in/' },
+        { label: 'CISA KEV', href: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+        { label: 'THN', href: 'https://thehackernews.com/' },
+        { label: 'HN', href: 'https://news.ycombinator.com/' },
+        { label: 'tl;dr sec', href: 'https://tldrsec.com/' }
+    ].forEach((src) => {
+        sourceRow.appendChild(el('a', {
+            class: 'secbot-source-chip',
+            href: src.href,
+            target: '_blank',
+            rel: 'noopener noreferrer'
+        }, `${src.label} ↗`));
     });
 
-    panel.append(panelHead, tabs, card, foot, festRow);
+    const foot = el('div', { class: 'secbot-panel-foot' });
+    const nextItemBtn = el('button', { type: 'button', class: 'secbot-mini-btn' }, 'Next Brief →');
+    const fxBtn = el('button', { type: 'button', class: 'secbot-mini-btn', 'aria-pressed': 'false' }, currentFest.id === 'christmas' ? '❄ Let it Snow' : '✦ Sparkles');
+    foot.append(nextItemBtn, fxBtn);
+
+    panel.append(panelHead, tabs, card, sourceRow, foot);
     root.appendChild(panel);
 
-    // Mascot trigger button
     const botBtn = el('button', { type: 'button', class: 'secbot-trigger', 'aria-expanded': 'false', 'aria-label': 'Open SecBot briefing' });
-    let mascotSvg = buildMascotSvg(currentFest.id);
-    botBtn.appendChild(mascotSvg);
+    botBtn.appendChild(buildMascotSvg(currentFest.id));
     root.appendChild(botBtn);
 
     document.body.appendChild(root);
@@ -365,38 +400,62 @@
         }
     };
 
-    const setSparkles = (on) => {
+    const setFx = (on) => {
         fxBtn.setAttribute('aria-pressed', String(on));
         if (snowLayer) {
             snowLayer.remove();
             snowLayer = null;
         }
-        if (on) {
+        if (on && !reduceMotion) {
             snowLayer = el('div', { class: 'festive-layer', 'aria-hidden': 'true' });
             const glyphs = currentFest.glyphs || ['✦', '·'];
-            for (let i = 0; i < 18; i += 1) {
+            for (let i = 0; i < 22; i += 1) {
                 const f = el('span', { class: 'festive-flake' }, glyphs[i % glyphs.length]);
-                f.style.left = `${(i * 5.6 + (i % 3) * 1.8) % 98}%`;
-                f.style.animationDuration = `${8 + (i % 6) * 2.1}s`;
-                f.style.animationDelay = `-${(i % 7) * 1.3}s`;
-                f.style.color = i % 2 === 0 ? currentFest.accent : 'rgba(255,255,255,0.78)';
+                f.style.left = `${(i * 4.7 + (i % 3) * 1.6) % 98}%`;
+                f.style.animationDuration = `${7.5 + (i % 6) * 2}s`;
+                f.style.animationDelay = `-${(i % 7) * 1.2}s`;
+                f.style.color = i % 3 === 0 ? currentFest.accent : 'rgba(255,255,255,0.82)';
                 snowLayer.appendChild(f);
             }
             document.body.appendChild(snowLayer);
         }
     };
 
-    const applyFestival = (fest) => {
-        currentFest = fest;
-        root.style.setProperty('--secbot-accent', fest.accent);
-        festBadge.textContent = fest.badge;
-        bubble.textContent = fest.greeting;
-        const nextSvg = buildMascotSvg(fest.id);
-        botBtn.replaceChild(nextSvg, mascotSvg);
-        mascotSvg = nextSvg;
-        previewBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-fest') === fest.id));
-        if (fxBtn.getAttribute('aria-pressed') === 'true') setSparkles(true);
+    // Quick burst celebration when patching a bug or toggling snow
+    const spawnBurst = (x, y) => {
+        if (reduceMotion) return;
+        const burst = el('div', { class: 'secbot-burst', 'aria-hidden': 'true' });
+        burst.style.left = `${x}px`;
+        burst.style.top = `${y}px`;
+        burst.textContent = '+1 Patched ✓';
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 950);
     };
+
+    // Playful clickable bug/phish target that occasionally pops in along the bottom-left
+    if (!reduceMotion) {
+        const spawnBug = () => {
+            if (document.querySelector('.secbot-bug')) return;
+            const bug = el('button', {
+                type: 'button',
+                class: 'secbot-bug',
+                'aria-label': 'Patch stray bug for points',
+                title: 'Tap to patch!'
+            }, Math.random() > 0.5 ? '🐛' : '🎣');
+            bug.style.left = `${14 + Math.floor(Math.random() * 140)}px`;
+            bug.addEventListener('click', (e) => {
+                patchedCount += 1;
+                patchScore.textContent = `Patched: ${patchedCount}`;
+                bubble.textContent = `Nice catch! ${patchedCount} threat${patchedCount === 1 ? '' : 's'} patched.`;
+                spawnBurst(e.clientX, e.clientY);
+                bug.remove();
+            });
+            document.body.appendChild(bug);
+            setTimeout(() => bug.remove(), 8500);
+        };
+        setTimeout(spawnBug, 6500);
+        setInterval(spawnBug, 22000);
+    }
 
     const togglePanel = (open) => {
         panel.hidden = !open;
@@ -405,7 +464,12 @@
         if (open) renderFeed();
     };
 
-    botBtn.addEventListener('click', () => togglePanel(panel.hidden));
+    botBtn.addEventListener('click', () => {
+        botBtn.classList.remove('is-popping');
+        void botBtn.offsetWidth;
+        botBtn.classList.add('is-popping');
+        togglePanel(panel.hidden);
+    });
     bubble.addEventListener('click', () => togglePanel(true));
     closeBtn.addEventListener('click', () => togglePanel(false));
 
@@ -422,11 +486,10 @@
     });
 
     fxBtn.addEventListener('click', () => {
-        setSparkles(fxBtn.getAttribute('aria-pressed') !== 'true');
+        setFx(fxBtn.getAttribute('aria-pressed') !== 'true');
     });
 
-    // Subtle roaming patrol along the bottom edge (pauses when panel is open or user prefers reduced motion)
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Subtle roaming patrol along the bottom edge (pauses when panel is open or on narrow screens)
     let patrolPos = 0;
     let patrolDir = 1;
     if (!reduceMotion) {
@@ -435,8 +498,8 @@
                 root.style.setProperty('--secbot-roam-x', '0px');
                 return;
             }
-            patrolPos += patrolDir * 44;
-            if (patrolPos > 200 || patrolPos < -20) patrolDir *= -1;
+            patrolPos += patrolDir * 48;
+            if (patrolPos > 220 || patrolPos < -20) patrolDir *= -1;
             root.style.setProperty('--secbot-roam-x', `${-Math.max(0, patrolPos)}px`);
         }, 4200);
     }
@@ -444,9 +507,9 @@
     // Rotate speech bubble gently every 11s when collapsed
     const bubbleLines = [
         currentFest.greeting,
-        'Tap me for trending threats & 0-day alerts!',
-        'Ask me what is new in AI & models today.',
-        'Fun fact: I enforce zero inline scripts!'
+        'Tap me for CERT-In, CISA KEV & THN alerts!',
+        'Catch the stray 🐛 or 🎣 to patch it!',
+        'Hacker News + AI model updates inside.'
     ];
     let bIdx = 0;
     setInterval(() => {
@@ -455,7 +518,7 @@
         bubble.textContent = bIdx === 0 ? currentFest.greeting : bubbleLines[bIdx];
     }, 11000);
 
-    // Highlight active festival chip on init
-    previewBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-fest') === currentFest.id));
+    // Auto-start gentle ambient snow/sparkles on major festive days (Christmas, New Year, Holi, Diwali)
+    if (currentFest.autoFx && !reduceMotion) setFx(true);
     renderFeed();
 })();
