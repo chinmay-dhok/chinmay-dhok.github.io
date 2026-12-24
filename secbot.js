@@ -234,11 +234,38 @@
         ]
     };
 
+    const QUIZ_BANK = [
+        { q: 'Which GCP feature replaces long-lived service account JSON keys in GitHub Actions?', opts: ['Workload Identity Federation', 'Public IAM allUsers', 'Hardcoded .env files', 'SSH password auth'], a: 0, exp: 'WIF issues short-lived federated tokens with zero static keys to leak.' },
+        { q: 'A bucket holds private invoices. Which combination locks it down best?', opts: ['Public Access Prevention + UBLA', 'Make bucket listing public', 'Security by obscurity URL', 'HTTP-only signed links'], a: 0, exp: 'PAP blocks accidental public grants and UBLA enforces consistent IAM.' },
+        { q: 'Which header stops clickjacking by forbidding iframe embedding?', opts: ['X-Frame-Options: DENY', 'Access-Control-Allow-Origin', 'Cache-Control: public', 'Accept-Encoding: gzip'], a: 0, exp: 'X-Frame-Options: DENY (and CSP frame-ancestors \'none\') blocks framing.' },
+        { q: 'What is India\'s national agency for cyber incident advisories & CVEs?', opts: ['CERT-In', 'ISO-9001', 'ICANN', 'IANA'], a: 0, exp: 'CERT-In (cert-in.org.in) publishes official Indian security advisories.' },
+        { q: 'Which MFA method best resists Adversary-in-the-Middle (AiTM) phishing?', opts: ['FIDO2 / Passkeys', 'SMS OTP codes', 'Security questions', 'Email magic links'], a: 0, exp: 'FIDO2 binds authentication cryptographically to the exact domain origin.' },
+        { q: 'Why keep script-src \'self\' instead of adding \'unsafe-inline\'?', opts: ['Blocks injected XSS scripts', 'Makes CSS load faster', 'Disables HTTPS redirects', 'Allows any third-party CDN'], a: 0, exp: 'Strict CSP blocks attacker-injected inline <script> payloads.' },
+        { q: 'Which Cloudflare SSL/TLS mode validates the origin certificate end-to-end?', opts: ['Full (strict)', 'Flexible', 'Off', 'HTTP only'], a: 0, exp: 'Full (strict) encrypts edge-to-origin AND verifies a trusted certificate.' },
+        { q: 'In AI agent security, how should you treat LLM tool outputs?', opts: ['As untrusted input', 'As pre-approved SQL', 'As admin shell commands', 'As always-safe JSON'], a: 0, exp: 'Prompt injection can steer outputs — always validate and enforce least privilege.' },
+        { q: 'What does RFC 9116 standardize?', opts: ['/.well-known/security.txt', 'HTTP/3 congestion control', 'OAuth 2.1 refresh tokens', 'DNSSEC key rotation'], a: 0, exp: 'RFC 9116 defines a standard plain-text contact file for security researchers.' },
+        { q: 'Which supply-chain habit prevents a compromised action tag from sneaking into CI?', opts: ['Pin Actions to commit SHAs', 'Use @main everywhere', 'Disable PR checks', 'Skip lockfiles'], a: 0, exp: 'Full commit SHAs are immutable, unlike mutable version tags.' }
+    ];
+
+    const shuffle = (arr) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    };
+
     const currentFest = detectFestival();
     let activeTab = 'threats';
     let feedIdx = { threats: 0, ai: 0, quips: 0 };
     let snowLayer = null;
     let patchedCount = 0;
+    let quizDeck = shuffle(QUIZ_BANK);
+    let quizPos = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizAnswered = false;
 
     // Upgraded Shield-Bot Security Logo SVG
     const buildMascotSvg = (festId) => {
@@ -324,10 +351,11 @@
     headRight.append(patchScore, closeBtn);
     panelHead.append(festBadge, headRight);
 
-    const tabs = el('div', { class: 'secbot-tabs', role: 'tablist' });
+    const tabs = el('div', { class: 'secbot-tabs secbot-tabs-4', role: 'tablist' });
     const tabButtons = [
         { id: 'threats', label: 'Threats' },
         { id: 'ai', label: 'AI & HN' },
+        { id: 'quiz', label: 'Quiz' },
         { id: 'quips', label: 'Quips' }
     ].map((t) => {
         const b = el('button', { type: 'button', class: 'secbot-tab', role: 'tab', 'data-tab': t.id }, t.label);
@@ -340,7 +368,8 @@
     const cardTitle = el('h4', { class: 'secbot-feed-title' });
     const cardDetail = el('p', { class: 'secbot-feed-detail' });
     const cardLink = el('a', { class: 'secbot-feed-link', target: '_blank', rel: 'noopener noreferrer' });
-    card.append(cardTag, cardTitle, cardDetail, cardLink);
+    const quizBox = el('div', { class: 'secbot-quiz-box', hidden: '' });
+    card.append(cardTag, cardTitle, cardDetail, quizBox, cardLink);
 
     // Quick-access official advisory chips
     const sourceRow = el('div', { class: 'secbot-source-row', 'aria-label': 'Official security sources' });
@@ -373,12 +402,54 @@
 
     document.body.appendChild(root);
 
+    const renderQuiz = () => {
+        const item = quizDeck[quizPos % quizDeck.length];
+        cardTag.textContent = `MCQ ${(quizPos % quizDeck.length) + 1}/${quizDeck.length} · Score ${quizScore} · Streak ${quizStreak}🔥`;
+        cardTitle.textContent = item.q;
+        cardDetail.textContent = '';
+        cardLink.hidden = true;
+        quizBox.hidden = false;
+        quizBox.textContent = '';
+        quizAnswered = false;
+        nextItemBtn.textContent = 'Next Question →';
+
+        const indexedOpts = shuffle(item.opts.map((label, idx) => ({ label, isRight: idx === item.a })));
+        indexedOpts.forEach((opt) => {
+            const btn = el('button', { type: 'button', class: 'secbot-quiz-opt' }, opt.label);
+            btn.addEventListener('click', () => {
+                if (quizAnswered) return;
+                quizAnswered = true;
+                quizBox.querySelectorAll('button').forEach((b, i) => {
+                    b.disabled = true;
+                    if (indexedOpts[i].isRight) b.classList.add('is-correct');
+                    else if (b === btn) b.classList.add('is-wrong');
+                });
+                if (opt.isRight) {
+                    quizScore += 1;
+                    quizStreak += 1;
+                    cardDetail.textContent = `✓ ${item.exp}`;
+                } else {
+                    quizStreak = 0;
+                    cardDetail.textContent = `✗ ${item.exp}`;
+                }
+                cardTag.textContent = `MCQ ${(quizPos % quizDeck.length) + 1}/${quizDeck.length} · Score ${quizScore} · Streak ${quizStreak}🔥`;
+            });
+            quizBox.appendChild(btn);
+        });
+    };
+
     const renderFeed = () => {
         tabButtons.forEach((b) => {
             const isActive = b.getAttribute('data-tab') === activeTab;
             b.classList.toggle('active', isActive);
             b.setAttribute('aria-selected', String(isActive));
         });
+        if (activeTab === 'quiz') {
+            renderQuiz();
+            return;
+        }
+        quizBox.hidden = true;
+        nextItemBtn.textContent = 'Next Brief →';
         const list = FEEDS[activeTab];
         const item = list[feedIdx[activeTab] % list.length];
         cardTag.textContent = item.tag;
@@ -481,6 +552,12 @@
     });
 
     nextItemBtn.addEventListener('click', () => {
+        if (activeTab === 'quiz') {
+            quizPos += 1;
+            if (quizPos % quizDeck.length === 0) quizDeck = shuffle(QUIZ_BANK);
+            renderQuiz();
+            return;
+        }
         feedIdx[activeTab] = (feedIdx[activeTab] + 1) % FEEDS[activeTab].length;
         renderFeed();
     });

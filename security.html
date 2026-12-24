@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security &amp; Responsible Disclosure — Chinmay Dhok</title>
+    <meta name="description" content="Security architecture, responsible disclosure policy, and safe harbor guidelines for chinmaydhok.com.">
+    <meta name="theme-color" content="#131314">
+    <link rel="canonical" href="https://chinmaydhok.com/security.html">
+    <meta property="og:title" content="Security & Responsible Disclosure — Chinmay Dhok">
+    <meta property="og:description" content="Zero-Trust security headers, disclosure scope, safe harbor, and RFC 9116 security.txt.">
+    <meta property="og:url" content="https://chinmaydhok.com/security.html">
+    <meta property="og:image" content="https://chinmaydhok.com/og-image-hq.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared-page.css?v=12">
+</head>
+<body data-theme="dark">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="navbar-inner">
+            <a class="nav-brand" href="./">
+                <img class="nav-brand-avatar" src="./main_profile.jpg" alt="Chinmay Dhok" width="32" height="32">
+                <span>Chinmay Dhok</span>
+            </a>
+            <div class="nav-desktop">
+                <a class="nav-item" href="./#impact">About</a>
+                <a class="nav-item" href="./#projects">Projects</a>
+                <a class="nav-item" href="./strategic-playbook.html">Playbook</a>
+                <a class="nav-item" href="./gemini-spark.html">Gemini Tasks</a>
+                <a class="nav-item" href="./privacy">Privacy</a>
+                <a class="nav-item active" href="./security">Security</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+                    <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <a class="btn btn-primary btn-sm" href="./">Portfolio Home</a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="drawer-portal" id="drawer-portal" aria-hidden="true">
+        <div class="nav-overlay" id="nav-overlay"></div>
+        <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+            <div class="drawer-head">
+                <span class="nav-brand">Chinmay Dhok</span>
+                <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <a class="drawer-link" href="./#impact">About</a>
+            <a class="drawer-link" href="./#projects">Projects</a>
+            <a class="drawer-link" href="./strategic-playbook.html">Playbook</a>
+            <a class="drawer-link" href="./gemini-spark.html">Gemini Tasks</a>
+            <a class="drawer-link" href="./privacy">Privacy</a>
+            <a class="drawer-link" href="./security">Security</a>
+            <a class="btn btn-primary drawer-cta" href="./">Portfolio Home</a>
+        </aside>
+    </div>
+
+    <main id="main-content">
+        <div class="container">
+            <header class="page-hero">
+                <a class="back-link" href="./"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Portfolio</a>
+                <p class="page-eyebrow">Zero-Trust · RFC 9116</p>
+                <h1 class="page-title">Security &amp; Responsible Disclosure</h1>
+                <p class="page-subtitle">How <code>chinmaydhok.com</code> is hardened, what's in scope for security research, and how to report vulnerabilities responsibly.</p>
+            </header>
+
+            <section class="section-block reveal">
+                <div class="card-grid-2">
+                    <div class="surface-card surface-card-hover reveal">
+                        <h3>1. In-Scope Properties</h3>
+                        <ul>
+                            <li><code>https://chinmaydhok.com</code> &amp; <code>www.chinmaydhok.com</code></li>
+                            <li><code>https://learning.chinmaydhok.com</code></li>
+                            <li><code>https://bootcamp.chinmaydhok.com</code></li>
+                            <li><code>https://analytics.chinmaydhok.com</code> (API)</li>
+                        </ul>
+                    </div>
+                    <div class="surface-card surface-card-hover reveal">
+                        <h3>2. Hardening Baseline</h3>
+                        <ul>
+                            <li>Cloudflare TLS <strong>Full (strict)</strong> &amp; <strong>Always Use HTTPS</strong></li>
+                            <li>HSTS preload, <code>X-Frame-Options: DENY</code>, <code>nosniff</code></li>
+                            <li>Strict CSP — zero inline <code>&lt;script&gt;</code> tags or handlers</li>
+                            <li>Automated CI: Trivy, Gitleaks &amp; CSP hygiene checks</li>
+                        </ul>
+                    </div>
+                    <div class="surface-card surface-card-hover reveal">
+                        <h3>3. Report a Vulnerability</h3>
+                        <p>If you find a security issue, email <a href="mailto:chinmaydhok2013@gmail.com">chinmaydhok2013@gmail.com</a> with steps to reproduce, impact, and a proof of concept. Please avoid destructive testing, DDoS, or accessing data that isn't yours.</p>
+                    </div>
+                    <div class="surface-card surface-card-hover reveal">
+                        <h3>4. Machine-Readable File (RFC 9116)</h3>
+                        <p>Automated scanners and security tools expect a plain-text file at a standard path. That file stays available for bots at <a href=".well-known/security.txt"><code>/.well-known/security.txt</code></a> while humans can read this page.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="mailto:chinmaydhok2013@gmail.com">chinmaydhok2013@gmail.com</a>
+                <a href="https://linkedin.com/in/chinmaydhok" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/chinmay-dhok" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="./privacy">Privacy Policy</a>
+                <a href="./">Portfolio Home</a>
+            </div>
+            <p class="copyright">© 2026 Chinmay Dhok · chinmaydhok.com · Zero-Trust &amp; Strict CSP</p>
+        </div>
+    </footer>
+
+    <script src="./shared-page.js?v=12" defer></script>
+</body>
+</html>

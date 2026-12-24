@@ -6,6 +6,16 @@
     const STORAGE_KEY = 'cd_analytics_token';
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
+    const regionNames = (typeof Intl !== 'undefined' && Intl.DisplayNames)
+        ? new Intl.DisplayNames(['en'], { type: 'region' })
+        : null;
+    const countryName = (code) => {
+        if (!code || code === 'XX') return 'Unknown';
+        const upper = String(code).toUpperCase();
+        if (!/^[A-Z]{2}$/.test(upper)) return String(code);
+        try { return regionNames ? (regionNames.of(upper) || upper) : upper; } catch { return upper; }
+    };
+
     const state = {
         days: '30',
         eventType: '',
@@ -187,8 +197,10 @@
     const renderBars = (container, chip, rows, keyName) => {
         container.textContent = '';
         const q = state.search.trim().toLowerCase();
+        const labelFor = (row) => keyName === 'country' ? countryName(row[keyName]) : (row[keyName] || 'Unknown');
         const filtered = q
-            ? (rows || []).filter((r) => String(r[keyName] || '').toLowerCase().includes(q))
+            ? (rows || []).filter((r) =>
+                labelFor(r).toLowerCase().includes(q) || String(r[keyName] || '').toLowerCase().includes(q))
             : (rows || []);
         chip.textContent = String(filtered.length);
         if (!filtered.length) {
@@ -202,7 +214,7 @@
             const widthPct = Math.max(4, Math.round((row.count / max) * 100));
             const item = el('div', 'dash-bar-item');
             const meta = el('div', 'dash-bar-meta');
-            meta.append(el('span', 'dash-bar-name', row[keyName] || 'Unknown'), el('span', 'dash-bar-val', `${row.count} (${pct}%)`));
+            meta.append(el('span', 'dash-bar-name', labelFor(row)), el('span', 'dash-bar-val', `${row.count} (${pct}%)`));
             const track = el('div', 'dash-bar-track');
             const fill = el('div', 'dash-bar-fill');
             fill.style.width = `${widthPct}%`;
@@ -217,7 +229,7 @@
         const q = state.search.trim().toLowerCase();
         const filtered = q
             ? (rows || []).filter((r) =>
-                [r.ip, r.city, r.region, r.country, r.as_org, r.path, r.referrer_host, r.event_type]
+                [r.ip, r.city, r.region, r.country, countryName(r.country), r.as_org, r.path, r.referrer_host, r.event_type]
                     .some((v) => String(v || '').toLowerCase().includes(q)))
             : (rows || []);
         chipLogs.textContent = String(filtered.length);
@@ -231,7 +243,8 @@
         }
         filtered.forEach((r) => {
             const tr = el('tr');
-            const loc = [r.city, r.country].filter(Boolean).join(', ') || '—';
+            const fullCountry = r.country ? countryName(r.country) : '';
+            const loc = [r.city, fullCountry].filter(Boolean).join(', ') || '—';
             const net = r.as_org ? `${r.as_org}${r.asn ? ` (AS${r.asn})` : ''}` : '—';
             const proto = [r.tls_ver, r.http_proto].filter(Boolean).join(' / ') || '—';
             [r.ts || '—', r.ip || '—', loc, net, r.event_type || '—', r.path || '/', r.device || '—', r.referrer_host || 'direct', proto]
@@ -246,12 +259,15 @@
         const allOpt = el('option', '', 'All countries');
         allOpt.value = '';
         countrySelect.appendChild(allOpt);
-        (countries || []).forEach((code) => {
-            const opt = el('option', '', code);
-            opt.value = code;
-            if (code === current) opt.selected = true;
-            countrySelect.appendChild(opt);
-        });
+        (countries || [])
+            .map((code) => ({ code, label: countryName(code) }))
+            .sort((a, b) => a.label.localeCompare(b.label))
+            .forEach(({ code, label }) => {
+                const opt = el('option', '', label);
+                opt.value = code;
+                if (code === current) opt.selected = true;
+                countrySelect.appendChild(opt);
+            });
     };
 
     const renderAll = () => {
@@ -336,7 +352,7 @@
         if (!state.data) return;
         const rows = [['ts', 'ip', 'city', 'country', 'asn', 'as_org', 'event_type', 'path', 'device', 'referrer_host', 'http_proto', 'tls_ver']];
         (state.data.recent_events || []).forEach((r) => {
-            rows.push([r.ts, r.ip, r.city, r.country, r.asn, r.as_org, r.event_type, r.path, r.device, r.referrer_host, r.http_proto, r.tls_ver]);
+            rows.push([r.ts, r.ip, r.city, r.country ? countryName(r.country) : '', r.asn, r.as_org, r.event_type, r.path, r.device, r.referrer_host, r.http_proto, r.tls_ver]);
         });
         const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
