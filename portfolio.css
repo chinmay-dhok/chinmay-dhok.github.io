@@ -1372,6 +1372,18 @@ img { display: block; max-width: 100%; }
     margin: 0;
 }
 
+.bento-value-text {
+    font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+    letter-spacing: -0.03em;
+}
+
+.footer-interests {
+    margin-top: 0.7rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.88;
+}
+
 .bento-suffix { color: var(--primary); font-size: 0.68em; }
 .bento-sub { margin: 0.45rem 0 0; font-size: 0.9rem; color: var(--text-secondary); font-weight: 300; }
 

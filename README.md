@@ -20,7 +20,7 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 - `parents.html` — Marathi + English family portfolio overview
 - `privacy.html` & `security.html` — Native Material 3 Privacy Policy & Responsible Disclosure pages (plus RFC 9116 `/.well-known/security.txt`)
 - `secbot.js` & `secbot-feed.json` — Auto-festival Security Shield mascot with MCQ quiz, patch mini-game, and 12-hour GitHub Actions live CISA KEV / THN / HN feed (`scripts/refresh_secbot_feed.py`)
-- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v27`) covering all HTML pages
+- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v28`) covering all HTML pages
 - `manifest.json` & `icons/` — PWA web manifest, app icons, and screenshots
 - `robots.txt` & `sitemap.xml` — Search engine crawling and sitemap for `https://chinmaydhok.com/`
 - `server.js` & `package.json` — Zero-dependency Node.js 22 Cloud Run server with hardened headers, gzip compression, and `/healthz`
