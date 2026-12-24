@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Private Analytics Dashboard — Chinmay Dhok</title>
+    <meta name="theme-color" content="#0a0c10">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared-page.css?v=12">
+</head>
+<body>
+    <header class="page-nav">
+        <div class="nav-inner">
+            <a class="brand" href="./">
+                <img src="main_profile.jpg?v=2" alt="Chinmay Dhok" width="32" height="32">
+                <span>Chinmay Dhok</span>
+            </a>
+            <div class="nav-actions">
+                <a class="nav-item" href="./">Portfolio</a>
+                <a class="nav-item" href="privacy.html">Privacy</a>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+                    <span class="material-symbols-rounded" aria-hidden="true">light_mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <section class="hero-card">
+            <p class="eyebrow">Private · Cookie-Free · D1</p>
+            <h1>Site Analytics Dashboard</h1>
+            <p class="lead">Anonymous aggregate metrics from <code>analytics.chinmaydhok.com</code>. Your admin token stays only in this browser tab (<code>sessionStorage</code>).</p>
+        </section>
+
+        <section class="card" id="auth-card">
+            <h2>Unlock Dashboard</h2>
+            <form id="analytics-auth-form" autocomplete="off">
+                <label for="admin-token-input">Admin Token</label>
+                <div class="analytics-auth-row">
+                    <input id="admin-token-input" type="password" placeholder="Paste Cloudflare ADMIN_TOKEN" required>
+                    <button class="btn btn-primary" type="submit">Load Stats</button>
+                </div>
+                <p id="auth-error" class="analytics-error" hidden></p>
+            </form>
+        </section>
+
+        <section id="stats-view" hidden>
+            <div class="card">
+                <div class="analytics-toolbar">
+                    <h2>Overview (<span id="range-label">Last 30 days</span>)</h2>
+                    <div class="analytics-controls">
+                        <select id="days-select" aria-label="Time range">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                        </select>
+                        <button class="btn btn-secondary" id="refresh-btn" type="button">Refresh</button>
+                        <button class="btn btn-secondary" id="lock-btn" type="button">Lock</button>
+                    </div>
+                </div>
+                <div id="kpi-grid" class="analytics-kpi-grid"></div>
+            </div>
+
+            <div class="analytics-panels">
+                <section class="card">
+                    <h3>Top Pages</h3>
+                    <div id="list-pages"></div>
+                </section>
+                <section class="card">
+                    <h3>Countries</h3>
+                    <div id="list-countries"></div>
+                </section>
+                <section class="card">
+                    <h3>Devices</h3>
+                    <div id="list-devices"></div>
+                </section>
+                <section class="card">
+                    <h3>Referrers</h3>
+                    <div id="list-referrers"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <div class="container footer-inner">
+            <p class="copyright">&copy; 2026 Chinmay Dhok &middot; Anonymous, cookie-free analytics.</p>
+            <a class="footer-link" href="privacy.html">Privacy Policy &rarr;</a>
+        </div>
+    </footer>
+
+    <script src="shared-page.js?v=12" defer></script>
+    <script src="analytics.js?v=1" defer></script>
+</body>
+</html>

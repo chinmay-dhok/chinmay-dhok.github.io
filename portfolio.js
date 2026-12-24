@@ -1027,4 +1027,35 @@
             setFestive(!active);
         });
     }
+
+    // ----------------------------------------------------------------------
+    // 17. Anonymous Cookie-Free Analytics Beacon (First-Party Worker + D1)
+    // ----------------------------------------------------------------------
+    const isProdHost = /^(www\.)?chinmaydhok\.com$/.test(window.location.hostname);
+    if (isProdHost) {
+        const sendEvent = (eventType) => {
+            try {
+                const payload = JSON.stringify({
+                    event_type: eventType,
+                    path: window.location.pathname || '/',
+                    device: window.innerWidth <= 860 ? 'mobile' : 'desktop',
+                    referrer: document.referrer || ''
+                });
+                fetch('https://analytics.chinmaydhok.com/event', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: payload,
+                    keepalive: true
+                }).catch(() => {});
+            } catch {}
+        };
+        sendEvent('pageview');
+        document.addEventListener('click', (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            const href = a.getAttribute('href') || '';
+            if (href.endsWith('.pdf')) sendEvent('resume_download');
+            else if (a.classList.contains('project-link')) sendEvent('project_click');
+        });
+    }
 })();
