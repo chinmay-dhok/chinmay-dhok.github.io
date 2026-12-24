@@ -647,14 +647,18 @@
     });
 
     // ----------------------------------------------------------------------
-    // 12. Filterable Project Showcase + Staggered Reveal + 3D Tilt
+    // 12. Filterable Project Showcase (4 Compact Live Cards + 11 Expandable Rows)
     // ----------------------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
+    const projectItems = document.querySelectorAll('.project-item');
+    const liveAppsGrid = document.getElementById('live-apps-grid');
+    const toolkitsDirectory = document.getElementById('toolkits-directory');
+    const toolkitsSubcount = document.getElementById('toolkits-subcount');
     const projectsCount = document.getElementById('projects-count');
 
     const updateProjectCount = (visible) => {
-        if (projectsCount) projectsCount.textContent = `Showing ${visible} of ${projectCards.length}`;
+        if (projectsCount) projectsCount.textContent = `Showing ${visible} of ${projectItems.length}`;
     };
 
     filterButtons.forEach((btn) => {
@@ -667,24 +671,69 @@
             });
 
             let visible = 0;
-            projectCards.forEach((card) => {
-                const cats = (card.dataset.categories || '').split(/\s+/);
+            let visibleCards = 0;
+            let visibleToolkits = 0;
+            projectItems.forEach((item) => {
+                const cats = (item.dataset.categories || '').split(/\s+/);
                 const matches = filter === 'all' || cats.includes(filter);
-                card.classList.toggle('is-hidden', !matches);
-                card.classList.remove('is-entering');
+                item.classList.toggle('is-hidden', !matches);
+                item.classList.remove('is-entering');
                 if (matches) {
                     if (!prefersReducedMotion) {
-                        card.style.animationDelay = `${visible * 45}ms`;
-                        void card.offsetWidth;
-                        card.classList.add('is-entering');
+                        item.style.animationDelay = `${visible * 30}ms`;
+                        void item.offsetWidth;
+                        item.classList.add('is-entering');
                     }
                     visible += 1;
+                    if (item.classList.contains('project-card')) visibleCards += 1;
+                    if (item.classList.contains('toolkit-item')) visibleToolkits += 1;
                 }
             });
+            if (liveAppsGrid) liveAppsGrid.hidden = visibleCards === 0;
+            if (toolkitsDirectory) toolkitsDirectory.hidden = visibleToolkits === 0;
+            if (toolkitsSubcount) toolkitsSubcount.textContent = String(visibleToolkits);
             updateProjectCount(visible);
         });
     });
-    updateProjectCount(projectCards.length);
+    updateProjectCount(projectItems.length);
+
+    // Toolkit Accordion + Expand/Collapse All
+    const toolkitItems = Array.from(document.querySelectorAll('.toolkit-item'));
+    const toggleAllBtn = document.getElementById('toolkits-toggle-all');
+    const toggleAllLabel = document.getElementById('toolkits-toggle-label');
+    const toggleAllIcon = document.getElementById('toolkits-toggle-icon');
+
+    const syncToggleAllState = () => {
+        if (!toggleAllBtn) return;
+        const visibleRows = toolkitItems.filter((el) => !el.classList.contains('is-hidden'));
+        const allOpen = visibleRows.length > 0 && visibleRows.every((el) => el.classList.contains('open'));
+        toggleAllBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+        if (toggleAllLabel) toggleAllLabel.textContent = allOpen ? 'Collapse all' : 'Expand all';
+        if (toggleAllIcon) toggleAllIcon.textContent = allOpen ? 'unfold_less' : 'unfold_more';
+    };
+
+    toolkitItems.forEach((item) => {
+        const trigger = item.querySelector('.toolkit-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+            const willOpen = !item.classList.contains('open');
+            item.classList.toggle('open', willOpen);
+            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            syncToggleAllState();
+        });
+    });
+
+    if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+            const visibleRows = toolkitItems.filter((el) => !el.classList.contains('is-hidden'));
+            const shouldOpen = !visibleRows.every((el) => el.classList.contains('open'));
+            visibleRows.forEach((item) => {
+                item.classList.toggle('open', shouldOpen);
+                item.querySelector('.toolkit-trigger')?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            });
+            syncToggleAllState();
+        });
+    }
 
     if (!prefersReducedMotion && !isCoarsePointer) {
         projectCards.forEach((card) => {

@@ -466,7 +466,7 @@ img { display: block; max-width: 100%; }
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-lg);
-    padding: 1.6rem;
+    padding: 1.3rem 1.4rem;
     box-shadow: var(--shadow-sm);
     transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
@@ -490,9 +490,9 @@ img { display: block; max-width: 100%; }
 }
 
 .icon-well {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
     background: var(--primary-soft);
     color: var(--primary);
     display: inline-flex;
@@ -504,16 +504,16 @@ img { display: block; max-width: 100%; }
 .chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.48rem;
+    gap: 0.36rem;
 }
 
 .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.36rem;
-    font-size: 0.84rem;
+    gap: 0.3rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    padding: 0.34rem 0.78rem;
+    padding: 0.22rem 0.58rem;
     border-radius: var(--r-full);
     background: var(--surface-variant);
     border: 1px solid var(--border);
@@ -521,12 +521,12 @@ img { display: block; max-width: 100%; }
 }
 
 .chip img {
-    width: 16px;
-    height: 16px;
+    width: 13px;
+    height: 13px;
 }
 
 .chip .material-symbols-rounded {
-    font-size: 16px;
+    font-size: 14px;
     color: var(--primary);
 }
 
@@ -611,8 +611,8 @@ img { display: block; max-width: 100%; }
 .spark-row {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    padding: 1.35rem 1.5rem;
+    gap: 0.95rem;
+    padding: 1.05rem 1.25rem;
     border-radius: var(--r-lg);
     background: var(--surface);
     border: 1px solid var(--border);

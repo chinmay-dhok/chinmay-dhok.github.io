@@ -3617,3 +3617,377 @@ footer {
     .secbot-root.is-near-footer { bottom: 86px; }
     .secbot-bubble { max-width: 195px; font-size: 0.72rem; }
 }
+
+/* ==========================================================================
+   v12 Refined Density: ~25% Slimmer Pills/Chips + Hybrid Projects Directory
+   ========================================================================== */
+.hero-pillars { gap: 0.36rem; margin-bottom: 1.35rem; }
+.pillar-badge { padding: 0.23rem 0.58rem; font-size: 0.74rem; gap: 0.32rem; }
+.pillar-dot { width: 6px; height: 6px; }
+
+.hero-socials { gap: 0.38rem; }
+.social-chip { padding: 0.28rem 0.66rem; font-size: 0.76rem; gap: 0.34rem; }
+.social-chip svg { width: 13px; height: 13px; }
+
+.orbit-pills { gap: 0.3rem; padding: 0.2rem 0.8rem 0.7rem; }
+.orbit-pill-btn { padding: 0.22rem 0.54rem; font-size: 0.65rem; gap: 0.28rem; }
+.orbit-readout-tag { padding: 0.1rem 0.44rem; font-size: 0.63rem; }
+.orbit-readout-chips { gap: 0.28rem; }
+.orbit-chip { padding: 0.14rem 0.46rem; font-size: 0.63rem; gap: 0.28rem; }
+.orbit-chip .brand-svg { width: 12px; height: 12px; }
+
+.chip-group { gap: 0.34rem; }
+.chip { padding: 0.22rem 0.58rem; font-size: 0.74rem; gap: 0.3rem; }
+.chip .brand-svg { width: 13px; height: 13px; }
+.chip .material-symbols-rounded { font-size: 13.5px; }
+
+.projects-toolbar { margin-bottom: 1.15rem; gap: 0.65rem; }
+.filter-group { gap: 0.34rem; }
+.filter-btn { padding: 0.34rem 0.78rem; font-size: 0.78rem; }
+.projects-count { font-size: 0.72rem; }
+
+.status-badge { padding: 0.15rem 0.48rem; font-size: 0.63rem; flex-shrink: 0; }
+.project-tags { gap: 0.3rem; margin-bottom: 0; }
+.project-tag { padding: 0.13rem 0.45rem; font-size: 0.64rem; }
+
+.company-badge { padding: 0.16rem 0.52rem 0.16rem 0.36rem; font-size: 0.74rem; gap: 0.32rem; }
+.timeline-metrics { gap: 0.32rem; margin-top: 0.6rem; }
+.t-metric { padding: 0.13rem 0.46rem; font-size: 0.63rem; }
+
+.cert-emblem { padding: 0.22rem 0.48rem 0.22rem 0.38rem; font-size: 0.7rem; gap: 0.32rem; }
+.cert-trigger { padding: 0.88rem 1.15rem; grid-template-columns: 98px minmax(0, 1fr) auto auto; gap: 0.75rem; }
+.cert-panel-content { padding: 0 1.15rem 1rem calc(1.15rem + 98px + 0.75rem); font-size: 0.88rem; }
+.certs-list { gap: 0.6rem; }
+
+.doc-badge,
+.lab-score,
+.lab-chip-btn { padding: 0.15rem 0.5rem; font-size: 0.66rem; }
+
+.card-icon { width: 36px; height: 36px; border-radius: 10px; }
+.card-icon .material-symbols-rounded { font-size: 18px; }
+.doc-card { padding: 1.25rem 1.35rem; border-radius: var(--r-lg); gap: 0.5rem; }
+.doc-card h3 { font-size: 1.06rem; }
+.doc-card p { font-size: 0.87rem; }
+.doc-cta { font-size: 0.84rem; }
+
+/* Compact 2x2 Live Apps Grid */
+.projects-grid-compact {
+    gap: 0.95rem;
+}
+
+.projects-grid-compact[hidden],
+.toolkits-directory[hidden] {
+    display: none !important;
+}
+
+.project-card-compact {
+    padding: 1.15rem 1.3rem;
+    border-radius: var(--r-lg);
+    gap: 0.65rem;
+}
+
+.project-head-compact {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+}
+
+.project-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-card-compact h3 {
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.project-card-compact .project-meta-tag {
+    display: block;
+    font-size: 0.67rem;
+    margin-top: 1px;
+}
+
+.project-card-compact p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-foot-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem 0.85rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-card-compact .project-link {
+    font-size: 0.82rem;
+}
+
+/* Cert-Style Expandable Toolkits Directory */
+.toolkits-directory {
+    margin-top: 1.35rem;
+}
+
+.toolkits-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+    padding: 0 0.2rem;
+}
+
+.toolkits-bar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.toolkits-bar-title .material-symbols-rounded {
+    font-size: 17px;
+    color: var(--primary);
+}
+
+.toolkits-subcount {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--c-cloud-soft);
+    border: 1px solid var(--border);
+    padding: 0.08rem 0.44rem;
+    border-radius: var(--r-full);
+}
+
+.toolkits-toggle-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: var(--r-full);
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.toolkits-toggle-all:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+}
+
+.toolkits-toggle-all .material-symbols-rounded {
+    font-size: 15px;
+}
+
+.toolkits-list {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.toolkit-item {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    transition: border-color var(--t-med) var(--ease-out);
+}
+
+[data-theme="light"] .toolkit-item {
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.06);
+}
+
+.toolkit-item.is-hidden {
+    display: none;
+}
+
+.toolkit-item.is-entering {
+    animation: card-enter var(--t-med) var(--ease-out) both;
+}
+
+.toolkit-item:hover {
+    border-color: var(--border-hover);
+}
+
+.toolkit-item.open {
+    border-color: var(--border-strong);
+}
+
+.toolkit-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 0.78rem 1.05rem;
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr) auto auto;
+    gap: 0.75rem;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+}
+
+.toolkit-trigger:hover {
+    background: var(--bg-glass-subtle);
+}
+
+.tk-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--bg-glass-subtle);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.45rem;
+    border-radius: var(--r-full);
+    white-space: nowrap;
+}
+
+.tk-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.tk-title {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tk-gist {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+}
+
+.tk-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.tk-chevron {
+    font-size: 19px;
+    color: var(--text-muted);
+    transition: transform var(--t-med) var(--ease-spring), color var(--t-fast) var(--ease-out);
+}
+
+.toolkit-item.open .tk-chevron {
+    transform: rotate(180deg);
+    color: var(--primary);
+}
+
+.toolkit-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--t-med) var(--ease-out);
+}
+
+.toolkit-item.open .toolkit-panel {
+    grid-template-rows: 1fr;
+}
+
+.toolkit-panel-inner {
+    overflow: hidden;
+}
+
+.toolkit-panel-body {
+    padding: 0.15rem 1.05rem 1rem calc(1.05rem + 94px + 0.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 265px;
+    gap: 1rem;
+    align-items: center;
+}
+
+.toolkit-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.toolkit-detail p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.54;
+    color: var(--text-secondary);
+}
+
+.toolkit-detail .project-link {
+    font-size: 0.83rem;
+}
+
+.toolkit-diagram {
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border);
+    background: #0c101a;
+    padding: 0.45rem 0.55rem;
+    overflow: hidden;
+}
+
+.toolkit-diagram svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .tk-gist { display: none; }
+    .tk-title { white-space: normal; }
+    .toolkit-panel-body {
+        grid-template-columns: 1fr;
+        padding: 0.15rem 1.05rem 1rem;
+    }
+    .toolkit-diagram { max-width: 340px; }
+    .toolkit-trigger { grid-template-columns: 88px minmax(0, 1fr) auto; }
+    .tk-meta { display: none; }
+    .cert-trigger { grid-template-columns: 90px minmax(0, 1fr) auto; }
+    .cert-panel-content { padding: 0 1.1rem 1rem; }
+}
+
+@media (max-width: 640px) {
+    .project-card-compact { padding: 1rem 1.05rem; }
+    .toolkit-trigger {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 0.35rem 0.6rem;
+        padding: 0.75rem 0.95rem;
+    }
+    .tk-emblem { grid-column: 1; grid-row: 1; justify-self: start; }
+    .tk-chevron { grid-column: 2; grid-row: 1; }
+    .tk-main { grid-column: 1 / -1; grid-row: 2; }
+    .toolkit-panel-body { padding: 0.1rem 0.95rem 0.95rem; }
+}
