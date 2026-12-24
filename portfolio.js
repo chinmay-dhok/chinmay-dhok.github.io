@@ -869,39 +869,8 @@
     });
 
     // ----------------------------------------------------------------------
-    // 15. PWA Install Prompt & Service Worker Registration
+    // 15. Service Worker Registration (native browser PWA install prompt)
     // ----------------------------------------------------------------------
-    let deferredPrompt = null;
-    const installBtns = [
-        document.getElementById('install-btn'),
-        document.getElementById('drawer-install-btn')
-    ].filter(Boolean);
-
-    const setInstallVisible = (show) => {
-        installBtns.forEach((b) => b.classList.toggle('show', show));
-    };
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        setInstallVisible(true);
-    });
-
-    installBtns.forEach((btn) => {
-        btn.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            setInstallVisible(false);
-        });
-    });
-
-    window.addEventListener('appinstalled', () => {
-        setInstallVisible(false);
-        deferredPrompt = null;
-    });
-
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('service-worker.js').catch(() => {});
     }

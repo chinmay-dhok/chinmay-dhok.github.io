@@ -571,23 +571,6 @@ img { display: block; max-width: 100%; }
 .btn-nav-playbook .material-symbols-rounded { font-size: 16px; }
 .btn-nav-playbook:hover { transform: translateY(-2px); box-shadow: 0 12px 28px var(--primary-glow); }
 
-.install-btn {
-    display: none;
-    align-items: center;
-    gap: 0.35rem;
-    height: 38px;
-    padding: 0 0.85rem;
-    border-radius: var(--r-full);
-    border: 1px solid var(--border);
-    background: var(--bg-panel);
-    color: var(--text);
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.install-btn.show { display: inline-flex; }
-
 .icon-btn {
     width: 38px;
     height: 38px;
@@ -2657,22 +2640,7 @@ footer {
 .bento-card:nth-child(4) { border-top: 3px solid #FBBC04; }
 .bento-card:nth-child(5) { border-top: 3px solid #EA4335; }
 
-/* Keep Install button inside drawer cleanly on mobile */
-.drawer-install-btn {
-    display: none;
-    width: 100%;
-    justify-content: center;
-    margin-bottom: 0.5rem;
-}
-
-.drawer-install-btn.show {
-    display: inline-flex;
-}
-
 @media (max-width: 860px) {
-    #install-btn.show {
-        display: none;
-    }
     .navbar-inner { gap: 0.5rem; }
     .nav-brand { gap: 0.48rem; min-width: 0; flex-shrink: 1; }
     .brand-monogram { width: 32px; height: 32px; }
