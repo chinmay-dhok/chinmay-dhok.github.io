@@ -95,7 +95,7 @@
                 entry.target.classList.add('visible');
                 obs.unobserve(entry.target);
             });
-        }, { threshold: 0.04, rootMargin: '0px 0px -12px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 48px 0px' });
         document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
     } else {
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
