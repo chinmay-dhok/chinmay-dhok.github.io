@@ -13,12 +13,14 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 - `index.html` — Main portfolio landing page (4-pillar security radar console with SVG badges, metric count-ups, capability tabs, filterable project showcase, Microsoft certifications accordion, documents hub, `⌘K` command palette)
 - `portfolio.css` / `portfolio.js` — Main portfolio Material 3 dark-default & light-theme design system and interactivity
 - `shared-page.css` / `shared-page.js` — Shared Material 3 stylesheet and zero-inline-JS script powering all 9 internal pages (theme sync, mobile drawer, scroll reveals, clipboard copy buttons, SW registration)
-- `strategic-playbook.html` — Strategic IT & Cloud Security Playbook sub-page
+- `strategic-playbook.html` — 4-Pillar Security & Enterprise AI Strategy Playbook sub-page
 - `job-prep.html` / `job-prep.css` / `job-prep.js` — Job Prep & Role Intelligence Studio (DKIM/DNS vendor detection + JD gap analyzer)
-- `gemini-spark.html` & `sparks/` — Gemini Tasks & Scheduled Agents (formerly Spark) workflow library and individual workflow blueprints
+- `gemini-spark.html` & `sparks/` — Gemini Tasks & Scheduled Agents (8 workflow blueprints including Weekly Cloud Radar & Court Notes v5.0 AI Coach)
 - `cover-letter.html` — Interactive cover letter & print-ready sheet
 - `parents.html` — Marathi + English family portfolio overview
-- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v15`) covering all 11 HTML pages
+- `privacy.html` & `security.html` — Native Material 3 Privacy Policy & Responsible Disclosure pages (plus RFC 9116 `/.well-known/security.txt`)
+- `secbot.js` & `secbot-feed.json` — Auto-festival Security Shield mascot with MCQ quiz, patch mini-game, and 12-hour GitHub Actions live CISA KEV / THN / HN feed (`scripts/refresh_secbot_feed.py`)
+- `service-worker.js` — App Shell + Network-First Service Worker (`chinmay-portfolio-v24`) covering all HTML pages
 - `manifest.json` & `icons/` — PWA web manifest, app icons, and screenshots
 - `robots.txt` & `sitemap.xml` — Search engine crawling and sitemap for `https://chinmaydhok.com/`
 - `server.js` & `package.json` — Zero-dependency Node.js 22 Cloud Run server with hardened headers, gzip compression, and `/healthz`

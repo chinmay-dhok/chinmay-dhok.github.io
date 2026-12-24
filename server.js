@@ -46,6 +46,7 @@ const COMPRESSIBLE = new Set([
 ]);
 
 const BLOCKED_FILES = new Set(['server.js', 'package.json', '_headers', 'README.md']);
+const BLOCKED_DIRS = new Set(['scripts']);
 
 function send(res, status, headers, body) {
   res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
@@ -76,6 +77,7 @@ const server = http.createServer((req, res) => {
   const parts = normalized.split('/').filter(Boolean);
   if (
     parts.some((p) => p.startsWith('.') || p === '..') ||
+    (parts.length > 0 && BLOCKED_DIRS.has(parts[0])) ||
     (parts.length === 1 && BLOCKED_FILES.has(parts[0]))
   ) {
     return send(res, 404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Not Found');
@@ -109,7 +111,7 @@ function serveFile(req, res, filePath) {
   const base = path.basename(filePath);
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  const isVolatile = ext === '.html' || base === 'service-worker.js' || base === 'manifest.json';
+  const isVolatile = ext === '.html' || base === 'service-worker.js' || base === 'manifest.json' || base === 'secbot-feed.json';
   const cacheControl = isVolatile
     ? 'public, max-age=0, must-revalidate'
     : 'public, max-age=86400, stale-while-revalidate=604800';

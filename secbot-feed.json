@@ -1,0 +1,84 @@
+{
+  "updated_at": "2026-12-24T18:58:43Z",
+  "threats": [
+    {
+      "tag": "LIVE · CISA KEV · 2026-12-23",
+      "title": "CVE-2026-156442 — Quantum CatDV",
+      "detail": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged…",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "cta": "Check CISA KEV"
+    },
+    {
+      "tag": "OFFICIAL · INDIA",
+      "title": "CERT-In Advisories & Vulnerability Notes",
+      "detail": "India's national cyber emergency response team publishes critical advisories, CVEs & 6-hour incident guidance.",
+      "url": "https://www.cert-in.org.in/",
+      "cta": "Open CERT-In"
+    },
+    {
+      "tag": "LIVE · THE HACKER NEWS",
+      "title": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+      "detail": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against…",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "cta": "Read THN"
+    },
+    {
+      "tag": "LIVE · CISA KEV · 2026-12-23",
+      "title": "CVE-2026-156441 — Quantum CatDV",
+      "detail": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create…",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "cta": "Check CISA KEV"
+    },
+    {
+      "tag": "LIVE · THE HACKER NEWS",
+      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social…",
+      "detail": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part…",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "cta": "Read THN"
+    },
+    {
+      "tag": "LIVE · CISA KEV · 2026-12-23",
+      "title": "CVE-2026-125615 — Six Apart Movable Type",
+      "detail": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute…",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "cta": "Check CISA KEV"
+    },
+    {
+      "tag": "LIVE · THE HACKER NEWS",
+      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17…",
+      "detail": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of…",
+      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "cta": "Read THN"
+    }
+  ],
+  "ai": [
+    {
+      "tag": "LIVE · HACKER NEWS",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "detail": "Front-page engineering & AI discussion (883 pts · 523 comments on HN).",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "cta": "Open Story"
+    },
+    {
+      "tag": "LIVE · HACKER NEWS",
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "detail": "Front-page engineering & AI discussion (115 pts · 10 comments on HN).",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "cta": "Open Story"
+    },
+    {
+      "tag": "LIVE · HACKER NEWS",
+      "title": "Shellvetica",
+      "detail": "Front-page engineering & AI discussion (1276 pts · 163 comments on HN).",
+      "url": "https://eieio.games/shellvetica/",
+      "cta": "Open Story"
+    },
+    {
+      "tag": "LIVE · HACKER NEWS",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "detail": "Front-page engineering & AI discussion (644 pts · 299 comments on HN).",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "cta": "Open Story"
+    }
+  ]
+}

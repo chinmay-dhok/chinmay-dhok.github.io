@@ -1,0 +1,37 @@
+name: Refresh SecBot Live Threat & AI Feed
+
+on:
+  schedule:
+    - cron: '15 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-secbot-feed
+  cancel-in-progress: true
+
+jobs:
+  refresh-feed:
+    name: Fetch CISA KEV, THN & HN into secbot-feed.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Refresh secbot-feed.json
+        run: python3 scripts/refresh_secbot_feed.py
+
+      - name: Commit & push if updated
+        run: |
+          if git diff --quiet secbot-feed.json; then
+            echo "No feed changes."
+            exit 0
+          fi
+          git config user.name "Chinmay Dhok"
+          git config user.email "chinmaydhok2013@gmail.com"
+          git add secbot-feed.json
+          git commit -m "chore(secbot): refresh live threat and AI feed"
+          git push origin HEAD:main

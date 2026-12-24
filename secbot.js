@@ -520,6 +520,21 @@
                 bubble.textContent = `Nice catch! ${patchedCount} threat${patchedCount === 1 ? '' : 's'} patched.`;
                 spawnBurst(e.clientX, e.clientY);
                 bug.remove();
+                if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname)) {
+                    try {
+                        fetch('https://analytics.chinmaydhok.com/event', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                event_type: 'secbot_patch',
+                                path: window.location.pathname || '/',
+                                device: window.innerWidth <= 860 ? 'mobile' : 'desktop',
+                                referrer: document.referrer || ''
+                            }),
+                            keepalive: true
+                        }).catch(() => {});
+                    } catch {}
+                }
             });
             document.body.appendChild(bug);
             setTimeout(() => bug.remove(), 8500);
@@ -594,6 +609,43 @@
         bIdx = (bIdx + 1) % bubbleLines.length;
         bubble.textContent = bIdx === 0 ? currentFest.greeting : bubbleLines[bIdx];
     }, 11000);
+
+    // Lift SecBot clear of the footer QR code when footer enters the viewport
+    const pageFooter = document.querySelector('footer');
+    if (pageFooter && 'IntersectionObserver' in window) {
+        const footerObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                root.classList.toggle('is-near-footer', entry.isIntersecting);
+            });
+        }, { threshold: 0.05 });
+        footerObs.observe(pageFooter);
+    }
+
+    // Load auto-refreshed same-origin live threat & AI feed (secbot-feed.json)
+    fetch('secbot-feed.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((live) => {
+            if (!live || typeof live !== 'object') return;
+            const validItem = (x) => x && typeof x.tag === 'string' && typeof x.title === 'string' && typeof x.detail === 'string';
+            if (Array.isArray(live.threats)) {
+                const freshThreats = live.threats.filter(validItem).slice(0, 6);
+                if (freshThreats.length) {
+                    const seen = new Set(freshThreats.map((i) => i.title));
+                    FEEDS.threats = freshThreats.concat(FEEDS.threats.filter((i) => !seen.has(i.title)));
+                }
+            }
+            if (Array.isArray(live.ai)) {
+                const freshAi = live.ai.filter(validItem).slice(0, 4);
+                if (freshAi.length) {
+                    const seenAi = new Set(freshAi.map((i) => i.title));
+                    FEEDS.ai = freshAi.concat(FEEDS.ai.filter((i) => !seenAi.has(i.title)));
+                }
+            }
+            if (!panel.hidden && (activeTab === 'threats' || activeTab === 'ai')) {
+                renderFeed();
+            }
+        })
+        .catch(() => {});
 
     // Auto-start gentle ambient snow/sparkles on major festive days (Christmas, New Year, Holi, Diwali)
     if (currentFest.autoFx && !reduceMotion) setFx(true);

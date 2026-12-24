@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Notes v5.0 Multimodal AI Video Coach - Gemini Tasks — Chinmay Dhok</title>
+    <meta name="description" content="Multimodal 2/6/15 fps badminton match analysis workflow extracting rally logs, 6-zone court vulnerability, and A4 coaching reports.">
+    <meta name="theme-color" content="#131314">
+    <link rel="canonical" href="https://chinmaydhok.com/sparks/court-notes-coach.html">
+    <meta property="og:title" content="Court Notes v5.0 Multimodal AI Video Coach - Gemini Tasks — Chinmay Dhok">
+    <meta property="og:description" content="Multimodal 2/6/15 fps badminton match analysis workflow extracting rally logs, 6-zone court vulnerability, and A4 coaching reports.">
+    <meta property="og:url" content="https://chinmaydhok.com/sparks/court-notes-coach.html">
+    <meta property="og:image" content="https://chinmaydhok.com/og-image-hq.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="../icons/icon-192.png">
+    <link rel="apple-touch-icon" href="../icons/icon-192.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared-page.css?v=12">
+</head>
+<body data-theme="dark">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="navbar-inner">
+            <a class="nav-brand" href="../">
+                <img class="nav-brand-avatar" src="../main_profile.jpg" alt="Chinmay Dhok" width="32" height="32">
+                <span>Chinmay Dhok</span>
+            </a>
+            <div class="nav-desktop">
+                <a class="nav-item active" href="../gemini-spark.html">Gemini Tasks</a>
+                <a class="nav-item" href="../#impact">About</a>
+                <a class="nav-item" href="../#projects">Projects</a>
+                <a class="nav-item" href="../strategic-playbook.html">Playbook</a>
+                <a class="nav-item" href="../job-prep.html">Job Prep</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+                    <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <a class="btn btn-primary btn-sm" href="../">Portfolio Home</a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="drawer-portal" id="drawer-portal" aria-hidden="true">
+        <div class="nav-overlay" id="nav-overlay"></div>
+        <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+            <div class="drawer-head">
+                <span class="nav-brand">Chinmay Dhok</span>
+                <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <a class="drawer-link" href="../gemini-spark.html">Gemini Tasks</a>
+            <a class="drawer-link" href="../#impact">About</a>
+            <a class="drawer-link" href="../#projects">Projects</a>
+            <a class="drawer-link" href="../strategic-playbook.html">Playbook</a>
+            <a class="drawer-link" href="../job-prep.html">Job Prep</a>
+            <a class="btn btn-primary drawer-cta" href="../">Portfolio Home</a>
+        </aside>
+    </div>
+
+    <main id="main-content">
+        <div class="container container-narrow">
+            <header class="page-hero">
+                <a class="back-link" href="../gemini-spark.html"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Gemini Tasks</a>
+                <p class="page-eyebrow">Multimodal Agent Skill · Open Source</p>
+                <h1 class="page-title">Court Notes v5.0 AI Video Coach</h1>
+                <p class="page-subtitle">A multi-pass 2 / 6 / 15 fps vision coaching workflow that turns baseline phone recordings of badminton games into verified rally logs, 6-zone court heatmaps, and standalone HTML/PDF coaching reports.</p>
+            </header>
+
+            <section class="section-block reveal">
+                <div class="prompt-card">
+                    <div class="prompt-head">
+                        <span class="prompt-label">
+                            <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+                            Prompt Gemini with Court Notes v5.0
+                        </span>
+                        <button type="button" class="copy-btn" data-copy-target="spark-prompt-text" aria-label="Copy task prompt">
+                            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+                            <span class="copy-label">Copy prompt</span>
+                        </button>
+                    </div>
+                    <p class="prompt-body" id="spark-prompt-text">"Analyze my baseline badminton session video using the <strong>Court Notes v5.0</strong> multi-rate pipeline: (1) scan the full match at 2 fps to build an exact rally-by-rally server &amp; score log, (2) re-verify every point-ending window at 6 fps to classify Shot N-2 creator vs Shot N finisher and 6-zone court vulnerability, (3) sample split-step &amp; recovery mechanics at 15 fps, and (4) generate a standalone Court Notes HTML + A4 PDF report with drills."</p>
+                </div>
+            </section>
+
+            <section class="surface-card reveal section-block">
+                <h2 class="spark-section-title">
+                    <span class="material-symbols-rounded" aria-hidden="true">extension</span>
+                    Stack &amp; Open-Source Repository
+                </h2>
+                <div class="chip-row">
+                    <span class="chip"><img src="https://cdn.simpleicons.org/googlegemini/4285F4" alt="Gemini">Gemini Multimodal Vision</span>
+                    <span class="chip"><img src="https://cdn.simpleicons.org/ffmpeg/007808" alt="FFmpeg">FFmpeg Contact Sheets</span>
+                    <span class="chip"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python">Python Metrics &amp; PDF Builder</span>
+                </div>
+                <p style="margin: 1rem 0 0;">
+                    <a class="btn btn-secondary btn-sm" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">
+                        View court-notes-ai-coach on GitHub <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </a>
+                </p>
+            </section>
+
+            <section class="surface-card reveal section-block">
+                <h2 class="spark-section-title">
+                    <span class="material-symbols-rounded" aria-hidden="true">route</span>
+                    Multi-Rate Vision Pipeline
+                </h2>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <strong>1. Pass 1 — 2 FPS Full-Game Rally Indexing</strong>
+                        <span>Extracts timestamped contact sheets across the entire game to log rally start/end times, server rotation, and score continuity with zero skipped points.</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>2. Pass 2 — 6 FPS Point-Ending &amp; 6-Zone Attribution</strong>
+                        <span>Zooms into the final seconds of every rally at 6 fps to separate unforced errors from partner-setup feeds (Shot N-2) and map 6-zone court vulnerability.</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>3. Pass 3 — 15 FPS Footwork &amp; Readiness</strong>
+                        <span>Samples high-speed bursts at 15 fps to audit split-step timing, non-racket-arm balance, and post-marathon rally fatigue decay.</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>4. Deterministic Metrics &amp; A4 Report Export</strong>
+                        <span>Computes serve-hold vs side-out conversion in Python (never hallucinated benchmarks) and renders a tabbed HTML + print-ready A4 PDF report.</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="mailto:chinmaydhok2013@gmail.com">chinmaydhok2013@gmail.com</a>
+                <a href="https://linkedin.com/in/chinmaydhok" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/chinmay-dhok" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="../">Portfolio Home</a>
+            </div>
+            <p class="copyright">© 2026 Chinmay Dhok · chinmaydhok.com · Zero-Trust &amp; Strict CSP</p>
+        </div>
+    </footer>
+
+    <script src="../shared-page.js?v=12" defer></script>
+</body>
+</html>

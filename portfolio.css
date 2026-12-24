@@ -3262,8 +3262,12 @@ footer {
     align-items: flex-end;
     gap: 0.55rem;
     transform: translateX(var(--secbot-roam-x));
-    transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.3s ease;
     pointer-events: none;
+}
+
+.secbot-root.is-near-footer {
+    bottom: 96px;
 }
 
 .secbot-bubble,
@@ -3610,5 +3614,6 @@ footer {
 
 @media (max-width: 640px) {
     .secbot-root { right: 12px; bottom: 12px; transform: none; }
+    .secbot-root.is-near-footer { bottom: 86px; }
     .secbot-bubble { max-width: 195px; font-size: 0.72rem; }
 }

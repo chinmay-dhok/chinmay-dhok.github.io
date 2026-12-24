@@ -16,3 +16,4 @@ coverage/
 *.d.ts
 *.tsbuildinfo
 archived/
+scripts/

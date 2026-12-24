@@ -420,7 +420,7 @@
             tag: 'GCP · Azure · AWS',
             color: 'var(--c-cloud)',
             icon: 'cloud',
-            desc: 'Zero-Trust IAM & GCP PAM as Terraform code, UBLA/PAP bucket hardening, Tailscale replacing legacy VPNs, and 42 critical SCC findings resolved.',
+            desc: 'Zero-Trust IAM & GCP PAM as Terraform code, WIF OIDC, UBLA/PAP hardening, Tailscale mesh, and 7,839 SCC attack paths cut across 927+ assets.',
             chips: [['Terraform IaC', 'terraform'], ['Zero Trust', 'zerotrust'], ['Tailscale', 'tailscale']]
         },
         appsec: {
@@ -428,32 +428,32 @@
             tag: 'Web · Mobile · API',
             color: 'var(--c-app)',
             icon: 'appsec',
-            desc: 'Offensive VAPT across web, mobile, and ad-tech platforms, CVSS risk re-rating, OWASP Top 10 remediation, and BIMI/DMARC p=reject defense.',
+            desc: 'Offensive VAPT across web, Android/iOS SDKs, microservices & Cookie CMPs, CVSS contextual re-rating, and BIMI/VMC + DMARC p=reject defense.',
             chips: [['Burp Suite', 'burp'], ['OWASP', 'owasp'], ['CVSS Triage', 'cvss']]
         },
         codesec: {
             title: 'Code & Supply Chain',
-            tag: '524+ Repos Audited',
+            tag: '835+ Repos Audited',
             color: 'var(--c-code)',
             icon: 'codesec',
-            desc: 'Org-wide repository auditing confirming zero active IOCs, CVE patching across 42 repos, strict semantic version pinning, and CI/CD dashboards.',
+            desc: 'Org-wide auditing across 835+ repos (0 active IOCs), ~700 under branch rulesets, ~70 EOL runtime upgrades, MCP scanners, and CI/CD merge gates.',
             chips: [['GitHub Actions', 'github'], ['SCA Pinning', 'sca'], ['CI/CD Gates', 'cicd']]
         },
         grc: {
             title: 'GRC & Compliance',
-            tag: 'ISO 27001 · SOC 2',
+            tag: 'ISO · SOC 2 · DPDPA',
             color: 'var(--c-grc)',
             icon: 'grc',
-            desc: 'Led ISO 27001:2022 Stage-2 surveillance (zero major NCs), clean SOC 2 Type II lifecycle, GDPR/CCPA/DPDPA reviews, and 54 modernized policies.',
+            desc: 'Led ISO 27001:2022 Stage-2 (0 major NCs), clean SOC 2 Type II, GDPR/CCPA/PDPA & India DPDPA rollouts, and 87 harmonized ISMS policies.',
             chips: [['ISO 27001', 'iso'], ['SOC 2 Type II', 'soc2'], ['TPRM / DPIA', 'tprm']]
         },
         aisec: {
-            title: 'AI SecOps Multiplier',
+            title: 'AI SecOps & Builder',
             tag: 'Gemini · Claude · RAG',
             color: 'var(--c-ai)',
             icon: 'gemini',
-            desc: 'LLM knowledge base auto-answering vendor TPRM forms, AI-assisted VAPT replication & triage, and DevFlowBot human-in-the-loop PR automation.',
-            chips: [['LLM TPRM', 'gemini'], ['Auto-Triage', 'cvss'], ['DevFlowBot', 'github']]
+            desc: '125-seat Enterprise AI & CLI access isolation, RAG RFP responder, Court Notes v5.0 multimodal AI coach, Ambilight Cloud Run IoT, and DevFlowBot.',
+            chips: [['AI Governance', 'gemini'], ['Auto-Triage', 'cvss'], ['DevFlowBot', 'github']]
         }
     };
 
@@ -752,7 +752,10 @@
         { label: 'Open AI Strategy Playbook', cat: 'On-Site', icon: 'auto_awesome', run: () => { window.location.href = 'strategic-playbook.html'; } },
         { label: 'Open Gemini Tasks Library', cat: 'On-Site', icon: 'bolt', run: () => { window.location.href = 'gemini-spark.html'; } },
         { label: 'Career Timeline', cat: 'Section', icon: 'timeline', run: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Microsoft Certifications (7)', cat: 'Section', icon: 'workspace_premium', run: () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Google Cloud & Microsoft Certifications (9)', cat: 'Section', icon: 'workspace_premium', run: () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Verify Google Cloud Cybersecurity Certificate', cat: 'Credential', icon: 'verified', run: () => window.open('https://www.skills.google/public_profiles/811247a3-b945-4442-bb47-a09a9c6648e4', '_blank', 'noopener,noreferrer') },
+        { label: 'Open CISO 10-Pillar Operating Playbook', cat: 'GitHub', icon: 'menu_book', run: () => window.open('https://github.com/chinmay-dhok/ciso-security-director-playbook', '_blank', 'noopener,noreferrer') },
+        { label: 'Open Enterprise AI Governance Kit', cat: 'GitHub', icon: 'psychology', run: () => window.open('https://github.com/chinmay-dhok/enterprise-ai-governance-kit', '_blank', 'noopener,noreferrer') },
         { label: 'Open Modern Resume (2026 PDF)', cat: 'Document', icon: 'description', run: () => window.open('Chinmay_Dhok_Resume_2026.pdf', '_blank', 'noopener,noreferrer') },
         { label: 'Toggle Light / Dark Theme', cat: 'Action', icon: 'contrast', run: toggleTheme },
         { label: 'Open GitHub Profile', cat: 'External', icon: 'terminal', run: () => window.open('https://github.com/chinmay-dhok', '_blank', 'noopener,noreferrer') },
