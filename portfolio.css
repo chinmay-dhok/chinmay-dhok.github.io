@@ -1292,12 +1292,12 @@ img { display: block; max-width: 100%; }
 /* ==========================================================================
    Asymmetric Bento Impact Matrix
    ========================================================================== */
-.section { padding: 4.25rem 0; }
+.section { padding: 3.1rem 0; }
 
 .section-header {
     text-align: center;
     max-width: 720px;
-    margin: 0 auto 2.5rem;
+    margin: 0 auto 1.85rem;
 }
 
 .section-kicker {
@@ -3077,4 +3077,202 @@ footer {
 .orbit-chip .brand-svg {
     width: 14px;
     height: 14px;
+}
+
+/* ==========================================================================
+   Security Lab (Mini-Game, Quips & Optional Festive Sparkles)
+   ========================================================================== */
+.lab-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+@media (max-width: 900px) {
+    .lab-grid { grid-template-columns: 1fr; }
+}
+
+.lab-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: var(--bg-glass, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--border);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.lab-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent, #8ab4f8) 45%, var(--border));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.lab-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.lab-score {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent, #8ab4f8);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass-subtle, rgba(255, 255, 255, 0.04));
+}
+
+.lab-title {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+.lab-prompt {
+    margin: 0;
+    color: var(--text-secondary, var(--text-muted));
+    line-height: 1.55;
+    font-size: 0.95rem;
+}
+
+.lab-choices {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+}
+
+.lab-choice-btn {
+    text-align: left;
+    padding: 0.72rem 0.95rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass-subtle, rgba(255, 255, 255, 0.03));
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lab-choice-btn:hover:not(:disabled) {
+    transform: translateX(4px);
+    border-color: var(--accent, #8ab4f8);
+    background: rgba(138, 180, 248, 0.1);
+}
+
+.lab-choice-btn:disabled { cursor: default; opacity: 0.85; }
+.lab-choice-btn.is-correct { border-color: #34d399; background: rgba(52, 211, 153, 0.14); }
+.lab-choice-btn.is-wrong { border-color: #f87171; background: rgba(248, 113, 113, 0.12); }
+
+.lab-feedback {
+    margin: 0;
+    min-height: 1.4em;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text-secondary, var(--text-muted));
+}
+
+.lab-quote {
+    margin: 0.5rem 0 0;
+    padding: 1.15rem 1.25rem;
+    border-left: 3px solid var(--accent, #8ab4f8);
+    border-radius: 0 14px 14px 0;
+    background: var(--bg-glass-subtle, rgba(255, 255, 255, 0.03));
+    font-size: 1.05rem;
+    line-height: 1.55;
+    font-weight: 500;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lab-card-side:hover .lab-quote {
+    transform: translateX(3px);
+}
+
+.lab-quip-tag {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.lab-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.lab-actions-split {
+    justify-content: space-between;
+}
+
+.lab-btn {
+    padding: 0.52rem 0.95rem;
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.lab-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lab-chip-btn:hover {
+    border-color: var(--accent, #8ab4f8);
+    transform: translateY(-1px);
+}
+
+.lab-chip-btn[aria-pressed="true"] {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.16);
+}
+
+.festive-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 40;
+}
+
+.festive-flake {
+    position: absolute;
+    top: -1.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 0 8px rgba(138, 180, 248, 0.55);
+    animation: festive-fall linear infinite;
+}
+
+@keyframes festive-fall {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.85; }
+    88% { opacity: 0.75; }
+    100% { transform: translateY(112vh) translateX(24px) rotate(180deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festive-layer { display: none; }
+    .lab-card, .lab-choice-btn, .lab-quote { transition: none; }
 }

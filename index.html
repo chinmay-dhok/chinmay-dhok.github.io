@@ -1281,6 +1281,57 @@
         </section>
 
         <!-- ==============================================================
+             INTERACTIVE SECURITY LAB (MINI-GAME, QUIPS & DAILY BRIEF)
+             ============================================================== -->
+        <section id="sec-lab" class="section sec-lab-section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <p class="section-kicker">Interactive Break</p>
+                    <h2 class="section-title">Security Lab &amp; Daily Brief</h2>
+                    <p class="section-desc">
+                        Quick hands-on security mini-game, rotating CloudSec humor, and a link to my automated daily threat briefing.
+                    </p>
+                </header>
+
+                <div class="lab-grid reveal">
+                    <article class="lab-card spotlight" aria-live="polite">
+                        <div class="lab-card-top">
+                            <span class="doc-badge lab-badge-game">Mini-Game · 4 Rounds</span>
+                            <span class="lab-score" id="lab-game-score">Score: 0/4</span>
+                        </div>
+                        <h3 class="lab-title">Spot the Risk</h3>
+                        <p class="lab-prompt" id="lab-game-prompt">Loading scenario...</p>
+                        <div class="lab-choices" id="lab-game-choices"></div>
+                        <p class="lab-feedback" id="lab-game-feedback"></p>
+                        <div class="lab-actions">
+                            <button class="btn-secondary lab-btn" id="lab-game-next" type="button" hidden>Next Scenario</button>
+                            <button class="btn-secondary lab-btn" id="lab-game-reset" type="button" hidden>Play Again</button>
+                        </div>
+                    </article>
+
+                    <article class="lab-card spotlight lab-card-side">
+                        <div class="lab-card-top">
+                            <span class="doc-badge lab-badge-meme">Infosec Quip</span>
+                            <button class="lab-chip-btn" id="lab-snow-toggle" type="button" aria-pressed="false">
+                                <span aria-hidden="true">❄</span> Festive Mode
+                            </button>
+                        </div>
+                        <blockquote class="lab-quote" id="lab-quip-text">
+                            &ldquo;It&rsquo;s not DNS. There&rsquo;s no way it&rsquo;s DNS. It was DNS.&rdquo;
+                        </blockquote>
+                        <p class="lab-quip-tag" id="lab-quip-tag">#DNS · Classic Incident Law</p>
+                        <div class="lab-actions lab-actions-split">
+                            <button class="btn-secondary lab-btn" id="lab-quip-next" type="button">Shuffle Quip</button>
+                            <a class="doc-cta" href="sparks/daily-news.html">
+                                Daily Security Brief <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
              DOCUMENTS HUB
              ============================================================== -->
         <section id="documents" class="section">

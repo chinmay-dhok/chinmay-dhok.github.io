@@ -905,4 +905,157 @@
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('service-worker.js').catch(() => {});
     }
+
+    // ----------------------------------------------------------------------
+    // 16. Security Lab: Spot the Risk Mini-Game, Quips & Festive Mode
+    // ----------------------------------------------------------------------
+    const promptEl = document.getElementById('lab-game-prompt');
+    const choicesEl = document.getElementById('lab-game-choices');
+    const feedbackEl = document.getElementById('lab-game-feedback');
+    const scoreEl = document.getElementById('lab-game-score');
+    const nextBtn = document.getElementById('lab-game-next');
+    const resetBtn = document.getElementById('lab-game-reset');
+
+    if (promptEl && choicesEl && feedbackEl && scoreEl && nextBtn && resetBtn) {
+        const scenarios = [
+            {
+                prompt: 'A cloud bucket stores customer invoices with allUsers granted storage.objectViewer.',
+                options: [
+                    'Keep it public so PDFs load faster for support.',
+                    'Disable public access (PAP), enable UBLA, and serve via signed URLs.'
+                ],
+                answer: 1,
+                explanation: 'Correct! Public buckets leak invoices fast. Enforce Public Access Prevention + least privilege.'
+            },
+            {
+                prompt: 'Urgent email from "IT-Helpdesk@c0mpany-reset.com" asks you to verify MFA in 10 minutes.',
+                options: [
+                    'Report phishing and verify directly in the official portal.',
+                    'Click the link quickly so your account is not locked.'
+                ],
+                answer: 0,
+                explanation: 'Nice catch! Lookalike domain ("0" for "o") + artificial urgency = classic credential phish.'
+            },
+            {
+                prompt: 'A CI workflow needs read access to one repo, so a dev grants Roles/Owner on the GCP project.',
+                options: [
+                    'Use Workload Identity Federation with a scoped least-privilege role.',
+                    'Ship it now and tighten IAM permissions next quarter.'
+                ],
+                answer: 0,
+                explanation: 'Spot on! Temporary WIF tokens beat static keys and over-permissioned "next quarter" IAM.'
+            },
+            {
+                prompt: 'A PR adds a new inline <script> inside index.html while the site uses script-src \'self\'.',
+                options: [
+                    'Add unsafe-inline to the CSP so the quick fix works.',
+                    'Move the code into an external .js file served from self.'
+                ],
+                answer: 1,
+                explanation: 'Zero-Trust approved! Keeping script-src \'self\' blocks XSS far better than unsafe-inline.'
+            }
+        ];
+
+        let idx = 0;
+        let score = 0;
+
+        const renderRound = () => {
+            const item = scenarios[idx];
+            promptEl.textContent = `${idx + 1}/${scenarios.length} · ${item.prompt}`;
+            feedbackEl.textContent = '';
+            nextBtn.hidden = true;
+            resetBtn.hidden = true;
+            choicesEl.textContent = '';
+
+            item.options.forEach((label, choiceIndex) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'lab-choice-btn';
+                btn.textContent = label;
+                btn.addEventListener('click', () => {
+                    const allBtns = choicesEl.querySelectorAll('button');
+                    allBtns.forEach((b, i) => {
+                        b.disabled = true;
+                        if (i === item.answer) b.classList.add('is-correct');
+                        else if (i === choiceIndex) b.classList.add('is-wrong');
+                    });
+                    if (choiceIndex === item.answer) {
+                        score += 1;
+                        feedbackEl.textContent = `✓ ${item.explanation}`;
+                    } else {
+                        feedbackEl.textContent = `✗ ${item.explanation}`;
+                    }
+                    scoreEl.textContent = `Score: ${score}/${scenarios.length}`;
+                    if (idx < scenarios.length - 1) nextBtn.hidden = false;
+                    else resetBtn.hidden = false;
+                });
+                choicesEl.appendChild(btn);
+            });
+        };
+
+        nextBtn.addEventListener('click', () => {
+            idx += 1;
+            renderRound();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            idx = 0;
+            score = 0;
+            scoreEl.textContent = `Score: 0/${scenarios.length}`;
+            renderRound();
+        });
+
+        renderRound();
+    }
+
+    const quipEl = document.getElementById('lab-quip-text');
+    const quipTagEl = document.getElementById('lab-quip-tag');
+    const quipBtn = document.getElementById('lab-quip-next');
+    if (quipEl && quipTagEl && quipBtn) {
+        const quips = [
+            { text: '"It\'s not DNS. There\'s no way it\'s DNS. It was DNS."', tag: '#DNS · Classic Incident Law' },
+            { text: '"There is nothing more permanent than a temporary firewall rule."', tag: '#CloudSec · Production Truth' },
+            { text: '"IAM *: because life is short and least privilege is a sprint away."', tag: '#IAM · Please Don\'t Do This' },
+            { text: '"We rotated the secret... right after pushing it to a public repo."', tag: '#AppSec · Secret Hygiene' },
+            { text: '"Santa makes a list and checks it twice — basically an ISO 27001 Stage-2 audit."', tag: '#GRC · Festive Edition' },
+            { text: '"Works on my machine! — Famous last words before the CSP header stepped in."', tag: '#ZeroTrust · Strict CSP' }
+        ];
+        let qIdx = 0;
+        quipBtn.addEventListener('click', () => {
+            qIdx = (qIdx + 1) % quips.length;
+            quipEl.textContent = quips[qIdx].text;
+            quipTagEl.textContent = quips[qIdx].tag;
+        });
+    }
+
+    const snowToggle = document.getElementById('lab-snow-toggle');
+    if (snowToggle) {
+        let snowLayer = null;
+        const setFestive = (on) => {
+            snowToggle.setAttribute('aria-pressed', String(on));
+            if (on && !snowLayer) {
+                snowLayer = document.createElement('div');
+                snowLayer.className = 'festive-layer';
+                snowLayer.setAttribute('aria-hidden', 'true');
+                const glyphs = ['❄', '✦', '·', '✻'];
+                for (let i = 0; i < 20; i += 1) {
+                    const f = document.createElement('span');
+                    f.className = 'festive-flake';
+                    f.textContent = glyphs[i % glyphs.length];
+                    f.style.left = `${(i * 5 + (i % 3) * 2) % 98}%`;
+                    f.style.animationDuration = `${8 + (i % 6) * 2.2}s`;
+                    f.style.animationDelay = `-${(i % 7) * 1.4}s`;
+                    snowLayer.appendChild(f);
+                }
+                document.body.appendChild(snowLayer);
+            } else if (!on && snowLayer) {
+                snowLayer.remove();
+                snowLayer = null;
+            }
+        };
+        snowToggle.addEventListener('click', () => {
+            const active = snowToggle.getAttribute('aria-pressed') === 'true';
+            setFestive(!active);
+        });
+    }
 })();
