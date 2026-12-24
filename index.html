@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <link rel="stylesheet" href="portfolio.css?v=20">
+    <link rel="stylesheet" href="portfolio.css?v=21">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -382,112 +382,65 @@
                     </p>
                 </header>
 
-                <div class="bento-grid reveal">
-                    <!-- Code & Supply Chain Audit -->
-                    <article class="bento-card spotlight span-5">
-                        <p class="bento-label">Code &amp; Supply Chain Audit</p>
-                        <p class="bento-value bento-value-text">Org-Wide</p>
-                        <p class="bento-sub">Hundreds of repositories continuously audited for IOCs, CVEs, EOL runtimes &amp; protected branch rulesets.</p>
-                        <div class="bento-spark" aria-hidden="true">
-                            <svg viewBox="0 0 320 64" fill="none">
-                                <defs>
-                                    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/>
-                                        <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M0 54 L36 48 L72 50 L108 36 L144 39 L180 24 L216 28 L252 14 L288 18 L320 6 L320 64 L0 64 Z" fill="url(#sparkFill)"/>
-                                <path d="M0 54 L36 48 L72 50 L108 36 L144 39 L180 24 L216 28 L252 14 L288 18 L320 6" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <circle cx="320" cy="6" r="4" fill="#34d399"/>
-                            </svg>
-                        </div>
-                    </article>
+                <div class="impact-shell reveal">
+                    <div class="bento-grid">
+                        <article class="bento-card spotlight">
+                            <p class="bento-label"><span class="impact-dot dot-cloud" aria-hidden="true"></span>Experience</p>
+                            <p class="bento-value"><span data-count-to="6">6</span>+ yrs</p>
+                            <p class="bento-sub">Enterprise hybrid systems to full-spectrum 4-pillar security.</p>
+                        </article>
 
-                    <!-- 6+ Years 4-Pillar Coverage -->
-                    <article class="bento-card spotlight span-4">
-                        <p class="bento-label">Progressive Experience</p>
-                        <p class="bento-value"><span data-count-to="6">6</span><span class="bento-suffix">+ yrs</span></p>
-                        <p class="bento-sub">Growing from enterprise hybrid systems into full-spectrum security work.</p>
-                        <div class="coverage-bar" aria-hidden="true">
-                            <span class="coverage-seg seg-cloud"></span>
-                            <span class="coverage-seg seg-app"></span>
-                            <span class="coverage-seg seg-code"></span>
-                            <span class="coverage-seg seg-grc"></span>
-                        </div>
-                        <div class="coverage-legend">
-                            <span>Cloud</span>
-                            <span>AppSec</span>
-                            <span>CodeSec</span>
-                            <span>GRC</span>
-                        </div>
-                    </article>
+                        <article class="bento-card spotlight">
+                            <p class="bento-label"><span class="impact-dot dot-code" aria-hidden="true"></span>CodeSec &amp; SCA</p>
+                            <p class="bento-value">Org-Wide</p>
+                            <p class="bento-sub">Continuous CVE, IOC, EOL runtime &amp; branch ruleset audits.</p>
+                        </article>
 
-                    <!-- 113 hrs Open Curriculum -->
-                    <article class="bento-card spotlight span-3">
-                        <div class="bento-head-row">
-                            <div>
-                                <p class="bento-label">Open Curriculum</p>
-                                <p class="bento-value"><span data-count-to="113">113</span><span class="bento-suffix"> hrs</span></p>
-                            </div>
-                            <svg class="bento-ring" viewBox="0 0 64 64" aria-hidden="true">
-                                <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="5"/>
-                                <circle cx="32" cy="32" r="25" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="24" transform="rotate(-90 32 32)"/>
-                                <text x="32" y="36" fill="currentColor" font-family="Roboto Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">12w</text>
-                            </svg>
-                        </div>
-                        <p class="bento-sub">Free 12-week interactive CyberSkills Academy.</p>
-                        <div class="bento-spark">
-                            <a class="project-link" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">
-                                Launch <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                            </a>
-                        </div>
-                    </article>
+                        <article class="bento-card spotlight">
+                            <p class="bento-label"><span class="impact-dot dot-grc" aria-hidden="true"></span>DevOps &amp; Cloud</p>
+                            <p class="bento-value">CI/CD</p>
+                            <p class="bento-sub">Hundreds of projects moved from GitLab to Azure DevOps.</p>
+                        </article>
 
-                    <!-- DevOps & Cloud Velocity -->
-                    <article class="bento-card spotlight span-4">
-                        <p class="bento-label">DevOps &amp; Cloud Velocity</p>
-                        <p class="bento-value bento-value-text">CI/CD</p>
-                        <p class="bento-sub">Hundreds of projects moved to Azure DevOps CI/CD — steadier delivery &amp; lower cloud spend.</p>
-                        <svg class="bento-flow-svg" viewBox="0 0 280 40" fill="none" aria-hidden="true">
-                            <rect x="2" y="6" width="76" height="28" rx="14" fill="rgba(251,146,60,0.16)" stroke="#fb923c" stroke-width="1.2"/>
-                            <text x="40" y="24" fill="#fdba74" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">GitLab</text>
-                            <path d="M82 20 H188" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4 4"/>
-                            <polygon points="190,20 183,16 183,24" fill="#60a5fa"/>
-                            <rect x="194" y="6" width="84" height="28" rx="14" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
-                            <text x="236" y="24" fill="#7dd3fc" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">Azure CI/CD</text>
-                        </svg>
-                    </article>
+                        <article class="bento-card spotlight">
+                            <p class="bento-label"><span class="impact-dot dot-ai" aria-hidden="true"></span>Open Academy</p>
+                            <p class="bento-value"><span data-count-to="113">113</span> hrs</p>
+                            <p class="bento-sub">
+                                Free 12-week lab track ·
+                                <a class="impact-inline-link" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Launch →</a>
+                            </p>
+                        </article>
+                    </div>
 
-                    <!-- Live Compliance Scorecard -->
-                    <article class="bento-card spotlight span-8">
-                        <p class="bento-label">Audit &amp; Posture Scorecard</p>
+                    <article class="scorecard-strip spotlight">
+                        <p class="bento-label scorecard-strip-label">Audit &amp; Posture Scorecard</p>
                         <div class="scorecard-list">
                             <div class="scorecard-item">
-                                <span class="scorecard-seal seal-amber"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FBBF24" stroke-width="1.8"/><path fill="none" stroke="#FBBF24" stroke-width="1.6" d="M8.5 12.2 11 14.7l4.8-5.2"/></svg></span>
+                                <span class="scorecard-seal seal-amber"><svg class="brand-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FBBF24" stroke-width="1.8"/><path fill="none" stroke="#FBBF24" stroke-width="1.6" d="M8.5 12.2 11 14.7l4.8-5.2"/></svg></span>
                                 <div>
-                                    <strong>ISO 27001:2022 Stage-2</strong>
+                                    <strong>ISO 27001:2022</strong>
                                     <span>Zero major non-conformities</span>
                                 </div>
                             </div>
                             <div class="scorecard-item">
-                                <span class="scorecard-seal"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34D399" d="M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z"/><path fill="none" stroke="#062018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12.2 2.2 2.3 4.4-4.7"/></svg></span>
+                                <span class="scorecard-seal"><svg class="brand-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34D399" d="M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z"/><path fill="none" stroke="#062018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12.2 2.2 2.3 4.4-4.7"/></svg></span>
                                 <div>
-                                    <strong>SOC 2 Type II Lifecycle</strong>
-                                    <span>Clean audit report delivered</span>
+                                    <strong>SOC 2 Type II</strong>
+                                    <span>Clean report delivered</span>
                                 </div>
                             </div>
                             <div class="scorecard-item">
-                                <span class="scorecard-seal seal-blue"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg></span>
+                                <span class="scorecard-seal seal-blue"><svg class="brand-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg></span>
                                 <div>
-                                    <strong>ISMS Policies Harmonized</strong>
-                                    <span>GDPR · CCPA · PDPA · DPDPA aligned</span>
+                                    <strong>ISMS Harmonized</strong>
+                                    <span>GDPR · CCPA · PDPA · DPDPA</span>
                                 </div>
                             </div>
                             <div class="scorecard-item">
-                                <span class="scorecard-seal seal-blue"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 4.5a5.5 5.5 0 0 1 4.9 3l-2.3 2.3a2.6 2.6 0 0 0-4.9.8L7.4 8.3A5.5 5.5 0 0 1 12 4.5Z"/><path fill="#4285F4" d="M19.8 11.4A4 4 0 0 1 17 18.5h-4.5v-3H17a1.1 1.1 0 0 0 .3-2.2l-.7-.2-.2-.7a2.6 2.6 0 0 0-1.8-1.9l2.3-2.3a5.4 5.4 0 0 1 2.9 3.2Z"/><path fill="#34A853" d="M7.5 18.5A4.5 4.5 0 0 1 6 9.8l2.2 2.2a1.6 1.6 0 0 0-.7 3.1v3.4Z"/><path fill="#FBBC05" d="M7.5 15.5h5v3h-5z"/></svg></span>
+                                <span class="scorecard-seal seal-blue"><svg class="brand-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 4.5a5.5 5.5 0 0 1 4.9 3l-2.3 2.3a2.6 2.6 0 0 0-4.9.8L7.4 8.3A5.5 5.5 0 0 1 12 4.5Z"/><path fill="#4285F4" d="M19.8 11.4A4 4 0 0 1 17 18.5h-4.5v-3H17a1.1 1.1 0 0 0 .3-2.2l-.7-.2-.2-.7a2.6 2.6 0 0 0-1.8-1.9l2.3-2.3a5.4 5.4 0 0 1 2.9 3.2Z"/><path fill="#34A853" d="M7.5 18.5A4.5 4.5 0 0 1 6 9.8l2.2 2.2a1.6 1.6 0 0 0-.7 3.1v3.4Z"/><path fill="#FBBC05" d="M7.5 15.5h5v3h-5z"/></svg></span>
                                 <div>
-                                    <strong>Cloud Posture Hardened</strong>
-                                    <span>SCC attack paths reduced · WIF &amp; UBLA</span>
+                                    <strong>Cloud Posture</strong>
+                                    <span>SCC · WIF · UBLA hardened</span>
                                 </div>
                             </div>
                         </div>
