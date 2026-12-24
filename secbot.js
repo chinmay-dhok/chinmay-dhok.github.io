@@ -503,46 +503,6 @@
         setTimeout(() => burst.remove(), 950);
     };
 
-    // Playful clickable bug/phish target that occasionally pops in along the bottom-left
-    if (!reduceMotion) {
-        const spawnBug = () => {
-            if (document.querySelector('.secbot-bug')) return;
-            const bug = el('button', {
-                type: 'button',
-                class: 'secbot-bug',
-                'aria-label': 'Patch stray bug for points',
-                title: 'Tap to patch!'
-            }, Math.random() > 0.5 ? '🐛' : '🎣');
-            bug.style.left = `${14 + Math.floor(Math.random() * 140)}px`;
-            bug.addEventListener('click', (e) => {
-                patchedCount += 1;
-                patchScore.textContent = `Patched: ${patchedCount}`;
-                bubble.textContent = `Nice catch! ${patchedCount} threat${patchedCount === 1 ? '' : 's'} patched.`;
-                spawnBurst(e.clientX, e.clientY);
-                bug.remove();
-                if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname)) {
-                    try {
-                        fetch('https://analytics.chinmaydhok.com/event', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                event_type: 'secbot_patch',
-                                path: window.location.pathname || '/',
-                                device: window.innerWidth <= 860 ? 'mobile' : 'desktop',
-                                referrer: document.referrer || ''
-                            }),
-                            keepalive: true
-                        }).catch(() => {});
-                    } catch {}
-                }
-            });
-            document.body.appendChild(bug);
-            setTimeout(() => bug.remove(), 8500);
-        };
-        setTimeout(spawnBug, 6500);
-        setInterval(spawnBug, 22000);
-    }
-
     const togglePanel = (open) => {
         panel.hidden = !open;
         botBtn.setAttribute('aria-expanded', String(open));
@@ -581,26 +541,17 @@
         setFx(fxBtn.getAttribute('aria-pressed') !== 'true');
     });
 
-    // Subtle roaming patrol along the bottom edge (pauses when panel is open or on narrow screens)
-    let patrolPos = 0;
-    let patrolDir = 1;
-    if (!reduceMotion) {
-        setInterval(() => {
-            if (!panel.hidden || window.innerWidth < 700) {
-                root.style.setProperty('--secbot-roam-x', '0px');
-                return;
-            }
-            patrolPos += patrolDir * 48;
-            if (patrolPos > 220 || patrolPos < -20) patrolDir *= -1;
-            root.style.setProperty('--secbot-roam-x', `${-Math.max(0, patrolPos)}px`);
-        }, 4200);
-    }
+    // Keep SecBot cleanly anchored in the bottom-right corner so it never covers cards or CTAs.
+    // Auto-hide the greeting bubble after 5s (re-appears on hover/focus).
+    const hideBubble = () => bubble.classList.add('is-auto-hidden');
+    window.setTimeout(hideBubble, 5000);
+    window.addEventListener('scroll', hideBubble, { passive: true, once: true });
 
-    // Rotate speech bubble gently every 11s when collapsed
+    // Rotate speech bubble text quietly while collapsed (visible on hover/focus)
     const bubbleLines = [
         currentFest.greeting,
-        'Tap me for CERT-In, CISA KEV & THN alerts!',
-        'Catch the stray 🐛 or 🎣 to patch it!',
+        'Tap for CERT-In, CISA KEV & THN alerts.',
+        'Try the CloudSec / AppSec MCQ quiz.',
         'Hacker News + AI model updates inside.'
     ];
     let bIdx = 0;

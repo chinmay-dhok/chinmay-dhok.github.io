@@ -420,7 +420,7 @@
             tag: 'GCP · Azure · AWS',
             color: 'var(--c-cloud)',
             icon: 'cloud',
-            desc: 'Zero-Trust IAM & GCP PAM as Terraform code, WIF OIDC, UBLA/PAP hardening, Tailscale mesh, and 7,839 SCC attack paths cut across 927+ assets.',
+            desc: 'Zero-Trust IAM & GCP PAM as Terraform code, WIF OIDC, UBLA/PAP hardening, Tailscale mesh, and SCC attack-path reduction across multi-cloud assets.',
             chips: [['Terraform IaC', 'terraform'], ['Zero Trust', 'zerotrust'], ['Tailscale', 'tailscale']]
         },
         appsec: {
@@ -433,10 +433,10 @@
         },
         codesec: {
             title: 'Code & Supply Chain',
-            tag: '835+ Repos Audited',
+            tag: 'Org-Wide Audits',
             color: 'var(--c-code)',
             icon: 'codesec',
-            desc: 'Org-wide auditing across 835+ repos (0 active IOCs), ~700 under branch rulesets, ~70 EOL runtime upgrades, MCP scanners, and CI/CD merge gates.',
+            desc: 'Org-wide auditing across hundreds of repositories (no active IOCs), standardized branch rulesets, EOL runtime upgrades, MCP scanners, and CI/CD merge gates.',
             chips: [['GitHub Actions', 'github'], ['SCA Pinning', 'sca'], ['CI/CD Gates', 'cicd']]
         },
         grc: {
@@ -444,7 +444,7 @@
             tag: 'ISO · SOC 2 · DPDPA',
             color: 'var(--c-grc)',
             icon: 'grc',
-            desc: 'Led ISO 27001:2022 Stage-2 (0 major NCs), clean SOC 2 Type II, GDPR/CCPA/PDPA & India DPDPA rollouts, and 87 harmonized ISMS policies.',
+            desc: 'Led ISO 27001:2022 Stage-2 (0 major NCs), clean SOC 2 Type II, GDPR/CCPA/PDPA & India DPDPA rollouts, and dozens of harmonized ISMS policies.',
             chips: [['ISO 27001', 'iso'], ['SOC 2 Type II', 'soc2'], ['TPRM / DPIA', 'tprm']]
         },
         aisec: {
@@ -452,7 +452,7 @@
             tag: 'Gemini · Claude · RAG',
             color: 'var(--c-ai)',
             icon: 'gemini',
-            desc: '125-seat Enterprise AI & CLI access isolation, RAG RFP responder, Court Notes v5.0 multimodal AI coach, Ambilight Cloud Run IoT, and DevFlowBot.',
+            desc: 'Enterprise AI & CLI access isolation, RAG RFP responder, Court Notes v5.0 multimodal AI coach, Ambilight Cloud Run IoT, and DevFlowBot.',
             chips: [['AI Governance', 'gemini'], ['Auto-Triage', 'cvss'], ['DevFlowBot', 'github']]
         }
     };
@@ -803,8 +803,8 @@
         { label: 'Career Timeline', cat: 'Section', icon: 'timeline', run: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Google Cloud & Microsoft Certifications (9)', cat: 'Section', icon: 'workspace_premium', run: () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Verify Google Cloud Cybersecurity Certificate', cat: 'Credential', icon: 'verified', run: () => window.open('https://www.skills.google/public_profiles/811247a3-b945-4442-bb47-a09a9c6648e4', '_blank', 'noopener,noreferrer') },
-        { label: 'Open CISO 10-Pillar Operating Playbook', cat: 'GitHub', icon: 'menu_book', run: () => window.open('https://github.com/chinmay-dhok/ciso-security-director-playbook', '_blank', 'noopener,noreferrer') },
-        { label: 'Open Enterprise AI Governance Kit', cat: 'GitHub', icon: 'psychology', run: () => window.open('https://github.com/chinmay-dhok/enterprise-ai-governance-kit', '_blank', 'noopener,noreferrer') },
+        { label: 'Open Internal VAPT AI Workflow', cat: 'GitHub', icon: 'bug_report', run: () => window.open('https://github.com/chinmay-dhok/vapt-ai-workflow', '_blank', 'noopener,noreferrer') },
+        { label: 'Open Automated Compliance Auditor', cat: 'GitHub', icon: 'fact_check', run: () => window.open('https://github.com/chinmay-dhok/Automated-Compliance-Auditor', '_blank', 'noopener,noreferrer') },
         { label: 'Open Modern Resume (2026 PDF)', cat: 'Document', icon: 'description', run: () => window.open('Chinmay_Dhok_Resume_2026.pdf', '_blank', 'noopener,noreferrer') },
         { label: 'Toggle Light / Dark Theme', cat: 'Action', icon: 'contrast', run: toggleTheme },
         { label: 'Open GitHub Profile', cat: 'External', icon: 'terminal', run: () => window.open('https://github.com/chinmay-dhok', '_blank', 'noopener,noreferrer') },

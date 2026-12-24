@@ -89,6 +89,10 @@
     --container: 1200px;
 }
 
+section[id] {
+    scroll-margin-top: 84px;
+}
+
 [data-theme="light"] {
     --bg: #f5f7fc;
     --bg-elevated: #ffffff;
@@ -3277,20 +3281,33 @@ footer {
 }
 
 .secbot-bubble {
-    max-width: 240px;
-    padding: 0.52rem 0.78rem;
-    border-radius: 14px 14px 4px 14px;
+    max-width: 224px;
+    padding: 0.44rem 0.7rem;
+    border-radius: 12px 12px 4px 12px;
     border: 1px solid color-mix(in srgb, var(--secbot-accent) 45%, var(--border));
-    background: rgba(16, 19, 27, 0.92);
+    background: rgba(16, 19, 27, 0.94);
     backdrop-filter: blur(10px);
     color: #f1f5f9;
     font: inherit;
-    font-size: 0.76rem;
-    line-height: 1.38;
+    font-size: 0.73rem;
+    line-height: 1.35;
     text-align: left;
     cursor: pointer;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: opacity 0.25s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.secbot-bubble.is-auto-hidden {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    pointer-events: none;
+}
+
+.secbot-root:hover .secbot-bubble.is-auto-hidden,
+.secbot-root:focus-within .secbot-bubble.is-auto-hidden {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
 }
 
 .secbot-bubble:hover {
