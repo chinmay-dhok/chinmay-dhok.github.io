@@ -2375,13 +2375,14 @@ footer {
    Responsive Breakpoints (Tested 360px → 1440px, Zero Overflow)
    ========================================================================== */
 @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 1.5rem; align-items: center; }
     .cap-grid { grid-template-columns: 1fr; }
     .span-5, .span-4, .span-3, .span-7, .span-8, .span-6 { grid-column: span 6; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
     .nav-desktop,
     .btn-nav-playbook,
     .cmd-kbd { display: none; }
@@ -3275,4 +3276,253 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     .festive-layer { display: none; }
     .lab-card, .lab-choice-btn, .lab-quote { transition: none; }
+    .secbot-root, .secbot-trigger, .secbot-svg { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   SecBot — Roaming Festival Mascot & Threat/AI Brief Popover
+   ========================================================================== */
+.secbot-root {
+    --secbot-accent: #60a5fa;
+    --secbot-roam-x: 0px;
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.55rem;
+    transform: translateX(var(--secbot-roam-x));
+    transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.secbot-bubble,
+.secbot-panel,
+.secbot-trigger {
+    pointer-events: auto;
+}
+
+.secbot-bubble {
+    max-width: 240px;
+    padding: 0.52rem 0.78rem;
+    border-radius: 14px 14px 4px 14px;
+    border: 1px solid color-mix(in srgb, var(--secbot-accent) 45%, var(--border));
+    background: rgba(16, 19, 27, 0.92);
+    backdrop-filter: blur(10px);
+    color: #f1f5f9;
+    font: inherit;
+    font-size: 0.76rem;
+    line-height: 1.38;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.secbot-bubble:hover {
+    transform: translateY(-2px);
+    border-color: var(--secbot-accent);
+}
+
+.secbot-trigger {
+    width: 64px;
+    height: 64px;
+    padding: 2px;
+    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--secbot-accent) 55%, var(--border));
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.12), rgba(16,19,27,0.92) 70%);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 18px color-mix(in srgb, var(--secbot-accent) 28%, transparent);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: secbot-bob 3.2s ease-in-out infinite;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.secbot-trigger:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 24px color-mix(in srgb, var(--secbot-accent) 45%, transparent);
+}
+
+@keyframes secbot-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.secbot-antenna-dot {
+    animation: secbot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes secbot-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+.secbot-panel {
+    width: min(320px, calc(100vw - 28px));
+    padding: 0.9rem;
+    border-radius: 18px;
+    border: 1px solid color-mix(in srgb, var(--secbot-accent) 45%, var(--border));
+    background: rgba(14, 17, 24, 0.96);
+    backdrop-filter: blur(14px);
+    color: #f1f5f9;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.secbot-panel[hidden],
+.secbot-bubble[hidden] {
+    display: none !important;
+}
+
+.secbot-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.secbot-fest-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--secbot-accent);
+    letter-spacing: 0.01em;
+}
+
+.secbot-icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.secbot-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3rem;
+}
+
+.secbot-tab {
+    padding: 0.34rem 0.4rem;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secbot-tab.active {
+    border-color: var(--secbot-accent);
+    background: color-mix(in srgb, var(--secbot-accent) 18%, transparent);
+    color: #fff;
+}
+
+.secbot-feed-card {
+    padding: 0.72rem 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.secbot-feed-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--secbot-accent);
+    letter-spacing: 0.05em;
+}
+
+.secbot-feed-title {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    color: #f8fafc;
+}
+
+.secbot-feed-detail {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+}
+
+.secbot-feed-link {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--secbot-accent);
+    text-decoration: none;
+}
+
+.secbot-feed-link:hover { text-decoration: underline; }
+
+.secbot-panel-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.secbot-mini-btn {
+    flex: 1;
+    padding: 0.38rem 0.6rem;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f1f5f9;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secbot-mini-btn[aria-pressed="true"] {
+    border-color: var(--secbot-accent);
+    background: color-mix(in srgb, var(--secbot-accent) 18%, transparent);
+}
+
+.secbot-fest-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--border);
+}
+
+.secbot-fest-chip {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #94a3b8;
+    font: inherit;
+    font-size: 0.66rem;
+    cursor: pointer;
+}
+
+.secbot-fest-chip.active {
+    border-color: var(--secbot-accent);
+    color: #f8fafc;
+    background: color-mix(in srgb, var(--secbot-accent) 20%, transparent);
+}
+
+@media (max-width: 640px) {
+    .secbot-root { right: 12px; bottom: 12px; transform: none; }
+    .secbot-bubble { max-width: 195px; font-size: 0.72rem; }
 }
