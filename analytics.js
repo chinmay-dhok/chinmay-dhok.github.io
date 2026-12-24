@@ -1,4 +1,4 @@
-/* Analytics Studio — Strict-CSP SVG Charts, Slicers & CSV Export */
+/* Analytics Studio v3 — Native M3 SVG Charts, Slicers, IP & Network Telemetry Log */
 (() => {
     'use strict';
 
@@ -43,31 +43,34 @@
     const trendChart = document.getElementById('trend-chart');
     const trendChip = document.getElementById('trend-chip');
     const donutChart = document.getElementById('donut-chart');
+    const recentTbody = document.getElementById('recent-tbody');
 
-    const listPages = document.getElementById('list-pages');
-    const listCountries = document.getElementById('list-countries');
-    const listDevices = document.getElementById('list-devices');
-    const listReferrers = document.getElementById('list-referrers');
-    const chipPages = document.getElementById('chip-pages');
-    const chipCountries = document.getElementById('chip-countries');
-    const chipDevices = document.getElementById('chip-devices');
-    const chipReferrers = document.getElementById('chip-referrers');
+    const lists = {
+        pages: [document.getElementById('list-pages'), document.getElementById('chip-pages'), 'path'],
+        networks: [document.getElementById('list-networks'), document.getElementById('chip-networks'), 'as_org'],
+        cities: [document.getElementById('list-cities'), document.getElementById('chip-cities'), 'city'],
+        countries: [document.getElementById('list-countries'), document.getElementById('chip-countries'), 'country'],
+        devices: [document.getElementById('list-devices'), document.getElementById('chip-devices'), 'device'],
+        referrers: [document.getElementById('list-referrers'), document.getElementById('chip-referrers'), 'referrer_host']
+    };
+    const chipLogs = document.getElementById('chip-logs');
 
     const TYPE_META = {
-        pageview: { label: 'Page Views', color: '#60a5fa' },
-        resume_download: { label: 'Resume', color: '#34d399' },
-        project_click: { label: 'Projects', color: '#c084fc' },
-        secbot_patch: { label: 'SecBot', color: '#fbbf24' }
+        pageview: { label: 'Page Views', color: '#8ab4f8' },
+        resume_download: { label: 'Resume', color: '#81c995' },
+        project_click: { label: 'Projects', color: '#c58af9' },
+        secbot_patch: { label: 'SecBot', color: '#fdd663' }
     };
 
     const renderKpis = (data) => {
         kpiGrid.textContent = '';
         const byType = Object.fromEntries((data.by_type || []).map((r) => [r.event_type, r.count]));
         const items = [
-            { label: 'Filtered Events', value: data.total_events || 0, sub: `Last ${data.days} days`, color: '#60a5fa' },
-            { label: 'Page Views', value: byType.pageview || 0, sub: 'All visits', color: '#38bdf8' },
-            { label: 'Resume Downloads', value: byType.resume_download || 0, sub: 'PDF clicks', color: '#34d399' },
-            { label: 'Project Clicks', value: byType.project_click || 0, sub: 'Repo / Live links', color: '#c084fc' }
+            { label: 'Total Events', value: data.total_events || 0, sub: `Last ${data.days} days`, color: '#8ab4f8' },
+            { label: 'Unique IPs', value: data.unique_ips || 0, sub: 'Distinct visitors', color: '#f28b82' },
+            { label: 'Page Views', value: byType.pageview || 0, sub: 'All pages', color: '#60a5fa' },
+            { label: 'Resume PDFs', value: byType.resume_download || 0, sub: 'Downloads', color: '#81c995' },
+            { label: 'Project Clicks', value: byType.project_click || 0, sub: 'Outbounds', color: '#c58af9' }
         ];
         items.forEach((it) => {
             const box = el('div', 'dash-kpi');
@@ -82,41 +85,40 @@
         trendChart.textContent = '';
         trendChip.textContent = `Last ${state.days}d`;
         if (!daily || !daily.length) {
-            trendChart.appendChild(el('p', 'dash-empty', 'No trend data for the current filters yet. Visit chinmaydhok.com to record your first live event.'));
+            trendChart.appendChild(el('p', 'dash-empty', 'No trend data for the current filters yet.'));
             return;
         }
         const W = 560;
-        const H = 190;
-        const padL = 32;
+        const H = 195;
+        const padL = 34;
         const padB = 26;
         const padT = 12;
         const maxVal = Math.max(1, ...daily.map((d) => d.count));
         const plotW = W - padL - 10;
         const plotH = H - padT - padB;
-        const barW = Math.max(8, Math.min(36, (plotW / daily.length) * 0.68));
+        const barW = Math.max(8, Math.min(38, (plotW / daily.length) * 0.65));
         const step = plotW / daily.length;
 
         const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'dash-trend-svg', role: 'img', 'aria-label': 'Daily activity bar chart' });
         const defs = svgEl('defs');
         const grad = svgEl('linearGradient', { id: 'trendGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
         grad.append(
-            svgEl('stop', { offset: '0%', 'stop-color': '#60a5fa' }),
-            svgEl('stop', { offset: '100%', 'stop-color': '#34d399', 'stop-opacity': '0.7' })
+            svgEl('stop', { offset: '0%', 'stop-color': '#8ab4f8' }),
+            svgEl('stop', { offset: '100%', 'stop-color': '#81c995', 'stop-opacity': '0.75' })
         );
         defs.appendChild(grad);
         svg.appendChild(defs);
 
-        // Baseline & mid guide
         [0, 0.5, 1].forEach((f) => {
             const y = padT + plotH - f * plotH;
-            svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - 10, y2: y, stroke: 'rgba(148,163,184,0.18)', 'stroke-dasharray': f === 0 ? '' : '3 4' }));
-            const lbl = svgEl('text', { x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#94a3b8', 'font-size': '10' });
+            svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: W - 10, y2: y, stroke: 'rgba(148,163,184,0.2)', 'stroke-dasharray': f === 0 ? '' : '3 4' }));
+            const lbl = svgEl('text', { x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': '10' });
             lbl.textContent = String(Math.round(maxVal * f));
             svg.appendChild(lbl);
         });
 
         daily.forEach((d, i) => {
-            const h = Math.max(3, (d.count / maxVal) * plotH);
+            const h = Math.max(4, (d.count / maxVal) * plotH);
             const x = padL + i * step + (step - barW) / 2;
             const y = padT + plotH - h;
             const rect = svgEl('rect', { x, y, width: barW, height: h, rx: '4', fill: 'url(#trendGrad)' });
@@ -124,9 +126,8 @@
             title.textContent = `${d.day}: ${d.count} event${d.count === 1 ? '' : 's'}`;
             rect.appendChild(title);
             svg.appendChild(rect);
-
             if (daily.length <= 12 || i === 0 || i === daily.length - 1 || i % Math.ceil(daily.length / 6) === 0) {
-                const t = svgEl('text', { x: x + barW / 2, y: H - 6, 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': '9.5' });
+                const t = svgEl('text', { x: x + barW / 2, y: H - 6, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '9.5' });
                 t.textContent = d.day.slice(5);
                 svg.appendChild(t);
             }
@@ -146,7 +147,7 @@
         const c = 2 * Math.PI * r;
         let offset = 0;
 
-        svg.appendChild(svgEl('circle', { cx: 60, cy: 60, r, fill: 'none', stroke: 'rgba(148,163,184,0.14)', 'stroke-width': 16 }));
+        svg.appendChild(svgEl('circle', { cx: 60, cy: 60, r, fill: 'none', stroke: 'rgba(148,163,184,0.16)', 'stroke-width': 16 }));
         byType.forEach((row) => {
             const frac = row.count / total;
             const dash = frac * c;
@@ -163,9 +164,9 @@
             offset += dash;
         });
 
-        const centerNum = svgEl('text', { x: 60, y: 58, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': '18', 'font-weight': '800' });
+        const centerNum = svgEl('text', { x: 60, y: 58, 'text-anchor': 'middle', fill: 'var(--text)', 'font-size': '18', 'font-weight': '700' });
         centerNum.textContent = String(total);
-        const centerSub = svgEl('text', { x: 60, y: 73, 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': '9' });
+        const centerSub = svgEl('text', { x: 60, y: 73, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': '8.5' });
         centerSub.textContent = 'EVENTS';
         svg.append(centerNum, centerSub);
 
@@ -201,13 +202,41 @@
             const widthPct = Math.max(4, Math.round((row.count / max) * 100));
             const item = el('div', 'dash-bar-item');
             const meta = el('div', 'dash-bar-meta');
-            meta.append(el('span', 'dash-bar-name', row[keyName] || 'unknown'), el('span', 'dash-bar-val', `${row.count} (${pct}%)`));
+            meta.append(el('span', 'dash-bar-name', row[keyName] || 'Unknown'), el('span', 'dash-bar-val', `${row.count} (${pct}%)`));
             const track = el('div', 'dash-bar-track');
             const fill = el('div', 'dash-bar-fill');
             fill.style.width = `${widthPct}%`;
             track.appendChild(fill);
             item.append(meta, track);
             container.appendChild(item);
+        });
+    };
+
+    const renderRecent = (rows) => {
+        recentTbody.textContent = '';
+        const q = state.search.trim().toLowerCase();
+        const filtered = q
+            ? (rows || []).filter((r) =>
+                [r.ip, r.city, r.region, r.country, r.as_org, r.path, r.referrer_host, r.event_type]
+                    .some((v) => String(v || '').toLowerCase().includes(q)))
+            : (rows || []);
+        chipLogs.textContent = String(filtered.length);
+        if (!filtered.length) {
+            const tr = el('tr');
+            const td = el('td', 'dash-empty', 'No matching events yet.');
+            td.colSpan = 9;
+            tr.appendChild(td);
+            recentTbody.appendChild(tr);
+            return;
+        }
+        filtered.forEach((r) => {
+            const tr = el('tr');
+            const loc = [r.city, r.country].filter(Boolean).join(', ') || '—';
+            const net = r.as_org ? `${r.as_org}${r.asn ? ` (AS${r.asn})` : ''}` : '—';
+            const proto = [r.tls_ver, r.http_proto].filter(Boolean).join(' / ') || '—';
+            [r.ts || '—', r.ip || '—', loc, net, r.event_type || '—', r.path || '/', r.device || '—', r.referrer_host || 'direct', proto]
+                .forEach((val) => tr.appendChild(el('td', '', String(val))));
+            recentTbody.appendChild(tr);
         });
     };
 
@@ -230,10 +259,13 @@
         renderKpis(state.data);
         renderTrendChart(state.data.daily);
         renderDonut(state.data.by_type);
-        renderBars(listPages, chipPages, state.data.top_pages, 'path');
-        renderBars(listCountries, chipCountries, state.data.countries, 'country');
-        renderBars(listDevices, chipDevices, state.data.devices, 'device');
-        renderBars(listReferrers, chipReferrers, state.data.referrers, 'referrer_host');
+        renderBars(lists.pages[0], lists.pages[1], state.data.top_pages, lists.pages[2]);
+        renderBars(lists.networks[0], lists.networks[1], state.data.networks, lists.networks[2]);
+        renderBars(lists.cities[0], lists.cities[1], state.data.cities, lists.cities[2]);
+        renderBars(lists.countries[0], lists.countries[1], state.data.countries, lists.countries[2]);
+        renderBars(lists.devices[0], lists.devices[1], state.data.devices, lists.devices[2]);
+        renderBars(lists.referrers[0], lists.referrers[1], state.data.referrers, lists.referrers[2]);
+        renderRecent(state.data.recent_events);
         syncCountryDropdown(state.data.all_countries);
     };
 
@@ -273,33 +305,20 @@
         if (t) loadStats(t);
     };
 
-    // Wire pill slicers
-    document.querySelectorAll('#range-pills .dash-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('#range-pills .dash-pill').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.days = btn.getAttribute('data-days') || '30';
-            reloadIfUnlocked();
+    const bindPills = (selector, attr, key) => {
+        document.querySelectorAll(`${selector} .dash-pill`).forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll(`${selector} .dash-pill`).forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                state[key] = btn.getAttribute(attr) || '';
+                reloadIfUnlocked();
+            });
         });
-    });
+    };
 
-    document.querySelectorAll('#type-pills .dash-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('#type-pills .dash-pill').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.eventType = btn.getAttribute('data-type') || '';
-            reloadIfUnlocked();
-        });
-    });
-
-    document.querySelectorAll('#device-pills .dash-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('#device-pills .dash-pill').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.device = btn.getAttribute('data-device') || '';
-            reloadIfUnlocked();
-        });
-    });
+    bindPills('#range-pills', 'data-days', 'days');
+    bindPills('#type-pills', 'data-type', 'eventType');
+    bindPills('#device-pills', 'data-device', 'device');
 
     countrySelect.addEventListener('change', () => {
         state.country = countrySelect.value || '';
@@ -315,13 +334,11 @@
 
     exportBtn.addEventListener('click', () => {
         if (!state.data) return;
-        const rows = [['section', 'label', 'count']];
-        (state.data.top_pages || []).forEach((r) => rows.push(['page', r.path, r.count]));
-        (state.data.countries || []).forEach((r) => rows.push(['country', r.country, r.count]));
-        (state.data.devices || []).forEach((r) => rows.push(['device', r.device, r.count]));
-        (state.data.referrers || []).forEach((r) => rows.push(['referrer', r.referrer_host, r.count]));
-        (state.data.daily || []).forEach((r) => rows.push(['daily', r.day, r.count]));
-        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const rows = [['ts', 'ip', 'city', 'country', 'asn', 'as_org', 'event_type', 'path', 'device', 'referrer_host', 'http_proto', 'tls_ver']];
+        (state.data.recent_events || []).forEach((r) => {
+            rows.push([r.ts, r.ip, r.city, r.country, r.asn, r.as_org, r.event_type, r.path, r.device, r.referrer_host, r.http_proto, r.tls_ver]);
+        });
+        const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

@@ -130,4 +130,30 @@
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     }
+
+    // 7. First-Party Analytics Beacon (excludes /analytics dashboard itself)
+    if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname) && !/^\/analytics(\.html)?$/.test(window.location.pathname)) {
+        const sendEvent = (eventType) => {
+            try {
+                fetch('https://analytics.chinmaydhok.com/event', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event_type: eventType,
+                        path: window.location.pathname || '/',
+                        device: window.innerWidth <= 860 ? 'mobile' : 'desktop',
+                        referrer: document.referrer || ''
+                    }),
+                    keepalive: true
+                }).catch(() => {});
+            } catch {}
+        };
+        sendEvent('pageview');
+        document.addEventListener('click', (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            const href = a.getAttribute('href') || '';
+            if (href.endsWith('.pdf')) sendEvent('resume_download');
+        });
+    }
 })();

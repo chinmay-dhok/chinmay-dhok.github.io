@@ -4,163 +4,208 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Private Analytics Dashboard — Chinmay Dhok</title>
-    <meta name="theme-color" content="#0a0c10">
-    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <title>Analytics Studio — Chinmay Dhok</title>
+    <meta name="theme-color" content="#131314">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="shared-page.css?v=12">
-    <link rel="stylesheet" href="analytics.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared-page.css?v=12">
+    <link rel="stylesheet" href="./analytics.css?v=2">
 </head>
-<body>
-    <header class="page-nav">
-        <div class="nav-inner">
-            <a class="brand" href="./">
-                <img src="main_profile.jpg?v=2" alt="Chinmay Dhok" width="32" height="32">
+<body data-theme="dark">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="navbar-inner">
+            <a class="nav-brand" href="./">
+                <img class="nav-brand-avatar" src="./main_profile.jpg" alt="Chinmay Dhok" width="32" height="32">
                 <span>Chinmay Dhok</span>
             </a>
-            <div class="nav-actions">
+            <div class="nav-desktop">
                 <a class="nav-item" href="./">Portfolio</a>
-                <a class="nav-item" href="privacy">Privacy</a>
-                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
-                    <span class="material-symbols-rounded" aria-hidden="true">light_mode</span>
+                <a class="nav-item" href="./privacy">Privacy</a>
+                <a class="nav-item active" href="./analytics">Analytics</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+                    <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <a class="btn btn-primary btn-sm" href="https://dash.cloudflare.com/9b0574f116fd58476060965d6121516a/chinmaydhok.com/analytics" target="_blank" rel="noopener noreferrer">Cloudflare Edge ↗</a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
                 </button>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <main class="container page-main dash-main">
-        <section class="hero-card">
-            <div class="dash-hero">
-                <div>
-                    <p class="eyebrow">Private · Cookie-Free · Cloudflare D1</p>
-                    <h1>Analytics Studio</h1>
-                    <p class="lead">Interactive slicers, SVG trend charts, and anonymous traffic insights from <code>analytics.chinmaydhok.com</code>.</p>
-                </div>
-                <div class="dash-hero-actions">
-                    <a class="btn btn-secondary" href="https://dash.cloudflare.com/9b0574f116fd58476060965d6121516a/chinmaydhok.com/analytics" target="_blank" rel="noopener noreferrer">Cloudflare Edge ↗</a>
-                </div>
+    <div class="drawer-portal" id="drawer-portal" aria-hidden="true">
+        <div class="nav-overlay" id="nav-overlay"></div>
+        <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+            <div class="drawer-head">
+                <span class="nav-brand">Chinmay Dhok</span>
+                <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
+                </button>
             </div>
-        </section>
+            <a class="drawer-link" href="./">Portfolio Home</a>
+            <a class="drawer-link" href="./privacy">Privacy Policy</a>
+            <a class="drawer-link" href="./analytics">Analytics Studio</a>
+            <a class="btn btn-primary drawer-cta" href="https://dash.cloudflare.com/9b0574f116fd58476060965d6121516a/chinmaydhok.com/analytics" target="_blank" rel="noopener noreferrer">Cloudflare Edge ↗</a>
+        </aside>
+    </div>
 
-        <section class="card" id="auth-card">
-            <h2>Unlock Dashboard</h2>
-            <p class="dash-empty">Your admin token is stored only in this browser tab (<code>sessionStorage</code>) and never saved in GitHub.</p>
-            <form id="analytics-auth-form" autocomplete="off">
-                <div class="dash-auth-row">
-                    <input id="admin-token-input" type="password" placeholder="Paste Cloudflare ADMIN_TOKEN" aria-label="Admin token" required>
-                    <button class="btn btn-primary" type="submit">Unlock Studio</button>
+    <main id="main-content">
+        <div class="container dash-stack">
+            <header class="page-hero">
+                <a class="back-link" href="./"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Portfolio</a>
+                <p class="page-eyebrow">Private · Cloudflare Worker + D1 · 30-Day Retention</p>
+                <h1 class="page-title">Analytics Studio</h1>
+                <p class="page-subtitle">Real-time traffic, visitor IPs, cities, networks (ASN/Org), TLS/HTTP telemetry, and interactive slicers from <code>analytics.chinmaydhok.com</code>.</p>
+            </header>
+
+            <section class="surface-card" id="auth-card">
+                <h3>Unlock Dashboard</h3>
+                <p class="dash-empty">Your admin token stays strictly in this browser tab (<code>sessionStorage</code>) and is never stored in GitHub.</p>
+                <form id="analytics-auth-form" autocomplete="off">
+                    <div class="dash-auth-row">
+                        <input class="dash-input" id="admin-token-input" type="password" placeholder="Paste Cloudflare ADMIN_TOKEN" aria-label="Admin token" required>
+                        <button class="btn btn-primary" type="submit">Unlock Studio</button>
+                    </div>
+                    <p id="auth-error" class="dash-error" hidden></p>
+                </form>
+            </section>
+
+            <div id="stats-view" class="dash-stack" hidden>
+                <section class="surface-card dash-slicers">
+                    <div class="dash-slicer-row">
+                        <div class="dash-slicer-group" id="range-pills" aria-label="Time range">
+                            <span class="dash-slicer-label">Range</span>
+                            <button class="dash-pill" type="button" data-days="7">7d</button>
+                            <button class="dash-pill active" type="button" data-days="30">30d</button>
+                            <button class="dash-pill" type="button" data-days="90">90d</button>
+                        </div>
+                        <div class="dash-slicer-group" id="type-pills" aria-label="Event type filter">
+                            <span class="dash-slicer-label">Event</span>
+                            <button class="dash-pill active" type="button" data-type="">All</button>
+                            <button class="dash-pill" type="button" data-type="pageview">Views</button>
+                            <button class="dash-pill" type="button" data-type="resume_download">Resume</button>
+                            <button class="dash-pill" type="button" data-type="project_click">Projects</button>
+                            <button class="dash-pill" type="button" data-type="secbot_patch">SecBot</button>
+                        </div>
+                        <div class="dash-slicer-group" id="device-pills" aria-label="Device filter">
+                            <span class="dash-slicer-label">Device</span>
+                            <button class="dash-pill active" type="button" data-device="">All</button>
+                            <button class="dash-pill" type="button" data-device="desktop">Desktop</button>
+                            <button class="dash-pill" type="button" data-device="mobile">Mobile</button>
+                        </div>
+                    </div>
+                    <div class="dash-slicer-row">
+                        <div class="dash-slicer-group">
+                            <span class="dash-slicer-label">Country</span>
+                            <select id="country-select" class="dash-select" aria-label="Filter by country">
+                                <option value="">All countries</option>
+                            </select>
+                        </div>
+                        <input id="search-input" class="dash-search" type="search" placeholder="Search IP, city, org, page…" aria-label="Search logs and breakdowns">
+                        <div class="dash-slicer-group">
+                            <button class="dash-pill" id="refresh-btn" type="button">↻ Refresh</button>
+                            <button class="dash-pill" id="export-btn" type="button">↓ CSV</button>
+                            <button class="dash-pill" id="lock-btn" type="button">Lock</button>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="kpi-grid" class="dash-kpis"></div>
+
+                <div class="dash-charts-top">
+                    <section class="surface-card">
+                        <div class="dash-card-head">
+                            <h2>Daily Activity Trend</h2>
+                            <span class="dash-chip" id="trend-chip">Last 30d</span>
+                        </div>
+                        <div id="trend-chart"></div>
+                    </section>
+                    <section class="surface-card">
+                        <div class="dash-card-head">
+                            <h2>Event Mix</h2>
+                            <span class="dash-chip">All types</span>
+                        </div>
+                        <div class="dash-donut-wrap" id="donut-chart"></div>
+                    </section>
                 </div>
-                <p id="auth-error" class="dash-error" hidden></p>
-            </form>
-        </section>
 
-        <section id="stats-view" hidden>
-            <div class="card dash-slicers">
-                <div class="dash-slicer-row">
-                    <div class="dash-slicer-group" id="range-pills" aria-label="Time range">
-                        <span class="dash-slicer-label">Range</span>
-                        <button class="dash-pill" type="button" data-days="7">7d</button>
-                        <button class="dash-pill active" type="button" data-days="30">30d</button>
-                        <button class="dash-pill" type="button" data-days="90">90d</button>
-                    </div>
-
-                    <div class="dash-slicer-group" id="type-pills" aria-label="Event type filter">
-                        <span class="dash-slicer-label">Event</span>
-                        <button class="dash-pill active" type="button" data-type="">All</button>
-                        <button class="dash-pill" type="button" data-type="pageview">Views</button>
-                        <button class="dash-pill" type="button" data-type="resume_download">Resume</button>
-                        <button class="dash-pill" type="button" data-type="project_click">Projects</button>
-                        <button class="dash-pill" type="button" data-type="secbot_patch">SecBot</button>
-                    </div>
-
-                    <div class="dash-slicer-group" id="device-pills" aria-label="Device filter">
-                        <span class="dash-slicer-label">Device</span>
-                        <button class="dash-pill active" type="button" data-device="">All</button>
-                        <button class="dash-pill" type="button" data-device="desktop">Desktop</button>
-                        <button class="dash-pill" type="button" data-device="mobile">Mobile</button>
-                    </div>
+                <div class="dash-panels">
+                    <section class="surface-card">
+                        <div class="dash-card-head"><h3>Top Pages</h3><span class="dash-chip" id="chip-pages">0</span></div>
+                        <div id="list-pages" class="dash-bar-list"></div>
+                    </section>
+                    <section class="surface-card">
+                        <div class="dash-card-head"><h3>Networks (ISP / Org)</h3><span class="dash-chip" id="chip-networks">0</span></div>
+                        <div id="list-networks" class="dash-bar-list"></div>
+                    </section>
+                    <section class="surface-card">
+                        <div class="dash-card-head"><h3>Cities</h3><span class="dash-chip" id="chip-cities">0</span></div>
+                        <div id="list-cities" class="dash-bar-list"></div>
+                    </section>
+                    <section class="surface-card">
+                        <div class="dash-card-head"><h3>Countries</h3><span class="dash-chip" id="chip-countries">0</span></div>
+                        <div id="list-countries" class="dash-bar-list"></div>
+                    </section>
+                    <section class="surface-card">
+                        <div class="dash-card-head"><h3>Devices</h3><span class="dash-chip" id="chip-devices">0</span></div>
+                        <div id="list-devices" class="dash-bar-list"></div>
+                    </section>
+                    <section class="surface-card">
+                        <div class="dash-card-head"><h3>Referrers</h3><span class="dash-chip" id="chip-referrers">0</span></div>
+                        <div id="list-referrers" class="dash-bar-list"></div>
+                    </section>
                 </div>
 
-                <div class="dash-slicer-row">
-                    <div class="dash-slicer-group">
-                        <span class="dash-slicer-label">Country</span>
-                        <select id="country-select" class="dash-select" aria-label="Filter by country">
-                            <option value="">All countries</option>
-                        </select>
-                    </div>
-                    <input id="search-input" class="dash-search" type="search" placeholder="Search pages or referrers…" aria-label="Search pages or referrers">
-                    <div class="dash-slicer-group">
-                        <button class="dash-pill" id="refresh-btn" type="button">↻ Refresh</button>
-                        <button class="dash-pill" id="export-btn" type="button">↓ CSV</button>
-                        <button class="dash-pill" id="lock-btn" type="button">Lock</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="kpi-grid" class="dash-kpis"></div>
-
-            <div class="dash-charts-top">
-                <section class="card">
+                <section class="surface-card">
                     <div class="dash-card-head">
-                        <h2>Daily Activity Trend</h2>
-                        <span class="dash-chip" id="trend-chip">Last 30d</span>
+                        <h2>Recent Visitor Log (Latest 50)</h2>
+                        <span class="dash-chip" id="chip-logs">0</span>
                     </div>
-                    <div class="dash-chart-wrap" id="trend-chart"></div>
-                </section>
-
-                <section class="card">
-                    <div class="dash-card-head">
-                        <h2>Event Mix</h2>
-                        <span class="dash-chip">All types</span>
+                    <div class="dash-table-wrap">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Time (UTC)</th>
+                                    <th>IP Address</th>
+                                    <th>Location</th>
+                                    <th>Network / Org</th>
+                                    <th>Event</th>
+                                    <th>Page</th>
+                                    <th>Device</th>
+                                    <th>Referrer</th>
+                                    <th>TLS / HTTP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-tbody"></tbody>
+                        </table>
                     </div>
-                    <div class="dash-donut-wrap" id="donut-chart"></div>
                 </section>
             </div>
-
-            <div class="dash-panels">
-                <section class="card">
-                    <div class="dash-card-head">
-                        <h3>Top Pages</h3>
-                        <span class="dash-chip" id="chip-pages">0</span>
-                    </div>
-                    <div id="list-pages" class="dash-bar-list"></div>
-                </section>
-                <section class="card">
-                    <div class="dash-card-head">
-                        <h3>Countries</h3>
-                        <span class="dash-chip" id="chip-countries">0</span>
-                    </div>
-                    <div id="list-countries" class="dash-bar-list"></div>
-                </section>
-                <section class="card">
-                    <div class="dash-card-head">
-                        <h3>Devices</h3>
-                        <span class="dash-chip" id="chip-devices">0</span>
-                    </div>
-                    <div id="list-devices" class="dash-bar-list"></div>
-                </section>
-                <section class="card">
-                    <div class="dash-card-head">
-                        <h3>Referrers</h3>
-                        <span class="dash-chip" id="chip-referrers">0</span>
-                    </div>
-                    <div id="list-referrers" class="dash-bar-list"></div>
-                </section>
-            </div>
-        </section>
+        </div>
     </main>
 
-    <footer class="page-footer">
-        <div class="container footer-inner">
-            <p class="copyright">&copy; 2026 Chinmay Dhok &middot; Anonymous, cookie-free analytics.</p>
-            <a class="footer-link" href="privacy">Privacy Policy &rarr;</a>
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="./">Portfolio Home</a>
+                <a href="./privacy">Privacy Policy</a>
+                <a href=".well-known/security.txt">security.txt</a>
+            </div>
+            <p class="copyright">© 2026 Chinmay Dhok · chinmaydhok.com · Zero-Trust &amp; Strict CSP</p>
         </div>
     </footer>
 
-    <script src="shared-page.js?v=12" defer></script>
-    <script src="analytics.js?v=2" defer></script>
+    <script src="./shared-page.js?v=12" defer></script>
+    <script src="./analytics.js?v=3" defer></script>
 </body>
 </html>

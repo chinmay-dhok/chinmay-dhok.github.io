@@ -1,5 +1,5 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v21';
+const CACHE_NAME = 'chinmay-portfolio-v22';
 const APP_SHELL = [
     '/',
     '/index.html',
