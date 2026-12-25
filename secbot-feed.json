@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T18:58:43Z",
+  "updated_at": "2026-12-25T05:59:06Z",
   "threats": [
     {
       "tag": "LIVE · CISA KEV · 2026-12-23",
@@ -17,8 +17,8 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
-      "detail": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against…",
+      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing…",
+      "detail": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print…",
       "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
       "cta": "Read THN"
     },
@@ -54,30 +54,30 @@
   "ai": [
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "detail": "Front-page engineering & AI discussion (883 pts · 523 comments on HN).",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "cta": "Open Story"
-    },
-    {
-      "tag": "LIVE · HACKER NEWS",
       "title": "Open-source AI backers are organizing for a Washington fight",
-      "detail": "Front-page engineering & AI discussion (115 pts · 10 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (1318 pts · 453 comments on HN).",
       "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "detail": "Front-page engineering & AI discussion (1152 pts · 708 comments on HN).",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "cta": "Open Story"
+    },
+    {
+      "tag": "LIVE · HACKER NEWS",
       "title": "Shellvetica",
-      "detail": "Front-page engineering & AI discussion (1276 pts · 163 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (1364 pts · 165 comments on HN).",
       "url": "https://eieio.games/shellvetica/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
-      "detail": "Front-page engineering & AI discussion (644 pts · 299 comments on HN).",
-      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "title": "Tell HN: Merry Christmas",
+      "detail": "Front-page engineering & AI discussion (1137 pts · 360 comments on HN).",
+      "url": "https://news.ycombinator.com/item?id=51039205",
       "cta": "Open Story"
     }
   ]
