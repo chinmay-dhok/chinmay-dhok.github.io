@@ -285,16 +285,29 @@
         syncCountryDropdown(state.data.all_countries);
     };
 
+    const loadingCard = document.getElementById('dash-loading');
+    const errorCard = document.getElementById('dash-error-card');
+    const errorMsg = document.getElementById('dash-error-msg');
+    const retryBtn = document.getElementById('retry-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
     const loadStats = async (token) => {
         authError.hidden = true;
+        errorCard.hidden = true;
+        loadingCard.hidden = false;
         const params = new URLSearchParams({ days: state.days });
         if (state.eventType) params.set('event_type', state.eventType);
         if (state.device) params.set('device', state.device);
         if (state.country) params.set('country', state.country);
 
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 8000);
+
         try {
             const res = await fetch(`${API_BASE}/stats?${params.toString()}`, {
-                headers: { Authorization: `Bearer ${token}` }
+                headers: { Authorization: `Bearer ${token}` },
+                cache: 'no-store',
+                signal: controller.signal
             });
             if (res.status === 401) {
                 sessionStorage.removeItem(STORAGE_KEY);
@@ -305,14 +318,29 @@
                 return;
             }
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            state.data = await res.json();
+            const json = await res.json();
+            if (!json || typeof json !== 'object' || !Array.isArray(json.recent_events)) {
+                throw new Error('Unexpected analytics response format');
+            }
+            state.data = json;
             sessionStorage.setItem(STORAGE_KEY, token);
             authCard.hidden = true;
             statsView.hidden = false;
             renderAll();
         } catch (err) {
-            authError.textContent = `Could not reach analytics API (${err.message}).`;
-            authError.hidden = false;
+            const msg = err && err.name === 'AbortError'
+                ? 'Request timed out after 8s. Please retry.'
+                : `Could not reach analytics API (${err && err.message ? err.message : 'offline'}).`;
+            if (authCard.hidden) {
+                errorMsg.textContent = msg;
+                errorCard.hidden = false;
+            } else {
+                authError.textContent = msg;
+                authError.hidden = false;
+            }
+        } finally {
+            window.clearTimeout(timer);
+            loadingCard.hidden = true;
         }
     };
 
@@ -341,10 +369,32 @@
         reloadIfUnlocked();
     });
 
+    let searchTimer = null;
     searchInput.addEventListener('input', () => {
-        state.search = searchInput.value || '';
-        renderAll();
+        window.clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(() => {
+            state.search = searchInput.value || '';
+            renderAll();
+        }, 200);
     });
+
+    if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+            state.days = '30';
+            state.eventType = '';
+            state.device = '';
+            state.country = '';
+            state.search = '';
+            searchInput.value = '';
+            countrySelect.value = '';
+            document.querySelectorAll('#range-pills .dash-pill').forEach((b) => b.classList.toggle('active', b.getAttribute('data-days') === '30'));
+            document.querySelectorAll('#type-pills .dash-pill').forEach((b) => b.classList.toggle('active', (b.getAttribute('data-type') || '') === ''));
+            document.querySelectorAll('#device-pills .dash-pill').forEach((b) => b.classList.toggle('active', (b.getAttribute('data-device') || '') === ''));
+            reloadIfUnlocked();
+        });
+    }
+
+    if (retryBtn) retryBtn.addEventListener('click', reloadIfUnlocked);
 
     refreshBtn.addEventListener('click', reloadIfUnlocked);
 
