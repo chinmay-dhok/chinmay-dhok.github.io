@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T05:59:06Z",
+  "updated_at": "2026-12-25T18:43:36Z",
   "threats": [
     {
       "tag": "LIVE · CISA KEV · 2026-12-23",
@@ -17,9 +17,9 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing…",
-      "detail": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print…",
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000…",
+      "detail": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian…",
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
       "cta": "Read THN"
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social…",
-      "detail": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part…",
-      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "detail": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the…",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
       "cta": "Read THN"
     },
     {
@@ -45,9 +45,9 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17…",
-      "detail": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of…",
-      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships…",
+      "detail": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login…",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
       "cta": "Read THN"
     }
   ],
@@ -55,29 +55,29 @@
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Open-source AI backers are organizing for a Washington fight",
-      "detail": "Front-page engineering & AI discussion (1318 pts · 453 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (1864 pts · 654 comments on HN).",
       "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "detail": "Front-page engineering & AI discussion (1152 pts · 708 comments on HN).",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "detail": "Front-page engineering & AI discussion (141 pts · 96 comments on HN).",
+      "url": "https://news.ycombinator.com/item?id=51050528",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Shellvetica",
-      "detail": "Front-page engineering & AI discussion (1364 pts · 165 comments on HN).",
-      "url": "https://eieio.games/shellvetica/",
+      "title": "Inference Cooperative is AI under users' control",
+      "detail": "Front-page engineering & AI discussion (126 pts · 38 comments on HN).",
+      "url": "https://docs.inference.coop/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Tell HN: Merry Christmas",
-      "detail": "Front-page engineering & AI discussion (1137 pts · 360 comments on HN).",
-      "url": "https://news.ycombinator.com/item?id=51039205",
+      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+      "detail": "Front-page engineering & AI discussion (1310 pts · 389 comments on HN).",
+      "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
       "cta": "Open Story"
     }
   ]
