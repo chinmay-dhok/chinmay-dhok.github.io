@@ -291,7 +291,15 @@
     const retryBtn = document.getElementById('retry-btn');
     const resetFiltersBtn = document.getElementById('reset-filters-btn');
 
-    const loadStats = async (token) => {
+    let activeController = null;
+    let activeRequestId = 0;
+
+    const loadStats = async (token, fromSaved = false) => {
+        if (activeController) activeController.abort();
+        const controller = new AbortController();
+        activeController = controller;
+        const reqId = ++activeRequestId;
+
         authError.hidden = true;
         errorCard.hidden = true;
         loadingCard.hidden = false;
@@ -300,8 +308,11 @@
         if (state.device) params.set('device', state.device);
         if (state.country) params.set('country', state.country);
 
-        const controller = new AbortController();
-        const timer = window.setTimeout(() => controller.abort(), 8000);
+        let timedOut = false;
+        const timer = window.setTimeout(() => {
+            timedOut = true;
+            controller.abort();
+        }, 8000);
 
         try {
             const res = await fetch(`${API_BASE}/stats?${params.toString()}`, {
@@ -309,6 +320,7 @@
                 cache: 'no-store',
                 signal: controller.signal
             });
+            if (reqId !== activeRequestId) return;
             if (res.status === 401) {
                 sessionStorage.removeItem(STORAGE_KEY);
                 authCard.hidden = false;
@@ -319,6 +331,7 @@
             }
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
+            if (reqId !== activeRequestId) return;
             if (!json || typeof json !== 'object' || !Array.isArray(json.recent_events)) {
                 throw new Error('Unexpected analytics response format');
             }
@@ -328,10 +341,12 @@
             statsView.hidden = false;
             renderAll();
         } catch (err) {
-            const msg = err && err.name === 'AbortError'
+            if (reqId !== activeRequestId) return;
+            if (err && err.name === 'AbortError' && !timedOut) return;
+            const msg = timedOut
                 ? 'Request timed out after 8s. Please retry.'
                 : `Could not reach analytics API (${err && err.message ? err.message : 'offline'}).`;
-            if (authCard.hidden) {
+            if (authCard.hidden || fromSaved) {
                 errorMsg.textContent = msg;
                 errorCard.hidden = false;
             } else {
@@ -340,13 +355,16 @@
             }
         } finally {
             window.clearTimeout(timer);
-            loadingCard.hidden = true;
+            if (reqId === activeRequestId) {
+                activeController = null;
+                loadingCard.hidden = true;
+            }
         }
     };
 
     const reloadIfUnlocked = () => {
         const t = sessionStorage.getItem(STORAGE_KEY);
-        if (t) loadStats(t);
+        if (t) loadStats(t, true);
     };
 
     const bindPills = (selector, attr, key) => {
@@ -429,5 +447,5 @@
     });
 
     const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved) loadStats(saved);
+    if (saved) loadStats(saved, true);
 })();
