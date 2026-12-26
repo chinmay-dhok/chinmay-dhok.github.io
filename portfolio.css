@@ -4086,6 +4086,27 @@ footer {
     transform: translate(0, 50%);
 }
 
+[data-tip][data-tip-align="start"]::after {
+    left: 0;
+    transform: translate(0, 4px);
+}
+
+[data-tip][data-tip-align="start"]:hover::after,
+[data-tip][data-tip-align="start"]:focus-visible::after {
+    transform: translate(0, 0);
+}
+
+[data-tip][data-tip-align="end"]::after {
+    left: auto;
+    right: 0;
+    transform: translate(0, 4px);
+}
+
+[data-tip][data-tip-align="end"]:hover::after,
+[data-tip][data-tip-align="end"]:focus-visible::after {
+    transform: translate(0, 0);
+}
+
 /* Keep icons interactive on keyboard focus without ugly rings */
 .hero-brand-icon:focus-visible,
 .scorecard-seal:focus-visible,

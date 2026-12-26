@@ -889,6 +889,86 @@ footer {
     .reveal { opacity: 1 !important; transform: none !important; }
 }
 
+/* Pure-CSS Contextual Hover Tooltips (Zero JS, Strict-CSP Compliant) */
+[data-tip] {
+    position: relative;
+}
+
+[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 9px);
+    transform: translate(-50%, 4px);
+    background: #1e2430;
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    padding: 0.38rem 0.68rem;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+    max-width: min(300px, 78vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 95;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+[data-theme="light"] [data-tip]::after {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: rgba(15, 23, 42, 0.18);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+[data-tip][data-tip-pos="right"]::after {
+    left: calc(100% + 10px);
+    bottom: 50%;
+    transform: translate(-4px, 50%);
+}
+
+[data-tip][data-tip-pos="right"]:hover::after,
+[data-tip][data-tip-pos="right"]:focus-visible::after {
+    transform: translate(0, 50%);
+}
+
+[data-tip][data-tip-align="start"]::after {
+    left: 0;
+    transform: translate(0, 4px);
+}
+
+[data-tip][data-tip-align="start"]:hover::after,
+[data-tip][data-tip-align="start"]:focus-visible::after {
+    transform: translate(0, 0);
+}
+
+[data-tip][data-tip-align="end"]::after {
+    left: auto;
+    right: 0;
+    transform: translate(0, 4px);
+}
+
+[data-tip][data-tip-align="end"]:hover::after,
+[data-tip][data-tip-align="end"]:focus-visible::after {
+    transform: translate(0, 0);
+}
+
+@media (hover: none) and (pointer: coarse) {
+    [data-tip]::after { display: none; }
+}
+
 @media print {
     .navbar, footer, .no-print, .drawer-portal { display: none !important; }
     body { background: #fff; color: #000; }
