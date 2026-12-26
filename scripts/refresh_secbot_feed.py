@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fetch live CISA KEV, The Hacker News, and Hacker News AI/Security feeds into secbot-feed.json."""
+"""Fetch live Threat Intel (CISA KEV, THN, BleepingComputer, SANS ISC, Krebs, CERT-In)
+and AI/Engineering feeds (Google AI Blog, OpenAI News, Hacker News) into secbot-feed.json."""
 
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "secbot-feed.json"
-UA = "chinmaydhok-secbot-feed/1.0 (+https://chinmaydhok.com/security)"
+UA = "chinmaydhok-secbot-feed/2.0 (+https://chinmaydhok.com/security)"
 
 
 def fetch_bytes(url: str, timeout: int = 15) -> bytes:
@@ -30,7 +31,67 @@ def clean_text(raw: str, limit: int = 148) -> str:
     return txt[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
-def fetch_cisa_kev(limit: int = 3) -> list[dict[str, str]]:
+def safe_https(url: str, fallback: str) -> str:
+    u = (url or "").strip()
+    return u if u.startswith("https://") else fallback
+
+
+def fetch_rss_items(
+    name: str,
+    url: str,
+    tag: str,
+    cta: str,
+    fallback_url: str,
+    default_desc: str,
+    limit: int = 2,
+) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+    try:
+        root = ET.fromstring(fetch_bytes(url))
+        # Support both RSS 2.0 (<channel><item>) and Atom (<entry>)
+        nodes = root.findall("./channel/item")
+        if nodes:
+            for node in nodes[:limit]:
+                title = clean_text(node.findtext("title") or "", 88)
+                desc = clean_text(node.findtext("description") or "", 148)
+                link = safe_https(node.findtext("link") or "", fallback_url)
+                if title:
+                    items.append(
+                        {
+                            "tag": tag,
+                            "title": title,
+                            "detail": desc or default_desc,
+                            "url": link,
+                            "cta": cta,
+                        }
+                    )
+        else:
+            ns = {"atom": "http://www.w3.org/2005/Atom"}
+            for node in root.findall("./atom:entry", ns)[:limit]:
+                title = clean_text(node.findtext("atom:title", default="", namespaces=ns), 88)
+                summary = clean_text(
+                    node.findtext("atom:summary", default="", namespaces=ns)
+                    or node.findtext("atom:content", default="", namespaces=ns),
+                    148,
+                )
+                link_el = node.find("atom:link[@href]", ns)
+                link = safe_https(link_el.attrib.get("href", "") if link_el is not None else "", fallback_url)
+                if title:
+                    items.append(
+                        {
+                            "tag": tag,
+                            "title": title,
+                            "detail": summary or default_desc,
+                            "url": link,
+                            "cta": cta,
+                        }
+                    )
+    except Exception as exc:
+        print(f"[warn] {name} RSS fetch failed: {exc}")
+    return items
+
+
+def fetch_cisa_kev(limit: int = 2) -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
     try:
         payload = json.loads(
@@ -60,44 +121,23 @@ def fetch_cisa_kev(limit: int = 3) -> list[dict[str, str]]:
     return items
 
 
-def fetch_thn_rss(limit: int = 3) -> list[dict[str, str]]:
+def fetch_hn_ai_sec(limit: int = 3) -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
     try:
-        xml_bytes = fetch_bytes("https://feeds.feedburner.com/TheHackersNews")
-        root = ET.fromstring(xml_bytes)
-        for item in root.findall("./channel/item")[:limit]:
-            title = clean_text(item.findtext("title") or "", 88)
-            desc = clean_text(item.findtext("description") or "", 148)
-            link = (item.findtext("link") or "https://thehackernews.com/").strip()
-            if title and link.startswith("https://"):
-                items.append(
-                    {
-                        "tag": "LIVE · THE HACKER NEWS",
-                        "title": title,
-                        "detail": desc or "Latest cybersecurity & vulnerability coverage from The Hacker News.",
-                        "url": link,
-                        "cta": "Read THN",
-                    }
-                )
-    except Exception as exc:
-        print(f"[warn] THN RSS fetch failed: {exc}")
-    return items
-
-
-def fetch_hn_ai_sec(limit: int = 4) -> list[dict[str, str]]:
-    items: list[dict[str, str]] = []
-    try:
-        api_url = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=15"
+        api_url = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20"
         payload = json.loads(fetch_bytes(api_url).decode("utf-8"))
-        kw = re.compile(r"\b(ai|llm|gpt|gemini|claude|agent|security|cve|zero-day|cloud|linux|rust|python|open[- ]source)\b", re.I)
+        kw = re.compile(
+            r"\b(ai|llm|gpt|gemini|claude|agent|security|cve|zero-day|cloud|linux|rust|python|open[- ]source|model)\b",
+            re.I,
+        )
         hits = payload.get("hits", [])
-        prioritized = [h for h in hits if kw.search(h.get("title") or "")] + [h for h in hits if not kw.search(h.get("title") or "")]
+        prioritized = [h for h in hits if kw.search(h.get("title") or "")] + [
+            h for h in hits if not kw.search(h.get("title") or "")
+        ]
         for hit in prioritized:
             title = clean_text(hit.get("title") or "", 88)
             obj_id = hit.get("objectID", "")
-            url = (hit.get("url") or f"https://news.ycombinator.com/item?id={obj_id}").strip()
-            if not url.startswith("https://"):
-                url = f"https://news.ycombinator.com/item?id={obj_id}"
+            url = safe_https(hit.get("url") or "", f"https://news.ycombinator.com/item?id={obj_id}")
             pts = hit.get("points", 0)
             comments = hit.get("num_comments", 0)
             if title:
@@ -117,18 +157,65 @@ def fetch_hn_ai_sec(limit: int = 4) -> list[dict[str, str]]:
     return items
 
 
+def interleave(groups: list[list[dict[str, str]]], max_items: int) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    max_len = max((len(g) for g in groups), default=0)
+    for idx in range(max_len):
+        for group in groups:
+            if idx < len(group):
+                item = group[idx]
+                key = item["title"].lower()
+                if key not in seen:
+                    seen.add(key)
+                    out.append(item)
+                    if len(out) >= max_items:
+                        return out
+    return out
+
+
 def main() -> None:
-    threats: list[dict[str, str]] = []
-    kev = fetch_cisa_kev(3)
-    thn = fetch_thn_rss(3)
-    # Interleave CISA KEV and THN for high variety, plus official CERT-In anchor
-    for i in range(max(len(kev), len(thn))):
-        if i < len(kev):
-            threats.append(kev[i])
-        if i < len(thn):
-            threats.append(thn[i])
+    thn = fetch_rss_items(
+        "The Hacker News",
+        "https://feeds.feedburner.com/TheHackersNews",
+        "LIVE · THE HACKER NEWS",
+        "Read THN",
+        "https://thehackernews.com/",
+        "Latest cybersecurity & vulnerability coverage from The Hacker News.",
+        limit=2,
+    )
+    bleeping = fetch_rss_items(
+        "BleepingComputer",
+        "https://www.bleepingcomputer.com/feed/",
+        "LIVE · BLEEPINGCOMPUTER",
+        "Read Report",
+        "https://www.bleepingcomputer.com/",
+        "Breaking ransomware, breach, and patch coverage from BleepingComputer.",
+        limit=2,
+    )
+    sans = fetch_rss_items(
+        "SANS ISC",
+        "https://isc.sans.edu/rssfeed.xml",
+        "LIVE · SANS ISC",
+        "Open Diary",
+        "https://isc.sans.edu/",
+        "Daily SOC threat diary and analyst observations from SANS Internet Storm Center.",
+        limit=2,
+    )
+    krebs = fetch_rss_items(
+        "Krebs on Security",
+        "https://krebsonsecurity.com/feed/",
+        "LIVE · KREBS",
+        "Read Investigation",
+        "https://krebsonsecurity.com/",
+        "In-depth security investigation from Krebs on Security.",
+        limit=1,
+    )
+    kev = fetch_cisa_kev(limit=2)
+
+    threats = interleave([thn, bleeping, kev, sans, krebs], max_items=9)
     threats.insert(
-        1 if threats else 0,
+        2 if len(threats) >= 2 else len(threats),
         {
             "tag": "OFFICIAL · INDIA",
             "title": "CERT-In Advisories & Vulnerability Notes",
@@ -138,9 +225,28 @@ def main() -> None:
         },
     )
 
-    ai_items = fetch_hn_ai_sec(4)
+    google_ai = fetch_rss_items(
+        "Google AI Blog",
+        "https://blog.google/technology/ai/rss/",
+        "LIVE · GOOGLE AI",
+        "Read Blog",
+        "https://blog.google/technology/ai/",
+        "Official Gemini, model, and AI research update from Google.",
+        limit=2,
+    )
+    openai_news = fetch_rss_items(
+        "OpenAI News",
+        "https://openai.com/news/rss.xml",
+        "LIVE · OPENAI",
+        "Read Update",
+        "https://openai.com/news/",
+        "Latest model releases, safety notes, and API updates from OpenAI.",
+        limit=2,
+    )
+    hn_ai = fetch_hn_ai_sec(limit=3)
+    ai_items = interleave([google_ai, openai_news, hn_ai], max_items=7)
 
-    if len(threats) < 2 and not ai_items:
+    if len(threats) < 3 and not ai_items:
         print("[skip] Upstream feeds unavailable; keeping existing secbot-feed.json.")
         return
 
