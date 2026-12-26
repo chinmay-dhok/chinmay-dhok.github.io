@@ -1,12 +1,19 @@
 {
-  "updated_at": "2026-12-26T05:52:29Z",
+  "updated_at": "2026-12-26T14:32:35Z",
   "threats": [
     {
-      "tag": "LIVE · CISA KEV · 2026-12-23",
-      "title": "CVE-2026-156442 — Quantum CatDV",
-      "detail": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged…",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "cta": "Check CISA KEV"
+      "tag": "LIVE · THE HACKER NEWS",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "detail": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment…",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "cta": "Read THN"
+    },
+    {
+      "tag": "LIVE · BLEEPINGCOMPUTER",
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "detail": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access…",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "cta": "Read Report"
     },
     {
       "tag": "OFFICIAL · INDIA",
@@ -16,11 +23,39 @@
       "cta": "Open CERT-In"
     },
     {
+      "tag": "LIVE · CISA KEV · 2026-12-23",
+      "title": "CVE-2026-156442 — Quantum CatDV",
+      "detail": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged…",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "cta": "Check CISA KEV"
+    },
+    {
+      "tag": "LIVE · SANS ISC",
+      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
+      "detail": "Wireshark has a new, nifty feature: distribution statistics.",
+      "url": "https://isc.sans.edu/diary/rss/33654",
+      "cta": "Open Diary"
+    },
+    {
+      "tag": "LIVE · KREBS",
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "detail": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a…",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "cta": "Read Investigation"
+    },
+    {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
-      "detail": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of…",
-      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "detail": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors…",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
       "cta": "Read THN"
+    },
+    {
+      "tag": "LIVE · BLEEPINGCOMPUTER",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "detail": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that…",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "cta": "Read Report"
     },
     {
       "tag": "LIVE · CISA KEV · 2026-12-23",
@@ -30,54 +65,61 @@
       "cta": "Check CISA KEV"
     },
     {
-      "tag": "LIVE · THE HACKER NEWS",
-      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000…",
-      "detail": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian…",
-      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-      "cta": "Read THN"
-    },
-    {
-      "tag": "LIVE · CISA KEV · 2026-12-23",
-      "title": "CVE-2026-125615 — Six Apart Movable Type",
-      "detail": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute…",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "cta": "Check CISA KEV"
-    },
-    {
-      "tag": "LIVE · THE HACKER NEWS",
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "detail": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the…",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "cta": "Read THN"
+      "tag": "LIVE · SANS ISC",
+      "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
+      "detail": "Wireshark has a new feature: process metadata capture.",
+      "url": "https://isc.sans.edu/diary/rss/33650",
+      "cta": "Open Diary"
     }
   ],
   "ai": [
     {
-      "tag": "LIVE · HACKER NEWS",
-      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-      "detail": "Front-page engineering & AI discussion (283 pts · 191 comments on HN).",
-      "url": "https://news.ycombinator.com/item?id=51050528",
-      "cta": "Open Story"
+      "tag": "LIVE · GOOGLE AI",
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "detail": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "cta": "Read Blog"
     },
     {
-      "tag": "LIVE · HACKER NEWS",
-      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
-      "detail": "Front-page engineering & AI discussion (150 pts · 80 comments on HN).",
-      "url": "https://github.com/daedlock/hyperbox",
-      "cta": "Open Story"
+      "tag": "LIVE · OPENAI",
+      "title": "Animating worlds",
+      "detail": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "url": "https://openai.com/index/animating-worlds",
+      "cta": "Read Update"
     },
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Freenet 1.0",
-      "detail": "Front-page engineering & AI discussion (905 pts · 310 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (1271 pts · 451 comments on HN).",
       "url": "https://freenet.org/about/news/freenet-1-0/",
       "cta": "Open Story"
     },
     {
+      "tag": "LIVE · GOOGLE AI",
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "detail": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "cta": "Read Blog"
+    },
+    {
+      "tag": "LIVE · OPENAI",
+      "title": "A Sonnet for Another Machine",
+      "detail": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "cta": "Read Update"
+    },
+    {
       "tag": "LIVE · HACKER NEWS",
       "title": "The Grug Brained Developer (2022)",
-      "detail": "Front-page engineering & AI discussion (616 pts · 198 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (699 pts · 214 comments on HN).",
       "url": "https://grugbrain.dev/",
+      "cta": "Open Story"
+    },
+    {
+      "tag": "LIVE · HACKER NEWS",
+      "title": "End of an Era",
+      "detail": "Front-page engineering & AI discussion (659 pts · 566 comments on HN).",
+      "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
       "cta": "Open Story"
     }
   ]

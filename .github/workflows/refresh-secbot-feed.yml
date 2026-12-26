@@ -2,7 +2,7 @@ name: Refresh SecBot Live Threat & AI Feed
 
 on:
   schedule:
-    - cron: '15 */12 * * *'
+    - cron: '15 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   refresh-feed:
-    name: Fetch CISA KEV, THN & HN into secbot-feed.json
+    name: Fetch CISA KEV, THN, BC, SANS, Krebs, Google AI, OpenAI & HN into secbot-feed.json
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

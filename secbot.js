@@ -371,12 +371,15 @@
     const quizBox = el('div', { class: 'secbot-quiz-box', hidden: '' });
     card.append(cardTag, cardTitle, cardDetail, quizBox, cardLink);
 
-    // Quick-access official advisory chips
+    // Quick-access official advisory & reputed newsletter chips
     const sourceRow = el('div', { class: 'secbot-source-row', 'aria-label': 'Official security sources' });
     [
         { label: 'CERT-In', href: 'https://www.cert-in.org.in/' },
         { label: 'CISA KEV', href: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
         { label: 'THN', href: 'https://thehackernews.com/' },
+        { label: 'BC', href: 'https://www.bleepingcomputer.com/' },
+        { label: 'SANS', href: 'https://isc.sans.edu/' },
+        { label: 'Krebs', href: 'https://krebsonsecurity.com/' },
         { label: 'HN', href: 'https://news.ycombinator.com/' },
         { label: 'tl;dr sec', href: 'https://tldrsec.com/' }
     ].forEach((src) => {
@@ -388,12 +391,14 @@
         }, `${src.label} ↗`));
     });
 
+    const freshnessEl = el('div', { class: 'secbot-freshness', hidden: '' });
+
     const foot = el('div', { class: 'secbot-panel-foot' });
     const nextItemBtn = el('button', { type: 'button', class: 'secbot-mini-btn' }, 'Next Brief →');
     const fxBtn = el('button', { type: 'button', class: 'secbot-mini-btn', 'aria-pressed': 'false' }, currentFest.id === 'christmas' ? '❄ Let it Snow' : '✦ Sparkles');
     foot.append(nextItemBtn, fxBtn);
 
-    panel.append(panelHead, tabs, card, sourceRow, foot);
+    panel.append(panelHead, tabs, card, sourceRow, freshnessEl, foot);
     root.appendChild(panel);
 
     const botBtn = el('button', { type: 'button', class: 'secbot-trigger', 'aria-expanded': 'false', 'aria-label': 'Open SecBot briefing' });
@@ -572,25 +577,41 @@
         footerObs.observe(pageFooter);
     }
 
+    const formatAge = (iso) => {
+        const ms = Date.now() - Date.parse(iso);
+        if (!Number.isFinite(ms) || ms < 0) return 'Live feed';
+        const mins = Math.floor(ms / 60000);
+        if (mins < 2) return 'Updated just now';
+        if (mins < 60) return `Updated ${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 48) return `Updated ${hrs}h ago`;
+        return `Updated ${Math.floor(hrs / 24)}d ago`;
+    };
+
     // Load auto-refreshed same-origin live threat & AI feed (secbot-feed.json)
-    fetch('secbot-feed.json', { cache: 'no-cache' })
+    fetch('secbot-feed.json', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((live) => {
             if (!live || typeof live !== 'object') return;
             const validItem = (x) => x && typeof x.tag === 'string' && typeof x.title === 'string' && typeof x.detail === 'string';
             if (Array.isArray(live.threats)) {
-                const freshThreats = live.threats.filter(validItem).slice(0, 6);
+                const freshThreats = live.threats.filter(validItem).slice(0, 10);
                 if (freshThreats.length) {
                     const seen = new Set(freshThreats.map((i) => i.title));
                     FEEDS.threats = freshThreats.concat(FEEDS.threats.filter((i) => !seen.has(i.title)));
                 }
             }
             if (Array.isArray(live.ai)) {
-                const freshAi = live.ai.filter(validItem).slice(0, 4);
+                const freshAi = live.ai.filter(validItem).slice(0, 7);
                 if (freshAi.length) {
                     const seenAi = new Set(freshAi.map((i) => i.title));
                     FEEDS.ai = freshAi.concat(FEEDS.ai.filter((i) => !seenAi.has(i.title)));
                 }
+            }
+            if (typeof live.updated_at === 'string' && live.updated_at) {
+                freshnessEl.textContent = `● ${formatAge(live.updated_at)} · Refreshes every 6h`;
+                freshnessEl.title = `Feed timestamp: ${live.updated_at}`;
+                freshnessEl.hidden = false;
             }
             if (!panel.hidden && (activeTab === 'threats' || activeTab === 'ai')) {
                 renderFeed();

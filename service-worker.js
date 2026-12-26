@@ -1,11 +1,11 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v33';
+const CACHE_NAME = 'chinmay-portfolio-v35';
 const APP_SHELL = [
     '/',
     '/index.html',
-    '/portfolio.css?v=25',
+    '/portfolio.css?v=27',
     '/portfolio.js?v=17',
-    '/secbot.js?v=6',
+    '/secbot.js?v=7',
     '/shared-page.css?v=15',
     '/shared-page.js?v=13',
     '/job-prep.html',
@@ -81,14 +81,17 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // PDFs: Network-first with cache fallback
-    if (url.pathname.endsWith('.pdf')) {
+    // PDFs & live JSON feeds: Network-first with cache fallback
+    if (url.pathname.endsWith('.pdf') || url.pathname.endsWith('/secbot-feed.json')) {
         event.respondWith(
-            fetch(request)
+            fetch(request, { cache: 'no-store' })
                 .then(response => {
-                    const clone = response.clone();
-                    caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
-                    return response;
+                    if (response && response.ok) {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
+                        return response;
+                    }
+                    return caches.match(request).then(cached => cached || response);
                 })
                 .catch(() => caches.match(request))
         );
