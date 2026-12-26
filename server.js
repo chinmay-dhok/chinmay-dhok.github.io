@@ -121,6 +121,9 @@ function serveFile(req, res, filePath) {
     'Cache-Control': cacheControl,
     'Vary': 'Accept-Encoding'
   };
+  if (base === 'analytics.html') {
+    headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
+  }
 
   if (req.method === 'HEAD') {
     res.writeHead(200, { ...SECURITY_HEADERS, ...headers });
