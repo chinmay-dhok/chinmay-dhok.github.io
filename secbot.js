@@ -338,7 +338,7 @@
     const root = el('aside', { id: 'secbot-root', class: 'secbot-root', 'aria-label': 'Interactive SecBot assistant' });
     root.style.setProperty('--secbot-accent', currentFest.accent);
 
-    const bubble = el('button', { type: 'button', class: 'secbot-bubble' }, currentFest.greeting);
+    const bubble = el('button', { type: 'button', class: 'secbot-bubble is-auto-hidden' }, currentFest.greeting);
     root.appendChild(bubble);
 
     const panel = el('section', { class: 'secbot-panel', 'aria-live': 'polite', hidden: '' });
