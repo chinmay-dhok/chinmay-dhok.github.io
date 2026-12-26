@@ -1,9 +1,9 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v34';
+const CACHE_NAME = 'chinmay-portfolio-v35';
 const APP_SHELL = [
     '/',
     '/index.html',
-    '/portfolio.css?v=26',
+    '/portfolio.css?v=27',
     '/portfolio.js?v=17',
     '/secbot.js?v=7',
     '/shared-page.css?v=15',
@@ -86,9 +86,12 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(
             fetch(request, { cache: 'no-store' })
                 .then(response => {
-                    const clone = response.clone();
-                    caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
-                    return response;
+                    if (response && response.ok) {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
+                        return response;
+                    }
+                    return caches.match(request).then(cached => cached || response);
                 })
                 .catch(() => caches.match(request))
         );
