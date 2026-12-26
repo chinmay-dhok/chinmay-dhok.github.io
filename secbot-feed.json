@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T14:32:35Z",
+  "updated_at": "2026-12-26T21:53:02Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
@@ -10,9 +10,9 @@
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "detail": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access…",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "detail": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the…",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
       "cta": "Read Report"
     },
     {
@@ -52,9 +52,9 @@
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "detail": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that…",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "detail": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate…",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
       "cta": "Read Report"
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Freenet 1.0",
-      "detail": "Front-page engineering & AI discussion (1271 pts · 451 comments on HN).",
-      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "detail": "Front-page engineering & AI discussion (581 pts · 238 comments on HN).",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
       "cta": "Open Story"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "The Grug Brained Developer (2022)",
-      "detail": "Front-page engineering & AI discussion (699 pts · 214 comments on HN).",
-      "url": "https://grugbrain.dev/",
+      "title": "Ask HN: How are you hoping to build a business in the AI era?",
+      "detail": "Front-page engineering & AI discussion (135 pts · 155 comments on HN).",
+      "url": "https://news.ycombinator.com/item?id=51063812",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "End of an Era",
-      "detail": "Front-page engineering & AI discussion (659 pts · 566 comments on HN).",
-      "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+      "title": "Global Blackboard service outage due to security incident",
+      "detail": "Front-page engineering & AI discussion (103 pts · 40 comments on HN).",
+      "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
       "cta": "Open Story"
     }
   ]
