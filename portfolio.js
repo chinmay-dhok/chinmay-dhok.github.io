@@ -39,7 +39,7 @@
         document.documentElement.setAttribute('data-theme', valid);
         document.body.setAttribute('data-theme', valid);
         if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', valid === 'dark' ? '#131314' : '#ffffff');
+            metaThemeColor.setAttribute('content', valid === 'dark' ? '#0a0b0d' : '#ffffff');
         }
         if (themeToggle) {
             themeToggle.setAttribute('aria-pressed', valid === 'light' ? 'true' : 'false');
@@ -347,22 +347,22 @@
         ]),
         zerotrust: () => makeSvg('0 0 24 24', 14, [
             ['path', { fill: '#8ab4f8', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
-            ['path', { fill: 'none', stroke: '#131314', 'stroke-width': '2.1', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
+            ['path', { fill: 'none', stroke: '#0a0b0d', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
         ]),
         tailscale: () => makeSvg('0 0 24 24', 14, [
-            ['circle', { cx: 6, cy: 6, r: 2.1, fill: '#64748B' }],
-            ['circle', { cx: 12, cy: 6, r: 2.1, fill: '#64748B' }],
-            ['circle', { cx: 18, cy: 6, r: 2.1, fill: '#64748B' }],
-            ['circle', { cx: 6, cy: 12, r: 2.3, fill: '#8ab4f8' }],
-            ['circle', { cx: 12, cy: 12, r: 2.3, fill: '#8ab4f8' }],
-            ['circle', { cx: 18, cy: 12, r: 2.3, fill: '#8ab4f8' }],
-            ['circle', { cx: 6, cy: 18, r: 2.1, fill: '#64748B' }],
-            ['circle', { cx: 12, cy: 18, r: 2.3, fill: '#8ab4f8' }],
-            ['circle', { cx: 18, cy: 18, r: 2.1, fill: '#64748B' }]
+            ['circle', { cx: 6, cy: 6, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 12, cy: 6, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 18, cy: 6, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 6, cy: 12, r: 2, fill: 'currentColor' }],
+            ['circle', { cx: 12, cy: 12, r: 2, fill: 'currentColor' }],
+            ['circle', { cx: 18, cy: 12, r: 2, fill: 'currentColor' }],
+            ['circle', { cx: 6, cy: 18, r: 2, fill: '#64748B' }],
+            ['circle', { cx: 12, cy: 18, r: 2, fill: 'currentColor' }],
+            ['circle', { cx: 18, cy: 18, r: 2, fill: '#64748B' }]
         ]),
         burp: () => makeSvg('0 0 24 24', 14, [
-            ['path', { fill: 'rgba(251,146,60,0.22)', stroke: '#FB923C', 'stroke-width': '1.8', 'stroke-linejoin': 'round', d: 'M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z' }],
-            ['path', { fill: 'none', stroke: '#FDBA74', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'M13 7 9.5 12.2h3.2L11 17l3.5-5.2h-3.2L13 7Z' }]
+            ['path', { fill: 'rgba(251,146,60,0.20)', stroke: '#FB923C', 'stroke-width': '1.8', 'stroke-linejoin': 'round', d: 'M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z' }],
+            ['path', { fill: '#FDBA74', d: 'M13 6.8 9.2 12h3.4l-.6 5.2 3.8-5.2h-3.4l.6-5.2Z' }]
         ]),
         owasp: () => makeSvg('0 0 24 24', 14, [
             ['path', { fill: 'rgba(242,139,130,0.20)', stroke: '#f28b82', 'stroke-width': '1.8', d: 'M12 2.5 4.5 5.8v5.5c0 4.8 3.2 9.1 7.5 10.2 4.3-1.1 7.5-5.4 7.5-10.2V5.8L12 2.5Z' }],
