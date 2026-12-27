@@ -39,7 +39,7 @@
         document.documentElement.setAttribute('data-theme', valid);
         document.body.setAttribute('data-theme', valid);
         if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', valid === 'dark' ? '#131314' : '#ffffff');
+            metaThemeColor.setAttribute('content', valid === 'dark' ? '#0a0b0d' : '#ffffff');
         }
         if (themeToggle) {
             themeToggle.setAttribute('aria-pressed', valid === 'light' ? 'true' : 'false');
@@ -347,7 +347,7 @@
         ]),
         zerotrust: () => makeSvg('0 0 24 24', 14, [
             ['path', { fill: '#8ab4f8', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
-            ['path', { fill: 'none', stroke: '#131314', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
+            ['path', { fill: 'none', stroke: '#0a0b0d', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
         ]),
         tailscale: () => makeSvg('0 0 24 24', 14, [
             ['circle', { cx: 6, cy: 6, r: 2, fill: '#64748B' }],
@@ -366,7 +366,7 @@
         ]),
         owasp: () => makeSvg('0 0 24 24', 14, [
             ['path', { fill: '#f28b82', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
-            ['circle', { cx: 12, cy: 11, r: 3.4, fill: '#131314' }]
+            ['circle', { cx: 12, cy: 11, r: 3.4, fill: '#0a0b0d' }]
         ]),
         cvss: () => makeSvg('0 0 16 16', 14, [
             ['path', { fill: 'none', stroke: '#f28b82', 'stroke-width': '1.5', d: 'M2 12 6 8l3 2.5L14 4' }],
@@ -389,7 +389,7 @@
         ]),
         soc2: () => makeSvg('0 0 24 24', 14, [
             ['path', { fill: '#81c995', d: 'M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z' }],
-            ['path', { fill: 'none', stroke: '#131314', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
+            ['path', { fill: 'none', stroke: '#0a0b0d', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'm8.8 12.2 2.2 2.3 4.4-4.7' }]
         ]),
         tprm: () => makeSvg('0 0 16 16', 14, [
             ['rect', { x: 2.5, y: 2, width: 11, height: 12, rx: 2, fill: 'none', stroke: '#fdd663', 'stroke-width': '1.4' }],
