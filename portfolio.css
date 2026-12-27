@@ -4186,77 +4186,112 @@ footer {
 }
 
 /* ==========================================================================
-   v3.0 — Google Cloud "Agentic Architect" Design Elevation
-   Obsidian (#0a0b0d / #111317 / #15181d) & Pure Alabaster (#ffffff / #f4f5f6)
-   Floating Capsule Glass Header · 4-Column Ledger · Spectrum Ring · Split Grid
+   v3.1 — Chinmay Dhok Own Signature "Zero-Trust Sapphire & Cyber Cyan" System
+   Deep Midnight Slate (#080c14 / #0d1320 / #111927) & Cool Alabaster (#f8fafc)
+   Floating Capsule Glass Header · 4-Column Ledger · Cyber Jewel Donut · CTA
    ========================================================================== */
 
 :root {
-    --bg: #0a0b0d;
-    --bg-band: #111317;
-    --bg-elevated: #111317;
-    --bg-panel: #15181d;
-    --bg-panel-solid: #15181d;
-    --bg-panel-hover: #1b1f25;
-    --bg-band-card: #171a20;
-    --bg-glass-subtle: rgba(255, 255, 255, 0.04);
+    --bg: #080c14;
+    --bg-band: #0d1320;
+    --bg-elevated: #0d1320;
+    --bg-panel: #111927;
+    --bg-panel-solid: #111927;
+    --bg-panel-hover: #172234;
+    --bg-band-card: #131c2c;
+    --bg-glass-subtle: rgba(148, 163, 184, 0.06);
 
-    --text: #f2f3f5;
-    --text-secondary: #a3a9b2;
-    --text-muted: #7d8590;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
-    --primary: #8ab4f8;
-    --primary-bright: #4285f4;
-    --accent-solid: #4285f4;
-    --accent-solid-hover: #5b97f6;
+    --primary: #38bdf8;
+    --primary-bright: #2563eb;
+    --accent-solid: #2563eb;
+    --accent-solid-hover: #3b82f6;
     --cta-ink: #ffffff;
-    --ghost-border: rgba(255, 255, 255, 0.72);
+    --ghost-border: rgba(148, 163, 184, 0.42);
 
-    --border: rgba(255, 255, 255, 0.09);
-    --border-hover: rgba(255, 255, 255, 0.18);
-    --border-strong: rgba(138, 180, 248, 0.48);
+    --c-cloud: #38bdf8;
+    --c-app: #fb7185;
+    --c-code: #34d399;
+    --c-grc: #fbbf24;
+    --c-ai: #818cf8;
 
-    --nav-capsule-bg: rgba(21, 24, 25, 0.68);
-    --nav-capsule-border: rgba(175, 175, 175, 0.34);
+    --border: rgba(148, 163, 184, 0.13);
+    --border-hover: rgba(56, 189, 248, 0.36);
+    --border-strong: rgba(56, 189, 248, 0.52);
+
+    --nav-capsule-bg: rgba(13, 19, 32, 0.76);
+    --nav-capsule-border: rgba(148, 163, 184, 0.24);
 
     --font-display: 'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Google Sans Flex', 'Google Sans', 'Roboto', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'Google Sans Code', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --aaa-spectrum: linear-gradient(90deg, #ea4335 0%, #d93b7a 30%, #8b3fe6 64%, #4285f4 100%);
+    /* Chinmay's Own Signature Cyber-Sapphire -> Sky Cyan -> Emerald Spectrum */
+    --aaa-spectrum: linear-gradient(95deg, #38bdf8 0%, #60a5fa 48%, #34d399 100%);
 }
 
 html {
-    background-color: #0a0b0d;
+    background-color: #080c14;
 }
 
 [data-theme="light"] {
-    --bg: #ffffff;
-    --bg-band: #f4f5f6;
-    --bg-elevated: #f4f5f6;
-    --bg-panel: #f5f6f8;
+    --bg: #f8fafc;
+    --bg-band: #f1f5f9;
+    --bg-elevated: #f1f5f9;
+    --bg-panel: #ffffff;
     --bg-panel-solid: #ffffff;
-    --bg-panel-hover: #eceff4;
+    --bg-panel-hover: #f1f5f9;
     --bg-band-card: #ffffff;
-    --bg-glass-subtle: rgba(0, 0, 0, 0.04);
+    --bg-glass-subtle: rgba(15, 23, 42, 0.04);
 
-    --text: #1e1e1e;
-    --text-secondary: #5f5f5f;
-    --text-muted: #6e7278;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
 
-    --primary: #1a73e8;
-    --primary-bright: #1a73e8;
-    --accent-solid: #1a73e8;
-    --accent-solid-hover: #1557b0;
+    --primary: #0284c7;
+    --primary-bright: #2563eb;
+    --accent-solid: #2563eb;
+    --accent-solid-hover: #1d4ed8;
     --cta-ink: #ffffff;
-    --ghost-border: #1e1e1e;
+    --ghost-border: rgba(15, 23, 42, 0.28);
 
-    --border: rgba(0, 0, 0, 0.09);
-    --border-hover: rgba(0, 0, 0, 0.18);
-    --border-strong: rgba(26, 115, 232, 0.45);
+    --c-cloud: #0284c7;
+    --c-app: #e11d48;
+    --c-code: #059669;
+    --c-grc: #d97706;
+    --c-ai: #4f46e5;
 
-    --nav-capsule-bg: rgba(255, 255, 255, 0.84);
-    --nav-capsule-border: rgba(140, 145, 152, 0.42);
+    --border: rgba(15, 23, 42, 0.10);
+    --border-hover: rgba(37, 99, 235, 0.34);
+    --border-strong: rgba(37, 99, 235, 0.48);
+
+    --nav-capsule-bg: rgba(255, 255, 255, 0.86);
+    --nav-capsule-border: rgba(148, 163, 184, 0.38);
+
+    --aaa-spectrum: linear-gradient(95deg, #0284c7 0%, #2563eb 50%, #059669 100%);
+}
+
+/* Crisp Hero Stack Icon Tiles */
+.hero-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.hero-brand-icon:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    background: var(--bg-panel-hover);
 }
 
 /* Restrained architectural backdrop (crisp contrast over busy particle fog) */
@@ -4698,15 +4733,15 @@ html {
     justify-self: center;
     background: conic-gradient(
         var(--bg-panel) 0deg 1.2deg,
-        #4285f4 1.2deg 106.8deg,
+        #38bdf8 1.2deg 106.8deg,
         var(--bg-panel) 106.8deg 109.2deg,
-        #ea4335 109.2deg 196.8deg,
+        #60a5fa 109.2deg 196.8deg,
         var(--bg-panel) 196.8deg 199.2deg,
-        #fbbc04 199.2deg 268.8deg,
+        #34d399 199.2deg 268.8deg,
         var(--bg-panel) 268.8deg 271.2deg,
-        #34a853 271.2deg 322.8deg,
+        #fbbf24 271.2deg 322.8deg,
         var(--bg-panel) 322.8deg 325.2deg,
-        var(--text) 325.2deg 358.8deg,
+        #818cf8 325.2deg 358.8deg,
         var(--bg-panel) 358.8deg 360deg
     );
 }
@@ -4714,15 +4749,15 @@ html {
 [data-theme="light"] .certs-conic-ring {
     background: conic-gradient(
         #ffffff 0deg 1.2deg,
-        #4285f4 1.2deg 106.8deg,
+        #0284c7 1.2deg 106.8deg,
         #ffffff 106.8deg 109.2deg,
-        #ea4335 109.2deg 196.8deg,
+        #2563eb 109.2deg 196.8deg,
         #ffffff 196.8deg 199.2deg,
-        #fbbc04 199.2deg 268.8deg,
+        #059669 199.2deg 268.8deg,
         #ffffff 268.8deg 271.2deg,
-        #34a853 271.2deg 322.8deg,
+        #d97706 271.2deg 322.8deg,
         #ffffff 322.8deg 325.2deg,
-        #1e1e1e 325.2deg 358.8deg,
+        #4f46e5 325.2deg 358.8deg,
         #ffffff 358.8deg 360deg
     );
 }
@@ -4856,13 +4891,13 @@ html {
     width: 540px;
     height: 540px;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(66, 133, 244, 0.24), rgba(139, 63, 230, 0.14) 48%, transparent 72%);
+    background: radial-gradient(closest-side, rgba(56, 189, 248, 0.22), rgba(52, 211, 153, 0.12) 48%, transparent 72%);
     pointer-events: none;
     z-index: -1;
 }
 
 [data-theme="light"] .aaa-cta-glow {
-    background: radial-gradient(closest-side, rgba(66, 133, 244, 0.14), rgba(139, 63, 230, 0.08) 48%, transparent 72%);
+    background: radial-gradient(closest-side, rgba(2, 132, 199, 0.14), rgba(5, 150, 105, 0.08) 48%, transparent 72%);
 }
 
 .aaa-cta-heading {
