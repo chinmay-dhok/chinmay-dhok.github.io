@@ -392,6 +392,59 @@
         elRole.value = '';
         elDns.value = '';
         elJd.value = '';
+        const status = document.getElementById('jp-dns-status');
+        if (status) status.textContent = '';
         results.hidden = true;
+    });
+
+    const fetchDnsBtn = document.getElementById('jp-fetch-dns');
+    const dnsStatusEl = document.getElementById('jp-dns-status');
+    const queryDoh = async (name, type, signal) => {
+        const url = `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
+        const res = await fetch(url, { signal, headers: { Accept: 'application/dns-json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        return (json.Answer || [])
+            .filter((a) => a.type === 16 && typeof a.data === 'string')
+            .map((a) => a.data.replace(/^"|"$/g, '').replace(/"\s+"/g, ''));
+    };
+
+    fetchDnsBtn?.addEventListener('click', async () => {
+        const raw = (elDomain?.value || '').trim().toLowerCase()
+            .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/\.$/, '');
+        if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(raw)) {
+            if (dnsStatusEl) dnsStatusEl.textContent = 'Enter a valid Company Domain above first (e.g. chinmaydhok.com).';
+            elDomain?.focus();
+            return;
+        }
+        elDomain.value = raw;
+        fetchDnsBtn.disabled = true;
+        if (dnsStatusEl) dnsStatusEl.textContent = `Querying TXT & _dmarc.${raw}...`;
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), 8000);
+        try {
+            const [txtRecs, dmarcRecs] = await Promise.all([
+                queryDoh(raw, 'TXT', ctrl.signal),
+                queryDoh(`_dmarc.${raw}`, 'TXT', ctrl.signal)
+            ]);
+            const lines = [];
+            txtRecs.forEach((r) => lines.push(r));
+            dmarcRecs.forEach((r) => lines.push(`_dmarc.${raw}: ${r}`));
+            if (lines.length) {
+                elDns.value = lines.join('\n');
+                if (dnsStatusEl) dnsStatusEl.textContent = `Fetched ${txtRecs.length} TXT & ${dmarcRecs.length} DMARC record(s).`;
+            } else {
+                if (dnsStatusEl) dnsStatusEl.textContent = `No public TXT/DMARC records returned for ${raw}.`;
+            }
+        } catch (err) {
+            if (dnsStatusEl) {
+                dnsStatusEl.textContent = err && err.name === 'AbortError'
+                    ? 'DNS lookup timed out (8s). Please retry.'
+                    : 'Live DNS lookup failed. Check connection or paste TXT records manually.';
+            }
+        } finally {
+            window.clearTimeout(timer);
+            fetchDnsBtn.disabled = false;
+        }
     });
 })();

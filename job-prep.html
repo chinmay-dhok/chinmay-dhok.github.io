@@ -122,8 +122,15 @@
                         <div class="jp-field">
                             <label class="jp-label" for="jp-dns">
                                 <span>DKIM / SPF / DMARC / DNS TXT Signals</span>
-                                <span class="jp-hint">Optional — detects email, cloud, CRM, SSO &amp; security vendors</span>
+                                <span class="jp-hint">Paste records or fetch live via Google DNS-over-HTTPS</span>
                             </label>
+                            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-bottom:0.45rem">
+                                <button type="button" class="btn btn-secondary btn-sm" id="jp-fetch-dns">
+                                    <span class="material-symbols-rounded" aria-hidden="true">dns</span>
+                                    Fetch Live DNS (TXT &amp; DMARC)
+                                </button>
+                                <span class="jp-hint" id="jp-dns-status" aria-live="polite"></span>
+                            </div>
                             <textarea class="jp-textarea jp-textarea-mono" id="jp-dns" placeholder="Paste DNS TXT, SPF, DKIM selector, or email headers (e.g. v=spf1 include:_spf.google.com include:spf.protection.outlook.com ... selector1._domainkey)"></textarea>
                         </div>
 
@@ -299,6 +306,6 @@
     </footer>
 
     <script src="./shared-page.js?v=17" defer></script>
-    <script src="./job-prep.js?v=2" defer></script>
+    <script src="./job-prep.js?v=3" defer></script>
 </body>
 </html>

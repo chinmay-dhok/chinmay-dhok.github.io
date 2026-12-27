@@ -18,7 +18,7 @@ const SECURITY_HEADERS = {
     "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; " +
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; " +
     "img-src 'self' data: https:; script-src 'self' https://static.cloudflareinsights.com; " +
-    "connect-src 'self' https://cloudflareinsights.com https://analytics.chinmaydhok.com;"
+    "connect-src 'self' https://cloudflareinsights.com https://analytics.chinmaydhok.com https://dns.google;"
 };
 
 const MIME_TYPES = {
