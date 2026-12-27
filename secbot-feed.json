@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T13:22:56Z",
+  "updated_at": "2026-12-27T22:19:36Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
@@ -10,9 +10,9 @@
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "detail": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the…",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "detail": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details,…",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
       "cta": "Read Report"
     },
     {
@@ -52,9 +52,9 @@
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-      "detail": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate…",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "detail": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system…",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
       "cta": "Read Report"
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "detail": "Front-page engineering & AI discussion (1090 pts · 427 comments on HN).",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "detail": "Front-page engineering & AI discussion (469 pts · 239 comments on HN).",
+      "url": "https://www.nippon.com/en/articles/-/58275",
       "cta": "Open Story"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "detail": "Front-page engineering & AI discussion (192 pts · 122 comments on HN).",
-      "url": "https://www.nippon.com/en/articles/-/58275",
+      "title": "Asahi Linux Progress Linux 7.4",
+      "detail": "Front-page engineering & AI discussion (413 pts · 169 comments on HN).",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Asahi Linux Progress Linux 7.4",
-      "detail": "Front-page engineering & AI discussion (120 pts · 60 comments on HN).",
-      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "detail": "Front-page engineering & AI discussion (308 pts · 223 comments on HN).",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
       "cta": "Open Story"
     }
   ]
