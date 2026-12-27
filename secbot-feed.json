@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T21:53:02Z",
+  "updated_at": "2026-12-27T05:49:35Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
@@ -90,7 +90,7 @@
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "detail": "Front-page engineering & AI discussion (581 pts · 238 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (914 pts · 371 comments on HN).",
       "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
       "cta": "Open Story"
     },
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Ask HN: How are you hoping to build a business in the AI era?",
-      "detail": "Front-page engineering & AI discussion (135 pts · 155 comments on HN).",
-      "url": "https://news.ycombinator.com/item?id=51063812",
+      "title": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+      "detail": "Front-page engineering & AI discussion (167 pts · 31 comments on HN).",
+      "url": "https://github.com/bazelbuild/bazel/issues/32824",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Global Blackboard service outage due to security incident",
-      "detail": "Front-page engineering & AI discussion (103 pts · 40 comments on HN).",
-      "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+      "title": "Rethinking the Linux desktop as a terminal multiplexer",
+      "detail": "Front-page engineering & AI discussion (57 pts · 23 comments on HN).",
+      "url": "https://ratspace.io/",
       "cta": "Open Story"
     }
   ]
