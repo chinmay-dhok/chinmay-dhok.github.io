@@ -796,7 +796,7 @@
         { label: 'Explore GRC & Compliance Pillar', cat: '4 Pillars', icon: 'fact_check', run: () => { selectTab(document.getElementById('tab-grc')); document.getElementById('capabilities')?.scrollIntoView({ behavior: 'smooth' }); } },
         { label: 'View Featured Projects', cat: 'Section', icon: 'deployed_code', run: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Launch CyberSkills Academy (113 hrs)', cat: 'Live App', icon: 'school', run: () => window.open('https://learning.chinmaydhok.com/', '_blank', 'noopener,noreferrer') },
-        { label: 'Launch Risk & Claims Medallion Platform', cat: 'Live App', icon: 'layers', run: () => window.open('https://bootcamp.chinmaydhok.com/', '_blank', 'noopener,noreferrer') },
+        { label: 'Launch Risk & Claims Medallion Platform', cat: 'Live App', icon: 'layers', run: () => window.open('https://learning.chinmaydhok.com/data-engineering/', '_blank', 'noopener,noreferrer') },
         { label: 'Open Job Prep & Role Intelligence Studio', cat: 'Live App', icon: 'psychology', run: () => { window.location.href = 'job-prep.html'; } },
         { label: 'Open AI Strategy Playbook', cat: 'On-Site', icon: 'auto_awesome', run: () => { window.location.href = 'strategic-playbook.html'; } },
         { label: 'Open Gemini Tasks Library', cat: 'On-Site', icon: 'bolt', run: () => { window.location.href = 'gemini-spark.html'; } },

@@ -40,5 +40,5 @@ Source code for my personal portfolio hosted on **Cloudflare Pages** at [chinmay
 | :--- | :--- | :--- |
 | **Portfolio & Subpages** | [https://chinmaydhok.com/](https://chinmaydhok.com/) (`www.chinmaydhok.com`) | `chinmay-dhok/chinmay-dhok.github.io` |
 | **CyberSkills Academy** | [https://learning.chinmaydhok.com/](https://learning.chinmaydhok.com/) | `chinmay-dhok/learning` |
-| **Risk & Claims Medallion Platform** | [https://bootcamp.chinmaydhok.com/](https://bootcamp.chinmaydhok.com/) | `chinmay-dhok/marsh-de-interview-bootcamp` (`docs/`) |
+| **Risk & Claims Medallion Platform** | [https://learning.chinmaydhok.com/data-engineering/](https://learning.chinmaydhok.com/data-engineering/) | `chinmay-dhok/learning` (`data-engineering/`) · `bootcamp.chinmaydhok.com` 301 redirects here |
 | **Strategic Playbook** | [https://chinmaydhok.com/strategic-playbook.html](https://chinmaydhok.com/strategic-playbook.html) | `chinmay-dhok/chinmay-dhok.github.io` |
