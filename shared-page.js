@@ -18,7 +18,7 @@
         document.documentElement.setAttribute('data-theme', valid);
         document.body.setAttribute('data-theme', valid);
         if (metaTheme) {
-            metaTheme.setAttribute('content', valid === 'dark' ? '#080c14' : '#f8fafc');
+            metaTheme.setAttribute('content', valid === 'dark' ? '#131314' : '#ffffff');
         }
         if (themeToggle) {
             themeToggle.setAttribute('aria-pressed', valid === 'light' ? 'true' : 'false');

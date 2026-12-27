@@ -5,86 +5,74 @@
    ========================================================================== */
 
 :root {
-    --bg: #080c14;
-    --bg-elevated: #0d1320;
-    --surface: #111927;
-    --surface-variant: #172234;
-    --surface-subtle: rgba(148, 163, 184, 0.06);
+    --bg: #131314;
+    --bg-elevated: #1e1f20;
+    --surface: #1e1f20;
+    --surface-variant: #282a2c;
+    --surface-subtle: rgba(255, 255, 255, 0.05);
 
-    --text: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text: #e3e3e3;
+    --text-secondary: #c4c7c5;
+    --text-muted: #8e918f;
 
-    --primary: #38bdf8;
-    --primary-bright: #2563eb;
-    --accent-solid: #2563eb;
-    --accent-solid-hover: #3b82f6;
-    --primary-soft: rgba(56, 189, 248, 0.14);
-    --cta-ink: #ffffff;
-    --ghost-border: rgba(148, 163, 184, 0.42);
+    --primary: #a8c7fa;
+    --primary-bright: #8ab4f8;
+    --primary-soft: rgba(168, 199, 250, 0.14);
+    --cta-ink: #062e6f;
 
-    --c-cloud: #38bdf8;
-    --c-app: #fb7185;
-    --c-code: #34d399;
-    --c-grc: #fbbf24;
-    --c-ai: #818cf8;
+    --c-cloud: #8ab4f8;
+    --c-app: #f28b82;
+    --c-code: #81c995;
+    --c-grc: #fdd663;
+    --c-ai: #c58af9;
 
-    --border: rgba(148, 163, 184, 0.13);
-    --border-strong: rgba(56, 189, 248, 0.36);
-    --nav-capsule-bg: rgba(13, 19, 32, 0.78);
-    --nav-capsule-border: rgba(148, 163, 184, 0.24);
-    --aaa-spectrum: linear-gradient(95deg, #38bdf8 0%, #60a5fa 48%, #34d399 100%);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.34);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(168, 199, 250, 0.45);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32), 0 4px 14px rgba(0, 0, 0, 0.22);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.36), 0 12px 32px rgba(0, 0, 0, 0.28);
 
-    --font-display: 'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: 'Google Sans Flex', 'Google Sans', 'Roboto', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'Google Sans Code', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: 'Google Sans', 'Google Sans Flex', 'Roboto', system-ui, sans-serif;
+    --font-sans: 'Google Sans', 'Google Sans Flex', 'Roboto', system-ui, sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     --r-sm: 10px;
     --r-md: 16px;
-    --r-lg: 24px;
+    --r-lg: 22px;
     --r-xl: 28px;
     --r-full: 999px;
 
-    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --t-fast: 160ms;
-    --t-med: 260ms;
-    --container: 1140px;
+    --t-med: 280ms;
+    --container: 1080px;
 }
 
 [data-theme="light"] {
-    --bg: #f8fafc;
-    --bg-elevated: #f1f5f9;
+    --bg: #ffffff;
+    --bg-elevated: #f8f9fa;
     --surface: #ffffff;
-    --surface-variant: #e2e8f0;
-    --surface-subtle: rgba(15, 23, 42, 0.04);
+    --surface-variant: #f0f4f9;
+    --surface-subtle: rgba(60, 64, 67, 0.05);
 
-    --text: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    --text: #1f1f1f;
+    --text-secondary: #444746;
+    --text-muted: #5f6368;
 
-    --primary: #0284c7;
-    --primary-bright: #2563eb;
-    --accent-solid: #2563eb;
-    --accent-solid-hover: #1d4ed8;
-    --primary-soft: rgba(2, 132, 199, 0.10);
+    --primary: #0b57d0;
+    --primary-bright: #1a73e8;
+    --primary-soft: #d3e3fd;
     --cta-ink: #ffffff;
-    --ghost-border: rgba(15, 23, 42, 0.28);
 
-    --c-cloud: #0284c7;
-    --c-app: #e11d48;
-    --c-code: #059669;
-    --c-grc: #d97706;
-    --c-ai: #4f46e5;
+    --c-cloud: #1a73e8;
+    --c-app: #c5221f;
+    --c-code: #137333;
+    --c-grc: #b06000;
+    --c-ai: #7627bb;
 
-    --border: rgba(15, 23, 42, 0.09);
-    --border-strong: rgba(2, 132, 199, 0.34);
-    --nav-capsule-bg: rgba(255, 255, 255, 0.86);
-    --nav-capsule-border: rgba(148, 163, 184, 0.36);
-    --aaa-spectrum: linear-gradient(95deg, #0284c7 0%, #2563eb 50%, #059669 100%);
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --border: #dadce0;
+    --border-strong: #0b57d0;
+    --shadow-sm: 0 1px 3px rgba(60, 64, 67, 0.08), 0 1px 2px rgba(60, 64, 67, 0.06);
+    --shadow-md: 0 4px 16px rgba(60, 64, 67, 0.10), 0 1px 3px rgba(60, 64, 67, 0.06);
 }
 
 *,
@@ -987,102 +975,8 @@ footer {
     .letter-sheet { border: none; box-shadow: none; padding: 0; }
 }
 
-/* ==========================================================================
-   v3.0 Agentic Architect Subpage Refinements (Capsule Nav + Spectrum Rule)
-   ========================================================================== */
-.aaa-ring-text {
-    background: var(--aaa-spectrum);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-}
 
-.navbar,
-.navbar.scrolled,
-[data-theme="light"] .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 900;
-    padding: 0.75rem 0 0;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-}
-
-.navbar .navbar-inner {
-    max-width: var(--container);
-    width: calc(100% - 28px);
-    min-height: 58px;
-    padding: 0.42rem 0.65rem 0.42rem 1rem;
-    border-radius: 999px;
-    border: 1px solid var(--nav-capsule-border);
-    background: var(--nav-capsule-bg);
-    backdrop-filter: blur(24px) saturate(1.18);
-    -webkit-backdrop-filter: blur(24px) saturate(1.18);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-}
-
-[data-theme="light"] .navbar .navbar-inner {
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
-}
-
-.page-eyebrow {
-    font-family: var(--font-mono) !important;
-    font-size: 0.76rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.085em !important;
-    text-transform: uppercase !important;
-    color: var(--primary) !important;
-}
-
-.page-title {
-    font-family: var(--font-display);
-    font-weight: 600 !important;
-    letter-spacing: -0.03em !important;
-    line-height: 1.07 !important;
-    text-wrap: balance;
-}
-
-.section-heading {
-    font-family: var(--font-display);
-    font-weight: 600 !important;
-    letter-spacing: -0.025em !important;
-}
-
-.btn-primary {
-    background: var(--accent-solid) !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    border-radius: 999px !important;
-}
-
-.btn-primary:hover {
-    background: var(--accent-solid-hover) !important;
-    transform: translateY(-1px);
-}
-
-.btn-secondary {
-    border: 1px solid var(--ghost-border) !important;
-    color: var(--text) !important;
-    background: transparent !important;
-    border-radius: 999px !important;
-}
-
-.surface-card {
-    border-radius: 24px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-}
-
-.surface-card-hover:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-}
-
-/* 3-Stage Architectural Gantt / Execution Track (Strategic Playbook) */
+/* 3-Stage 90-Day Execution Roadmap Cards (Official Google M3 #1e1f20) */
 .aaa-roadmap-track {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1091,25 +985,15 @@ footer {
 }
 
 .aaa-roadmap-stage {
-    border-radius: 22px;
+    border-radius: var(--r-lg);
     border: 1px solid var(--border);
     background: var(--surface);
     padding: 1.25rem 1.35rem;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.aaa-roadmap-stage::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--stage-color, #4285f4);
+    border-top: 2px solid var(--stage-color, var(--primary));
+    box-shadow: var(--shadow-sm);
 }
 
 .aaa-roadmap-top {
@@ -1118,41 +1002,25 @@ footer {
     justify-content: space-between;
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.05em;
 }
 
 .aaa-roadmap-stage h3 {
     margin: 0;
-    font-size: 1.12rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: var(--text);
 }
 
 .aaa-roadmap-stage p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 @media (max-width: 860px) {
     .aaa-roadmap-track { grid-template-columns: 1fr; }
-}
-
-footer {
-    position: relative;
-}
-
-footer::before {
-    content: '';
-    display: block;
-    width: min(var(--container), calc(100% - 3rem));
-    height: 2px;
-    margin: 0 auto 1.65rem;
-    border-radius: 2px;
-    background: var(--aaa-spectrum);
-    opacity: 0.65;
-}
-
-@media (max-width: 640px) {
-    .navbar .navbar-inner { width: calc(100% - 20px); min-height: 54px; padding: 0.35rem 0.5rem 0.35rem 0.8rem; }
 }
