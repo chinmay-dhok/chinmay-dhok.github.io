@@ -339,6 +339,11 @@
             sessionStorage.setItem(STORAGE_KEY, token);
             authCard.hidden = true;
             statsView.hidden = false;
+            const updChip = document.getElementById('updated-chip');
+            if (updChip) {
+                updChip.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+                updChip.hidden = false;
+            }
             renderAll();
         } catch (err) {
             if (reqId !== activeRequestId) return;
@@ -358,6 +363,10 @@
             if (reqId === activeRequestId) {
                 activeController = null;
                 loadingCard.hidden = true;
+                if (refreshBtn) {
+                    refreshBtn.disabled = false;
+                    refreshBtn.textContent = '↻ Refresh';
+                }
             }
         }
     };
@@ -414,7 +423,23 @@
 
     if (retryBtn) retryBtn.addEventListener('click', reloadIfUnlocked);
 
-    refreshBtn.addEventListener('click', reloadIfUnlocked);
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => {
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = 'Refreshing…';
+            reloadIfUnlocked();
+        });
+    }
+
+    document.querySelectorAll('#bd-tabs [data-bd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-bd');
+            document.querySelectorAll('#bd-tabs [data-bd]').forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.dash-bd-pane').forEach((p) => {
+                p.hidden = p.getAttribute('data-bd-pane') !== target;
+            });
+        });
+    });
 
     exportBtn.addEventListener('click', () => {
         if (!state.data) return;

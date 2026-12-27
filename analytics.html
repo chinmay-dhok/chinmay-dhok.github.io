@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./shared-page.css?v=19">
-    <link rel="stylesheet" href="./analytics.css?v=3">
+    <link rel="stylesheet" href="./analytics.css?v=4">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -124,6 +124,7 @@
                         </div>
                         <input id="search-input" class="dash-search" type="search" placeholder="Search IP, city, org, page…" aria-label="Search logs and breakdowns">
                         <div class="dash-slicer-group">
+                            <span class="dash-chip" id="updated-chip" hidden>—</span>
                             <button class="dash-pill" id="reset-filters-btn" type="button">Reset</button>
                             <button class="dash-pill" id="refresh-btn" type="button">↻ Refresh</button>
                             <button class="dash-pill" id="export-btn" type="button">↓ CSV</button>
@@ -151,32 +152,25 @@
                     </section>
                 </div>
 
-                <div class="dash-panels">
-                    <section class="surface-card">
-                        <div class="dash-card-head"><h3>Top Pages</h3><span class="dash-chip" id="chip-pages">0</span></div>
-                        <div id="list-pages" class="dash-bar-list"></div>
-                    </section>
-                    <section class="surface-card">
-                        <div class="dash-card-head"><h3>Networks (ISP / Org)</h3><span class="dash-chip" id="chip-networks">0</span></div>
-                        <div id="list-networks" class="dash-bar-list"></div>
-                    </section>
-                    <section class="surface-card">
-                        <div class="dash-card-head"><h3>Cities</h3><span class="dash-chip" id="chip-cities">0</span></div>
-                        <div id="list-cities" class="dash-bar-list"></div>
-                    </section>
-                    <section class="surface-card">
-                        <div class="dash-card-head"><h3>Countries</h3><span class="dash-chip" id="chip-countries">0</span></div>
-                        <div id="list-countries" class="dash-bar-list"></div>
-                    </section>
-                    <section class="surface-card">
-                        <div class="dash-card-head"><h3>Devices</h3><span class="dash-chip" id="chip-devices">0</span></div>
-                        <div id="list-devices" class="dash-bar-list"></div>
-                    </section>
-                    <section class="surface-card">
-                        <div class="dash-card-head"><h3>Referrers</h3><span class="dash-chip" id="chip-referrers">0</span></div>
-                        <div id="list-referrers" class="dash-bar-list"></div>
-                    </section>
-                </div>
+                <section class="surface-card dash-breakdown-card">
+                    <div class="dash-card-head dash-bd-head">
+                        <h2>Breakdowns</h2>
+                        <div class="dash-bd-tabs" id="bd-tabs" role="tablist" aria-label="Breakdown dimensions">
+                            <button class="dash-pill active" type="button" data-bd="pages">Pages <span id="chip-pages">0</span></button>
+                            <button class="dash-pill" type="button" data-bd="networks">Networks <span id="chip-networks">0</span></button>
+                            <button class="dash-pill" type="button" data-bd="cities">Cities <span id="chip-cities">0</span></button>
+                            <button class="dash-pill" type="button" data-bd="countries">Countries <span id="chip-countries">0</span></button>
+                            <button class="dash-pill" type="button" data-bd="devices">Devices <span id="chip-devices">0</span></button>
+                            <button class="dash-pill" type="button" data-bd="referrers">Referrers <span id="chip-referrers">0</span></button>
+                        </div>
+                    </div>
+                    <div class="dash-bd-pane" data-bd-pane="pages"><div id="list-pages" class="dash-bar-list"></div></div>
+                    <div class="dash-bd-pane" data-bd-pane="networks" hidden><div id="list-networks" class="dash-bar-list"></div></div>
+                    <div class="dash-bd-pane" data-bd-pane="cities" hidden><div id="list-cities" class="dash-bar-list"></div></div>
+                    <div class="dash-bd-pane" data-bd-pane="countries" hidden><div id="list-countries" class="dash-bar-list"></div></div>
+                    <div class="dash-bd-pane" data-bd-pane="devices" hidden><div id="list-devices" class="dash-bar-list"></div></div>
+                    <div class="dash-bd-pane" data-bd-pane="referrers" hidden><div id="list-referrers" class="dash-bar-list"></div></div>
+                </section>
 
                 <section class="surface-card">
                     <div class="dash-card-head">
@@ -218,6 +212,6 @@
     </footer>
 
     <script src="./shared-page.js?v=17" defer></script>
-    <script src="./analytics.js?v=5" defer></script>
+    <script src="./analytics.js?v=6" defer></script>
 </body>
 </html>

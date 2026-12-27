@@ -412,3 +412,31 @@
 [hidden] {
     display: none !important;
 }
+
+/* Decluttered Tabbed Breakdowns Card & Refresh Feedback (v4) */
+.dash-bd-head {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.dash-bd-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.dash-bd-tabs .dash-pill span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    opacity: 0.72;
+    margin-left: 0.25rem;
+}
+
+.dash-bd-pane {
+    max-width: 780px;
+}
+
+#refresh-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
