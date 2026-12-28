@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-28T06:42:07Z",
+  "updated_at": "2026-12-28T22:30:57Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some…",
-      "detail": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found.…",
-      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and…",
+      "detail": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails…",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "detail": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details,…",
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "detail": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer…",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
       "cta": "Read Report"
     },
     {
@@ -23,9 +23,9 @@
       "cta": "Open CERT-In"
     },
     {
-      "tag": "LIVE · CISA KEV · 2026-12-23",
-      "title": "CVE-2026-156442 — Quantum CatDV",
-      "detail": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged…",
+      "tag": "LIVE · CISA KEV · 2026-12-28",
+      "title": "CVE-2026-152654 — SonicWall SMA1000 Appliances",
+      "detail": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability.…",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "cta": "Check CISA KEV"
     },
@@ -45,22 +45,22 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets…",
-      "detail": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in…",
-      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million…",
+      "detail": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to…",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "detail": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system…",
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "detail": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code…",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
       "cta": "Read Report"
     },
     {
-      "tag": "LIVE · CISA KEV · 2026-12-23",
-      "title": "CVE-2026-156441 — Quantum CatDV",
-      "detail": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create…",
+      "tag": "LIVE · CISA KEV · 2026-12-28",
+      "title": "CVE-2026-139968 — Six Apart Movable Type",
+      "detail": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "cta": "Check CISA KEV"
     },
@@ -75,9 +75,9 @@
   "ai": [
     {
       "tag": "LIVE · GOOGLE AI",
-      "title": "70 of our most helpful tips and prompts of 2026",
-      "detail": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "detail": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
       "cta": "Read Blog"
     },
     {
@@ -90,15 +90,15 @@
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "detail": "Front-page engineering & AI discussion (859 pts · 235 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (2745 pts · 735 comments on HN).",
       "url": "https://twitter.com/addyosmani/status/2137276318526148657",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · GOOGLE AI",
-      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-      "detail": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "detail": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
       "cta": "Read Blog"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Asahi Linux Progress Linux 7.4",
-      "detail": "Front-page engineering & AI discussion (491 pts · 195 comments on HN).",
-      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "detail": "Front-page engineering & AI discussion (365 pts · 164 comments on HN).",
+      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "detail": "Front-page engineering & AI discussion (391 pts · 303 comments on HN).",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "title": "Check if Claude's trojan ran on your device",
+      "detail": "Front-page engineering & AI discussion (315 pts · 103 comments on HN).",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
       "cta": "Open Story"
     }
   ]
