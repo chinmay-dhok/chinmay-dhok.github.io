@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T22:19:36Z",
+  "updated_at": "2026-12-28T06:42:07Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-      "detail": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment…",
-      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some…",
+      "detail": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found.…",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
       "cta": "Read THN"
     },
     {
@@ -45,9 +45,9 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-      "detail": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors…",
-      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets…",
+      "detail": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in…",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
       "cta": "Read THN"
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "detail": "Front-page engineering & AI discussion (469 pts · 239 comments on HN).",
-      "url": "https://www.nippon.com/en/articles/-/58275",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "detail": "Front-page engineering & AI discussion (859 pts · 235 comments on HN).",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
       "cta": "Open Story"
     },
     {
@@ -111,14 +111,14 @@
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Asahi Linux Progress Linux 7.4",
-      "detail": "Front-page engineering & AI discussion (413 pts · 169 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (491 pts · 195 comments on HN).",
       "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "detail": "Front-page engineering & AI discussion (308 pts · 223 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (391 pts · 303 comments on HN).",
       "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
       "cta": "Open Story"
     }
