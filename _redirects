@@ -1,0 +1,3 @@
+/playbook /strategic-playbook 301
+/playbook/ /strategic-playbook 301
+/playbook/* /strategic-playbook 301

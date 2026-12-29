@@ -5,7 +5,7 @@
  */
 
 const PRIMARY_ORIGIN = "https://chinmaydhok.com";
-const BLOCKED_PREFIXES = ["/scripts/", "/.github/", "/.git/", "/functions/"];
+const BLOCKED_PREFIXES = ["/scripts/", "/.github/", "/.git/", "/functions/", "/.wrangler/"];
 const BLOCKED_EXACT = new Set([
   "/server.js",
   "/package.json",
@@ -13,6 +13,9 @@ const BLOCKED_EXACT = new Set([
   "/dockerfile",
   "/.dockerignore",
   "/_headers",
+  "/_redirects",
+  "/.env",
+  "/wrangler.toml",
   "/readme.md",
   "/license",
   "/.gitignore",
@@ -46,7 +49,7 @@ export async function onRequest(context) {
     });
   }
 
-  if (url.hostname.endsWith(".pages.dev")) {
+  if (url.hostname.endsWith(".pages.dev") || url.hostname === "www.chinmaydhok.com") {
     return new Response(null, {
       status: 301,
       headers: {

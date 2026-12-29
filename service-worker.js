@@ -1,5 +1,5 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v45';
+const CACHE_NAME = 'chinmay-portfolio-v46';
 const APP_SHELL = [
     '/',
     '/index.html',
@@ -67,13 +67,16 @@ self.addEventListener('fetch', (event) => {
     if (request.method !== 'GET') return;
     if (url.origin !== location.origin) return;
 
-    // HTML pages: Network-first
+    // HTML pages: Network-first (cache only valid 200 non-private responses)
     if (request.headers.get('accept')?.includes('text/html')) {
         event.respondWith(
             fetch(request)
                 .then(response => {
-                    const clone = response.clone();
-                    caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
+                    const cc = response.headers.get('Cache-Control') || '';
+                    if (response && response.ok && response.status === 200 && !/no-store|private/i.test(cc)) {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
+                    }
                     return response;
                 })
                 .catch(() => caches.match(request).then(cached => cached || caches.match(OFFLINE_PAGE)))

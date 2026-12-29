@@ -1,0 +1,23 @@
+# Chinmay Dhok — Senior Information Security Analyst
+> Full-spectrum 4-pillar security portfolio (CloudSec, AppSec, CodeSec, GRC & Privacy) + hands-on AI builder.
+
+## Primary Pages
+- Home & Portfolio Console: https://chinmaydhok.com/
+- Strategic Security & AI Playbook: https://chinmaydhok.com/strategic-playbook
+- Job Prep Studio (DNS/DMARC Lookup): https://chinmaydhok.com/job-prep
+- Executive Cover Letter: https://chinmaydhok.com/cover-letter
+- Gemini Spark Overview: https://chinmaydhok.com/gemini-spark
+- Marathi Family Overview: https://chinmaydhok.com/parents
+- Resume (2026 PDF): https://chinmaydhok.com/Chinmay_Dhok_Resume_2026.pdf
+
+## Security & Legal
+- Privacy Policy: https://chinmaydhok.com/privacy
+- Security & Disclosure Policy: https://chinmaydhok.com/security
+- security.txt: https://chinmaydhok.com/.well-known/security.txt
+- Security Contact: security@chinmaydhok.com
+- Privacy Contact: privacy@chinmaydhok.com
+
+## Public Profiles
+- GitHub: https://github.com/chinmay-dhok
+- LinkedIn: https://linkedin.com/in/chinmaydhok
+- Google Developer Profile: https://g.dev/chinmaydhok
