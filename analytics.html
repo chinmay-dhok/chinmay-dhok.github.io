@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./shared-page.css?v=19">
-    <link rel="stylesheet" href="./analytics.css?v=5">
+    <link rel="stylesheet" href="./analytics.css?v=6">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -69,7 +69,22 @@
             </header>
 
             <section class="surface-card" id="auth-card">
-                <h3>Unlock Dashboard</h3>
+                <div class="ops-sso-callout">
+                    <div class="ops-sso-copy">
+                        <span class="ops-eyebrow">Recommended · Owner Google SSO</span>
+                        <h2>Open the Unified Analytics &amp; Ops Studio</h2>
+                        <p class="ops-desc">Skip the manual token. View portfolio traffic, 4xx/5xx &amp; uptime checks, Resend daily usage, Hub visits, and GCP protections together behind owner-only Google SSO.</p>
+                    </div>
+                    <div class="ops-sso-actions">
+                        <a class="btn btn-primary" href="https://hub.chinmaydhok.com/apps/analytics/" target="_blank" rel="noopener noreferrer">Open Hub Analytics (SSO) ↗</a>
+                        <div class="ops-sso-pills">
+                            <a class="dash-pill ops-sso-pill" href="https://hub.chinmaydhok.com/apps/cost-monitor/" target="_blank" rel="noopener noreferrer">Cost Monitor ↗</a>
+                            <a class="dash-pill ops-sso-pill" href="https://hub.chinmaydhok.com/apps/vapt-action-plan/" target="_blank" rel="noopener noreferrer">VAPT Plan ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="ops-sso-divider"><span>or use a backup token</span></div>
+                <h3>Unlock with ADMIN_TOKEN</h3>
                 <p class="dash-empty">Your admin token stays strictly in this browser tab (<code>sessionStorage</code>) and is never stored in GitHub.</p>
                 <form id="analytics-auth-form" autocomplete="off">
                     <div class="dash-auth-row">

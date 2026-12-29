@@ -501,3 +501,69 @@
 .ops-ext-row a:hover {
     text-decoration: underline;
 }
+
+/* Owner SSO Callout inside #auth-card (v6) */
+.ops-sso-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--primary);
+    background: var(--primary-soft);
+}
+
+.ops-sso-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+    min-width: 240px;
+}
+
+.ops-sso-copy h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+.ops-sso-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.ops-sso-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.ops-sso-pill {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ops-sso-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.ops-sso-divider::before,
+.ops-sso-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
