@@ -82,29 +82,29 @@
             <section class="section-block reveal">
                 <div class="card-grid-2">
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>1. In-Scope Properties</h3>
+                        <h2>1. In-Scope Properties</h2>
                         <ul>
-                            <li><code>https://chinmaydhok.com</code> &amp; <code>www.chinmaydhok.com</code></li>
-                            <li><code>https://learning.chinmaydhok.com</code></li>
-                            <li><code>https://bootcamp.chinmaydhok.com</code></li>
+                            <li><code>https://chinmaydhok.com</code> (apex; <code>www.</code> 301-redirects)</li>
+                            <li><code>https://learning.chinmaydhok.com</code> &amp; <code>bootcamp.chinmaydhok.com</code></li>
                             <li><code>https://analytics.chinmaydhok.com</code> (API)</li>
+                            <li><em>Authorized-only / out-of-scope for unauth testing:</em> <code>hub.chinmaydhok.com</code> &amp; <code>mcp.chinmaydhok.com</code></li>
                         </ul>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>2. Hardening Baseline</h3>
+                        <h2>2. Hardening Baseline</h2>
                         <ul>
-                            <li>Cloudflare TLS <strong>Full (strict)</strong> &amp; <strong>Always Use HTTPS</strong></li>
+                            <li>Cloudflare TLS <strong>Full (strict)</strong>, <strong>CAA</strong> &amp; <strong>DMARC</strong> (<code>p=quarantine</code> + <code>rua=</code>)</li>
                             <li>HSTS preload, <code>X-Frame-Options: DENY</code>, <code>nosniff</code></li>
                             <li>Strict CSP — zero inline <code>&lt;script&gt;</code> tags or handlers</li>
                             <li>Automated CI: Trivy, Gitleaks &amp; CSP hygiene checks</li>
                         </ul>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>3. Report a Vulnerability</h3>
+                        <h2>3. Report a Vulnerability</h2>
                         <p>If you find a security issue, email <a href="mailto:security@chinmaydhok.com">security@chinmaydhok.com</a> with steps to reproduce, impact, and a proof of concept. Please avoid destructive testing, DDoS, or accessing data that isn't yours.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>4. Machine-Readable File (RFC 9116)</h3>
+                        <h2>4. Machine-Readable File (RFC 9116)</h2>
                         <p>Automated scanners and security tools expect a plain-text file at a standard path. That file stays available for bots at <a href=".well-known/security.txt"><code>/.well-known/security.txt</code></a> while humans can read this page.</p>
                     </div>
                 </div>

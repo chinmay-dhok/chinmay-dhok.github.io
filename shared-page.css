@@ -1014,6 +1014,7 @@ footer {
 .navbar .navbar-inner {
     max-width: var(--container);
     width: calc(100% - 28px);
+    margin: 0 auto;
     min-height: 58px;
     padding: 0.42rem 0.65rem 0.42rem 1rem;
     border-radius: 999px;

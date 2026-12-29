@@ -82,27 +82,27 @@
             <section class="section-block reveal">
                 <div class="card-grid-2">
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>1. Zero Tracking Cookies</h3>
-                        <p>This site does <strong>not</strong> set advertising, marketing, or cross-site tracking cookies, and never sells data. The only browser storage used is your optional <code>dark</code>/<code>light</code> theme preference in <code>localStorage</code>.</p>
+                        <h2>1. Zero Tracking Cookies &amp; Browser Storage</h2>
+                        <p>This site does <strong>not</strong> set advertising, marketing, or cross-site tracking cookies, and never sells data. Client-side storage is strictly functional: <code>localStorage</code> saves your optional <code>dark</code>/<code>light</code> theme and <code>job-prep</code> study progress, <code>sessionStorage</code> holds an ephemeral admin token only if you sign in on <code>/analytics</code>, and Cache Storage (<code>chinmay-portfolio-v46</code>) caches public app-shell assets for offline speed.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>2. Traffic &amp; Security Telemetry</h3>
-                        <p>First-party logs in Cloudflare D1 record event type, page path, referrer domain, device category, IP address, approximate city/region/country, ASN/network org, edge colo, and TLS/HTTP protocol strictly for security monitoring and site analytics. Access is restricted to the site owner and logs are automatically purged after <strong>30 days</strong>.</p>
+                        <h2>2. First-Party Telemetry &amp; Hashed Visitor IPs</h2>
+                        <p>First-party logs in Cloudflare D1 record event type, page path, referrer domain, device category, <strong>daily-salted SHA-256 hashed IP (<code>h:…</code>)</strong> — zero raw plaintext IPs stored — approximate city/region/country, timezone, ASN/network org, edge colo, TLS/HTTP protocol, and browser User-Agent strictly for security monitoring and site analytics. Access is restricted to the site owner and rows are automatically purged after <strong>30 days</strong> via a daily <code>03:00 UTC</code> Cloudflare Cron Trigger.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>3. Cloudflare Edge Protection</h3>
-                        <p>All traffic to <code>chinmaydhok.com</code>, <code>learning.chinmaydhok.com</code>, and <code>bootcamp.chinmaydhok.com</code> is served via Cloudflare with HTTPS (<strong>Full (strict)</strong>), HSTS, DDoS protection, and strict Content Security Policy (CSP) headers.</p>
+                        <h2>3. Cloudflare Edge &amp; Web Analytics (RUM)</h2>
+                        <p>All traffic to <code>chinmaydhok.com</code>, <code>learning.chinmaydhok.com</code>, and <code>bootcamp.chinmaydhok.com</code> is served via Cloudflare with HTTPS (<strong>Full (strict)</strong>), HSTS preload, DNSSEC, CAA, DDoS protection, and strict Content Security Policy (CSP) headers. Cloudflare Web Analytics (cookieless RUM beacon) measures Core Web Vitals performance.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>4. External Links</h3>
-                        <p>Pages link to external sites such as GitHub, LinkedIn, Google Fonts, CERT-In, CISA KEV, The Hacker News, Hacker News, and other advisories. Visiting them is governed by their own privacy policies.</p>
+                        <h2>4. Third-Party Resources &amp; External Links</h2>
+                        <p>Typography loads from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>), which receives the standard HTTP request needed to deliver font files. Pages also link to GitHub, LinkedIn, CERT-In, CISA KEV, The Hacker News, Hacker News, and advisories, governed by their own privacy policies.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>5. Your Rights (GDPR, DPDP Act &amp; CCPA)</h3>
-                        <p>You may request deletion of any log entry or email correspondence associated with your IP address or email by writing to <a href="mailto:privacy@chinmaydhok.com">privacy@chinmaydhok.com</a>.</p>
+                        <h2>5. Your Rights (DPDP Act 2023, GDPR &amp; CCPA)</h2>
+                        <p>Chinmay Dhok acts as the Data Fiduciary / Grievance Officer for <code>chinmaydhok.com</code>. You may request access, correction, or deletion of any log entry or email correspondence by writing to <a href="mailto:privacy@chinmaydhok.com">privacy@chinmaydhok.com</a> (response SLA: within <strong>7 business days</strong>).</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h3>6. Responsible Disclosure</h3>
+                        <h2>6. Responsible Disclosure</h2>
                         <p>Found a security issue? Please report it privately via email before public disclosure. Automated researchers and scanners can read the RFC 9116 file at <a href=".well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>
                     </div>
                 </div>
