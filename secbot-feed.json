@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-29T07:12:31Z",
+  "updated_at": "2026-12-29T19:59:44Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-      "detail": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional…",
-      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+      "detail": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal…",
+      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Japan suspends some online services after My Number Portal breach",
-      "detail": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially…",
-      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "detail": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands…",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
       "cta": "Read Report"
     },
     {
@@ -23,17 +23,17 @@
       "cta": "Open CERT-In"
     },
     {
-      "tag": "LIVE · CISA KEV · 2026-12-28",
-      "title": "CVE-2026-152654 — SonicWall SMA1000 Appliances",
-      "detail": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability.…",
+      "tag": "LIVE · CISA KEV · 2026-12-29",
+      "title": "CVE-2026-161211 — Validator Nu.Validator",
+      "detail": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to…",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "cta": "Check CISA KEV"
     },
     {
       "tag": "LIVE · SANS ISC",
-      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
-      "detail": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.",
-      "url": "https://isc.sans.edu/diary/rss/33656",
+      "title": "ISC Stormcast For Tuesday, December 29th, 2026…",
+      "detail": "Daily SOC threat diary and analyst observations from SANS Internet Storm Center.",
+      "url": "https://isc.sans.edu/diary/rss/33660",
       "cta": "Open Diary"
     },
     {
@@ -45,39 +45,39 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still…",
-      "detail": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in…",
-      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar…",
+      "detail": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove…",
+      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Blackboard confirms security breach behind global LMS outage",
-      "detail": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer…",
-      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "title": "Wyoming declares state of emergency after flood of cyberattacks",
+      "detail": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems…",
+      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
       "cta": "Read Report"
     },
     {
-      "tag": "LIVE · CISA KEV · 2026-12-28",
-      "title": "CVE-2026-139968 — Six Apart Movable Type",
-      "detail": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "tag": "LIVE · CISA KEV · 2026-12-29",
+      "title": "CVE-2026-52728 — pluginsGLPI GenericObject",
+      "detail": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user…",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "cta": "Check CISA KEV"
     },
     {
       "tag": "LIVE · SANS ISC",
-      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-      "detail": "Wireshark has a new, nifty feature: distribution statistics.",
-      "url": "https://isc.sans.edu/diary/rss/33654",
+      "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
+      "detail": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+      "url": "https://isc.sans.edu/diary/rss/33658",
       "cta": "Open Diary"
     }
   ],
   "ai": [
     {
       "tag": "LIVE · GOOGLE AI",
-      "title": "6 ways to stick to your 2027 resolutions with Search",
-      "detail": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
-      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "title": "60 of our biggest announcements in 2026",
+      "detail": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
       "cta": "Read Blog"
     },
     {
@@ -89,16 +89,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Check if Claude Desktop's hidden device check ran on your computer",
-      "detail": "Front-page engineering & AI discussion (886 pts · 305 comments on HN).",
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "title": "Removing a fraud prevention test from Claude",
+      "detail": "Front-page engineering & AI discussion (1064 pts · 739 comments on HN).",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · GOOGLE AI",
-      "title": "70 of our most helpful tips and prompts of 2026",
-      "detail": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "title": "The latest AI news we announced in December 2026",
+      "detail": "Here are Google’s latest AI updates from December 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "cta": "Read Blog"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Linux man-pages are no longer maintained due to lack of funding",
-      "detail": "Front-page engineering & AI discussion (742 pts · 355 comments on HN).",
-      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+      "detail": "Front-page engineering & AI discussion (723 pts · 315 comments on HN).",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Removing a fraud prevention test from Claude",
-      "detail": "Front-page engineering & AI discussion (399 pts · 272 comments on HN).",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "detail": "Front-page engineering & AI discussion (612 pts · 346 comments on HN).",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
       "cta": "Open Story"
     }
   ]
