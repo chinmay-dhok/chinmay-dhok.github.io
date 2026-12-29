@@ -1,5 +1,5 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v47';
+const CACHE_NAME = 'chinmay-portfolio-v48';
 const APP_SHELL = [
     '/',
     '/portfolio.css?v=33',
@@ -15,7 +15,7 @@ const APP_SHELL = [
     '/icons/icon-192.png',
     '/icons/icon-512.png',
     '/icons/qr-chinmaydhok.svg',
-    '/offline.html',
+    '/offline',
     '/gemini-spark',
     '/strategic-playbook',
     '/cover-letter',
@@ -32,7 +32,7 @@ const APP_SHELL = [
     '/sparks/lead-generation-agent'
 ];
 
-const OFFLINE_PAGE = '/offline.html';
+const OFFLINE_PAGE = '/offline';
 
 // Install: Pre-cache app shell
 self.addEventListener('install', (event) => {
