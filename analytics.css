@@ -440,3 +440,64 @@
     opacity: 0.55;
     cursor: wait;
 }
+
+/* Companion Ecosystem Operations Strip (Sanitized links to Zero-Trust Hub) */
+.ops-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+@media (max-width: 960px) { .ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ops-grid { grid-template-columns: 1fr; } }
+
+.ops-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: var(--surface-variant);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.ops-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+.ops-card-links:hover {
+    transform: none;
+}
+.ops-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+.ops-card strong {
+    font-size: 0.92rem;
+    color: var(--text);
+}
+.ops-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+.ops-ext-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin-top: 0.25rem;
+}
+.ops-ext-row a {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+}
+.ops-ext-row a:hover {
+    text-decoration: underline;
+}
