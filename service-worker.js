@@ -1,37 +1,38 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v46';
+const CACHE_NAME = 'chinmay-portfolio-v47';
 const APP_SHELL = [
     '/',
-    '/index.html',
     '/portfolio.css?v=33',
     '/portfolio.js?v=23',
     '/secbot.js?v=7',
     '/shared-page.css?v=19',
     '/shared-page.js?v=17',
-    '/job-prep.html',
+    '/job-prep',
     '/job-prep.css?v=2',
     '/job-prep.js?v=3',
-    '/main_profile.jpg',
+    '/main_profile.jpg?v=2',
     '/manifest.json',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
-    '/gemini-spark.html',
-    '/strategic-playbook.html',
-    '/cover-letter.html',
-    '/parents.html',
-    '/privacy.html',
-    '/security.html',
-    '/sparks/daily-news.html',
-    '/sparks/delivery-tracking.html',
-    '/sparks/gmail-organization.html',
-    '/sparks/job-search.html',
-    '/sparks/plant-care.html',
-    '/sparks/weekly-cloud-radar.html',
-    '/sparks/court-notes-coach.html',
-    '/sparks/lead-generation-agent.html'
+    '/icons/qr-chinmaydhok.svg',
+    '/offline.html',
+    '/gemini-spark',
+    '/strategic-playbook',
+    '/cover-letter',
+    '/parents',
+    '/privacy',
+    '/security',
+    '/sparks/daily-news',
+    '/sparks/delivery-tracking',
+    '/sparks/gmail-organization',
+    '/sparks/job-search',
+    '/sparks/plant-care',
+    '/sparks/weekly-cloud-radar',
+    '/sparks/court-notes-coach',
+    '/sparks/lead-generation-agent'
 ];
 
-const OFFLINE_PAGE = '/index.html';
+const OFFLINE_PAGE = '/offline.html';
 
 // Install: Pre-cache app shell
 self.addEventListener('install', (event) => {

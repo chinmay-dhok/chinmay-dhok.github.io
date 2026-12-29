@@ -2,12 +2,20 @@
     "name": "Chinmay Dhok — Portfolio",
     "short_name": "C. Dhok",
     "description": "Senior Information Security Analyst & Cloud Architect. Interactive career portfolio with projects, certifications, and strategic playbook.",
+    "id": "/",
     "start_url": "/",
     "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone"],
+    "launch_handler": { "client_mode": "navigate-existing" },
     "background_color": "#0a0b0d",
     "theme_color": "#0a0b0d",
     "orientation": "any",
     "scope": "/",
+    "shortcuts": [
+        { "name": "Strategic Playbook", "url": "/strategic-playbook", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Job Prep Studio", "url": "/job-prep", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Resume PDF (2026)", "url": "/Chinmay_Dhok_Resume_2026.pdf" }
+    ],
     "icons": [
         {
             "src": "icons/icon-192.png",
