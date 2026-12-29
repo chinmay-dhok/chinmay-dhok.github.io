@@ -1,3 +1,5 @@
 /playbook /strategic-playbook 301
 /playbook/ /strategic-playbook 301
 /playbook/* /strategic-playbook 301
+/status https://status.chinmaydhok.com 302
+/status/ https://status.chinmaydhok.com 302
