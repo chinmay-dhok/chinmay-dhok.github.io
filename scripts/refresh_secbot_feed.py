@@ -10,17 +10,33 @@ import json
 import pathlib
 import re
 import urllib.request
-import xml.etree.ElementTree as ET
+try:
+    import defusedxml.ElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET
 
+MAX_FEED_BYTES = 5 * 1024 * 1024  # 5 MB safety cap
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "secbot-feed.json"
 UA = "chinmaydhok-secbot-feed/2.0 (+https://chinmaydhok.com/security)"
 
 
 def fetch_bytes(url: str, timeout: int = 15) -> bytes:
+    if not url.startswith("https://"):
+        raise ValueError(f"Refusing non-HTTPS feed URL: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        data = resp.read(MAX_FEED_BYTES + 1)
+    if len(data) > MAX_FEED_BYTES:
+        raise ValueError(f"Feed exceeded {MAX_FEED_BYTES} bytes: {url}")
+    return data
+
+
+def safe_parse_xml(raw: bytes) -> ET.Element:
+    head = raw[:4096].upper()
+    if b"<!DOCTYPE" in head or b"<!ENTITY" in head:
+        raise ValueError("Rejected XML feed containing DOCTYPE/ENTITY declaration")
+    return ET.fromstring(raw)
 
 
 def clean_text(raw: str, limit: int = 148) -> str:
@@ -47,7 +63,7 @@ def fetch_rss_items(
 ) -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
     try:
-        root = ET.fromstring(fetch_bytes(url))
+        root = safe_parse_xml(fetch_bytes(url))
         # Support both RSS 2.0 (<channel><item>) and Atom (<entry>)
         nodes = root.findall("./channel/item")
         if nodes:
