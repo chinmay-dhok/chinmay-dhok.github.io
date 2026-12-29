@@ -1,0 +1,16 @@
+name = "chinmaydhok-analytics"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["0 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chinmaydhok-analytics"
+database_id = "37b8c5cd-af6c-4feb-980c-071d1d430634"
+
+[[routes]]
+pattern = "analytics.chinmaydhok.com"
+custom_domain = true
