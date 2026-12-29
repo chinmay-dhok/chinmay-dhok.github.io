@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-28T22:30:57Z",
+  "updated_at": "2026-12-29T07:12:31Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and…",
-      "detail": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails…",
-      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "detail": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional…",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Blackboard confirms security breach behind global LMS outage",
-      "detail": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer…",
-      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "detail": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially…",
+      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
       "cta": "Read Report"
     },
     {
@@ -45,16 +45,16 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million…",
-      "detail": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to…",
-      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still…",
+      "detail": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in…",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-      "detail": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code…",
-      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "detail": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer…",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
       "cta": "Read Report"
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "detail": "Front-page engineering & AI discussion (2745 pts · 735 comments on HN).",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "detail": "Front-page engineering & AI discussion (886 pts · 305 comments on HN).",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
       "cta": "Open Story"
     },
     {
@@ -111,15 +111,15 @@
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "Linux man-pages are no longer maintained due to lack of funding",
-      "detail": "Front-page engineering & AI discussion (365 pts · 164 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (742 pts · 355 comments on HN).",
       "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Check if Claude's trojan ran on your device",
-      "detail": "Front-page engineering & AI discussion (315 pts · 103 comments on HN).",
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "title": "Removing a fraud prevention test from Claude",
+      "detail": "Front-page engineering & AI discussion (399 pts · 272 comments on HN).",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "cta": "Open Story"
     }
   ]
