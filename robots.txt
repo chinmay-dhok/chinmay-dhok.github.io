@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /archived/
 
 Sitemap: https://chinmaydhok.com/sitemap.xml

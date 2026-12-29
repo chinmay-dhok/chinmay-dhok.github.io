@@ -13,3 +13,15 @@
 
 /analytics.html
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/cover-letter
+  X-Robots-Tag: noindex, nofollow, noimageindex, noarchive
+
+/cover-letter.html
+  X-Robots-Tag: noindex, nofollow, noimageindex, noarchive
+
+/*.pdf
+  X-Robots-Tag: noindex, nofollow, noimageindex, noarchive
+
+/archived/*
+  X-Robots-Tag: noindex, nofollow, noimageindex, noarchive

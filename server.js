@@ -123,6 +123,12 @@ function serveFile(req, res, filePath) {
   };
   if (base === 'analytics.html') {
     headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
+  } else if (
+    ext === '.pdf' ||
+    base === 'cover-letter.html' ||
+    path.relative(ROOT, filePath).startsWith('archived' + path.sep)
+  ) {
+    headers['X-Robots-Tag'] = 'noindex, nofollow, noimageindex, noarchive';
   }
 
   if (req.method === 'HEAD') {
