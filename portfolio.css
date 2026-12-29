@@ -533,6 +533,7 @@ img { display: block; max-width: 100%; }
     font-size: 0.82rem;
     font-weight: 500;
     cursor: pointer;
+    -webkit-backdrop-filter: var(--blur-sm);
     backdrop-filter: var(--blur-sm);
     box-shadow: var(--specular);
     transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
@@ -586,6 +587,7 @@ img { display: block; max-width: 100%; }
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    -webkit-backdrop-filter: var(--blur-sm);
     backdrop-filter: var(--blur-sm);
     box-shadow: var(--specular);
     transition: border-color var(--t-fast) var(--ease-out), transform var(--t-med) var(--ease-spring);
@@ -711,6 +713,7 @@ img { display: block; max-width: 100%; }
     letter-spacing: 0.04em;
     color: var(--text-secondary);
     margin: 0 0 1.2rem;
+    -webkit-backdrop-filter: var(--blur-sm);
     backdrop-filter: var(--blur-sm);
     box-shadow: var(--specular);
 }
@@ -801,6 +804,7 @@ img { display: block; max-width: 100%; }
     background: var(--bg-panel);
     color: var(--text);
     cursor: pointer;
+    -webkit-backdrop-filter: var(--blur-sm);
     backdrop-filter: var(--blur-sm);
     transition: transform var(--t-fast) var(--ease-spring), border-color var(--t-fast) var(--ease-out);
 }
@@ -857,6 +861,7 @@ img { display: block; max-width: 100%; }
     background: var(--bg-panel);
     color: var(--text);
     border-color: var(--border);
+    -webkit-backdrop-filter: var(--blur-sm);
     backdrop-filter: var(--blur-sm);
     box-shadow: var(--specular);
 }
@@ -1160,7 +1165,7 @@ img { display: block; max-width: 100%; }
     padding: 0.28rem 0.66rem;
     border-radius: var(--r-full);
     cursor: pointer;
-    transition: all var(--t-fast) var(--ease-out);
+    transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 }
 
 .orbit-pill-btn:hover { color: var(--text); border-color: var(--border-hover); }
@@ -1712,8 +1717,9 @@ img { display: block; max-width: 100%; }
     padding: 0.5rem 1.05rem;
     border-radius: var(--r-full);
     cursor: pointer;
+    -webkit-backdrop-filter: var(--blur-sm);
     backdrop-filter: var(--blur-sm);
-    transition: all var(--t-fast) var(--ease-out);
+    transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 }
 
 .filter-btn:hover { color: var(--text); border-color: var(--border-hover); }
@@ -1909,6 +1915,7 @@ img { display: block; max-width: 100%; }
     border-radius: var(--r-lg);
     padding: 1rem 1.2rem;
     box-shadow: var(--shadow-sm), var(--specular);
+    -webkit-backdrop-filter: var(--blur);
     backdrop-filter: var(--blur);
 }
 
@@ -2037,6 +2044,7 @@ img { display: block; max-width: 100%; }
     background: var(--bg-panel);
     border: 1px solid var(--border);
     text-decoration: none;
+    -webkit-backdrop-filter: var(--blur);
     backdrop-filter: var(--blur);
     box-shadow: var(--shadow-sm), var(--specular);
     transition: transform var(--t-med) var(--ease-spring), border-color var(--t-fast) var(--ease-out);
@@ -2176,6 +2184,7 @@ footer {
     margin-top: 3rem;
     border-top: 1px solid var(--border);
     background: var(--bg-panel);
+    -webkit-backdrop-filter: var(--blur);
     backdrop-filter: var(--blur);
     padding: 3.25rem 0 2rem;
 }
@@ -2851,6 +2860,7 @@ footer {
     background: transparent;
     border-color: transparent;
     box-shadow: none;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
     padding: 0;
     gap: 0.15rem;
@@ -3348,6 +3358,7 @@ footer {
     border-radius: 12px 12px 4px 12px;
     border: 1px solid color-mix(in srgb, var(--secbot-accent) 45%, var(--border));
     background: rgba(16, 19, 27, 0.94);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: #f1f5f9;
     font: inherit;
@@ -3418,6 +3429,7 @@ footer {
     border-radius: 18px;
     border: 1px solid color-mix(in srgb, var(--secbot-accent) 45%, var(--border));
     background: rgba(14, 17, 24, 0.96);
+    -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     color: #f1f5f9;
     box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);

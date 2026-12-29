@@ -561,7 +561,7 @@
     ];
     let bIdx = 0;
     setInterval(() => {
-        if (!panel.hidden) return;
+        if (!panel.hidden || document.hidden) return;
         bIdx = (bIdx + 1) % bubbleLines.length;
         bubble.textContent = bIdx === 0 ? currentFest.greeting : bubbleLines[bIdx];
     }, 11000);
