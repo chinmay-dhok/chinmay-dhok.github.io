@@ -714,11 +714,14 @@
 
     toolkitItems.forEach((item) => {
         const trigger = item.querySelector('.toolkit-trigger');
+        const panel = item.querySelector('.toolkit-panel');
         if (!trigger) return;
+        if (panel) panel.inert = !item.classList.contains('open');
         trigger.addEventListener('click', () => {
             const willOpen = !item.classList.contains('open');
             item.classList.toggle('open', willOpen);
             trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (panel) panel.inert = !willOpen;
             syncToggleAllState();
         });
     });
@@ -730,6 +733,8 @@
             visibleRows.forEach((item) => {
                 item.classList.toggle('open', shouldOpen);
                 item.querySelector('.toolkit-trigger')?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+                const panel = item.querySelector('.toolkit-panel');
+                if (panel) panel.inert = !shouldOpen;
             });
             syncToggleAllState();
         });
@@ -765,16 +770,21 @@
     const certItems = document.querySelectorAll('.cert-item');
     certItems.forEach((item) => {
         const trigger = item.querySelector('.cert-trigger');
+        const panel = item.querySelector('.cert-panel');
         if (!trigger) return;
+        if (panel) panel.inert = !item.classList.contains('open');
         trigger.addEventListener('click', () => {
             const willOpen = !item.classList.contains('open');
             certItems.forEach((other) => {
                 other.classList.remove('open');
                 other.querySelector('.cert-trigger')?.setAttribute('aria-expanded', 'false');
+                const op = other.querySelector('.cert-panel');
+                if (op) op.inert = true;
             });
             if (willOpen) {
                 item.classList.add('open');
                 trigger.setAttribute('aria-expanded', 'true');
+                if (panel) panel.inert = false;
             }
         });
     });
@@ -855,8 +865,10 @@
         cmdList.replaceChildren(...nodes);
     };
 
+    let lastFocusedBeforeCmd = null;
     const openCmd = () => {
         if (!cmdBackdrop || !cmdInput) return;
+        lastFocusedBeforeCmd = document.activeElement instanceof HTMLElement ? document.activeElement : cmdTrigger;
         setMobileNav(false);
         cmdBackdrop.classList.add('open');
         cmdBackdrop.setAttribute('aria-hidden', 'false');
@@ -867,11 +879,32 @@
         window.setTimeout(() => cmdInput.focus(), 40);
     };
 
-    const closeCmd = () => {
+    const closeCmd = (restoreFocus = true) => {
         if (!cmdBackdrop) return;
         cmdBackdrop.classList.remove('open');
         cmdBackdrop.setAttribute('aria-hidden', 'true');
+        if (restoreFocus && lastFocusedBeforeCmd && typeof lastFocusedBeforeCmd.focus === 'function') {
+            lastFocusedBeforeCmd.focus();
+        }
+        lastFocusedBeforeCmd = null;
     };
+
+    if (cmdBackdrop) {
+        cmdBackdrop.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !cmdBackdrop.classList.contains('open')) return;
+            const focusable = Array.from(cmdBackdrop.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((n) => n.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+    }
 
     if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
     if (cmdClose) cmdClose.addEventListener('click', closeCmd);

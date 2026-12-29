@@ -32,7 +32,8 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          for f in *.js; do
+          for f in *.js functions/*.js functions/*/*.js workers/*/*.js scripts/*.js; do
+            [ -f "$f" ] || continue
             echo "Checking $f"
             node --check "$f"
           done
