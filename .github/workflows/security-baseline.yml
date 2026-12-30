@@ -1,0 +1,26 @@
+name: Security Baseline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    uses: chinmay-dhok/.github/.github/workflows/security-baseline.yml@main
+    with:
+      run_trivy: true
+      run_gitleaks: true
+      run_playwright_smoke: true

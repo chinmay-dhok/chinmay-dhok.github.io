@@ -1441,9 +1441,18 @@
 
     // ----------------------------------------------------------------------
     // 17. Anonymous Cookie-Free Analytics Beacon (First-Party Worker + D1)
+    //     Respects DNT, Global Privacy Control (GPC) & local opt-out toggle
     // ----------------------------------------------------------------------
+    const isTelemetryOff = () => {
+        try {
+            if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
+            return localStorage.getItem('cd_telemetry_optout') === '1';
+        } catch {
+            return false;
+        }
+    };
     const isProdHost = /^(www\.)?chinmaydhok\.com$/.test(window.location.hostname);
-    if (isProdHost) {
+    if (isProdHost && !isTelemetryOff()) {
         const sendEvent = (eventType) => {
             try {
                 const payload = JSON.stringify({

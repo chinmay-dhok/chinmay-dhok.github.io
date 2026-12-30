@@ -137,8 +137,34 @@
         navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     }
 
-    // 7. First-Party Analytics Beacon (excludes /analytics dashboard itself)
-    if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname) && !/^\/analytics(\.html)?$/.test(window.location.pathname)) {
+    // 7. First-Party Analytics Beacon (excludes /analytics dashboard & respects opt-out)
+    const TELEMETRY_KEY = 'cd_telemetry_optout';
+    const isTelemetryOff = () => {
+        try {
+            if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
+            return localStorage.getItem(TELEMETRY_KEY) === '1';
+        } catch {
+            return false;
+        }
+    };
+    const telemetryBtn = document.getElementById('cd-telemetry-toggle');
+    if (telemetryBtn) {
+        const syncTelemetryBtn = () => {
+            const off = isTelemetryOff();
+            telemetryBtn.textContent = off ? 'Telemetry: Off — Click to Enable' : 'Telemetry: On — Click to Disable';
+            telemetryBtn.setAttribute('aria-pressed', String(off));
+        };
+        syncTelemetryBtn();
+        telemetryBtn.addEventListener('click', () => {
+            const nextOff = !isTelemetryOff();
+            try {
+                if (nextOff) localStorage.setItem(TELEMETRY_KEY, '1');
+                else localStorage.removeItem(TELEMETRY_KEY);
+            } catch {}
+            syncTelemetryBtn();
+        });
+    }
+    if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname) && !/^\/analytics(\.html)?$/.test(window.location.pathname) && !isTelemetryOff()) {
         const sendEvent = (eventType) => {
             try {
                 fetch('https://analytics.chinmaydhok.com/event', {

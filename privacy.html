@@ -94,6 +94,8 @@
                     <div class="surface-card surface-card-hover reveal">
                         <h2>2. First-Party Telemetry &amp; Hashed Visitor IPs</h2>
                         <p>First-party logs in Cloudflare D1 record event type, page path, referrer domain, device category, <strong>daily-salted SHA-256 hashed IP (<code>h:…</code>)</strong> — zero raw plaintext IPs stored — approximate city/region/country, timezone, ASN/network org, edge colo, TLS/HTTP protocol, and browser User-Agent strictly for security monitoring and site analytics. Access is restricted to the site owner and rows are automatically purged after <strong>30 days</strong> via a daily <code>03:00 UTC</code> Cloudflare Cron Trigger.</p>
+                        <p>Your browser's <strong>Do Not Track (DNT)</strong> and <strong>Global Privacy Control (GPC)</strong> signals are honored automatically. You can also opt out directly in this browser:</p>
+                        <button type="button" class="btn-secondary" id="cd-telemetry-toggle" aria-pressed="false">Telemetry: On — Click to Disable</button>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
                         <h2>3. Cloudflare Edge, Aegis SecBot &amp; Web Analytics</h2>
@@ -129,7 +131,7 @@
         </div>
     </footer>
 
-    <script src="./shared-page.js?v=20" defer></script>
+    <script src="./shared-page.js?v=21" defer></script>
     <script src="/secbot.js?v=17" defer></script>
 </body>
 </html>
