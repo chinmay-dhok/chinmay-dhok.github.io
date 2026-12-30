@@ -447,7 +447,11 @@
         (state.data.recent_events || []).forEach((r) => {
             rows.push([r.ts, r.ip, r.city, r.country ? countryName(r.country) : '', r.asn, r.as_org, r.event_type, r.path, r.device, r.referrer_host, r.http_proto, r.tls_ver]);
         });
-        const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const safeCsvCell = (v) => {
+            const s = String(v ?? '');
+            return /^[\s]*[=+\-@\t\r]/.test(s) ? "'" + s : s;
+        };
+        const csv = rows.map((r) => r.map((v) => `"${safeCsvCell(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

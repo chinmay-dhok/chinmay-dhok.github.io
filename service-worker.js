@@ -1,12 +1,13 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v49';
+const CACHE_NAME = 'chinmay-portfolio-v60';
 const APP_SHELL = [
     '/',
-    '/portfolio.css?v=34',
-    '/portfolio.js?v=24',
-    '/secbot.js?v=8',
-    '/shared-page.css?v=19',
-    '/shared-page.js?v=17',
+    '/portfolio.css?v=43',
+    '/secbot.css?v=3',
+    '/portfolio.js?v=30',
+    '/secbot.js?v=16',
+    '/shared-page.css?v=21',
+    '/shared-page.js?v=18',
     '/job-prep',
     '/job-prep.css?v=2',
     '/job-prep.js?v=3',
@@ -64,9 +65,10 @@ self.addEventListener('fetch', (event) => {
     const { request } = event;
     const url = new URL(request.url);
 
-    // Skip non-GET requests and ALL cross-origin requests
+    // Skip non-GET requests, API routes, and ALL cross-origin requests
     if (request.method !== 'GET') return;
     if (url.origin !== location.origin) return;
+    if (url.pathname.startsWith('/api/')) return;
 
     // HTML pages: Network-first (cache only valid 200 non-private responses)
     if (request.headers.get('accept')?.includes('text/html')) {

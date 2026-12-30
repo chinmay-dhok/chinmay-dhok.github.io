@@ -9,6 +9,7 @@
 - Gemini Spark Overview: https://chinmaydhok.com/gemini-spark
 - Marathi Family Overview: https://chinmaydhok.com/parents
 - Resume (2026 PDF): https://chinmaydhok.com/Chinmay_Dhok_Resume_2026.pdf
+- Aegis SecBot v5.0: Built-in interactive security agent on every page (Role/JD fit, live threat/AI radar & quiz)
 
 ## Security & Legal
 - Privacy Policy: https://chinmaydhok.com/privacy

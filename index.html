@@ -41,7 +41,8 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <link rel="stylesheet" href="portfolio.css?v=34">
+    <link rel="stylesheet" href="portfolio.css?v=43">
+    <link rel="stylesheet" href="secbot.css?v=3">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -79,6 +80,7 @@
             <a href="#experience" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">timeline</span>Experience</a>
             <a href="#certifications" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">workspace_premium</span>Certifications</a>
             <a href="#documents" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">description</span>Documents</a>
+            <a href="parents" class="drawer-link"><span class="material-symbols-rounded" aria-hidden="true">family_restroom</span>Family / मराठी</a>
             <a href="strategic-playbook" class="btn btn-primary drawer-cta">
                 <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
                 Strategic Playbook
@@ -90,7 +92,7 @@
     <header class="navbar" id="navbar">
         <div class="container navbar-inner">
             <a href="#hero" class="nav-brand" aria-label="Chinmay Dhok — Home">
-                <img class="nav-brand-avatar" src="main_profile.jpg?v=2" alt="Chinmay Dhok" width="32" height="32">
+                <img class="nav-brand-avatar" src="main_profile.jpg?v=2" alt="" width="32" height="32">
                 <span class="nav-brand-text">Chinmay Dhok</span>
             </a>
 
@@ -140,17 +142,10 @@
         <section id="hero" class="hero">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="hero-eyebrow-plain">CLOUD · APPSEC · CODESEC · GRC · AGENTIC AI</p>
+                    <p class="hero-eyebrow-plain">ENTERPRISE SECURITY · CLOUD · APPS · CODE · GRC &amp; AI</p>
                     <h1 class="hero-title-clean">Chinmay Dhok</h1>
-                    <p class="hero-headline-clean">Senior Information Security Analyst architecting <span class="aaa-ring-text">Zero&#8209;Trust cloud, code &amp; agentic AI</span>.</p>
-                    <p class="hero-summary">6+ years evolving from multi-cloud enterprise IT into full-spectrum ownership across CloudSec, AppSec, CodeSec (org-wide repository audits), and GRC &amp; Privacy (ISO 27001 &amp; SOC 2 Type II) — shipping enforceable guardrails with Python, SQL, Terraform, and AI agents.</p>
-
-                    <div class="hero-pillars" aria-label="Jump to security pillar">
-                        <button type="button" class="pillar-badge" data-jump-pillar="cloud"><span class="pillar-dot dot-cloud" aria-hidden="true"></span>Cloud Sec</button>
-                        <button type="button" class="pillar-badge" data-jump-pillar="app"><span class="pillar-dot dot-app" aria-hidden="true"></span>AppSec</button>
-                        <button type="button" class="pillar-badge" data-jump-pillar="code"><span class="pillar-dot dot-code" aria-hidden="true"></span>CodeSec</button>
-                        <button type="button" class="pillar-badge" data-jump-pillar="grc"><span class="pillar-dot dot-grc" aria-hidden="true"></span>GRC &amp; Compliance</button>
-                    </div>
+                    <p class="hero-headline-clean">Senior Information Security Analyst securing <span class="aaa-ring-text">organizations end&#8209;to&#8209;end</span>.</p>
+                    <p class="hero-summary">6+ years protecting cloud infrastructure, products, code supply chains, corporate identity, and global compliance (ISO&nbsp;27001 &amp; SOC&nbsp;2) — automating guardrails without slowing teams down.</p>
 
                     <div class="hero-ctas">
                         <a href="#projects" class="btn btn-primary">Explore work</a>
@@ -177,35 +172,40 @@
                             </svg>
                             <span>GitHub</span>
                         </a>
-                    </div>
-
-                    <div class="hero-brand-strip" aria-label="Core platforms and tools">
-                        <span class="hero-brand-label">Stack</span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Google Cloud · PAM JIT, WIF, SCC, Cloud Run &amp; BigQuery" aria-label="Google Cloud: PAM JIT, WIF, SCC, Cloud Run and BigQuery"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M15.6 8.3a4.6 4.6 0 0 0-7.5 1.1L5.8 7.6a7.4 7.4 0 0 1 12.1-1.3l-2.3 2Z"/><path fill="#4285F4" d="M17.9 6.3A7.3 7.3 0 0 1 19 10c2 .5 3.4 2.3 3.4 4.4 0 2.5-2 4.6-4.6 4.6h-5.3v-2.8h5.3a1.8 1.8 0 0 0 .2-3.6l-1.2-.2-.2-1.2a4.6 4.6 0 0 0-1-2.9l2.3-2Z"/><path fill="#34A853" d="M6.8 19a5.2 5.2 0 0 1-1-10.3l2.3 1.8a2.4 2.4 0 0 0-.3 4.7V19H6.8Z"/><rect x="6.8" y="16.2" width="5.7" height="2.8" rx="0.6" fill="#FBBC05"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Microsoft Azure · Entra ID, VNets, NSGs &amp; Sentinel SIEM" aria-label="Microsoft Azure: Entra ID, VNets, NSGs and Sentinel SIEM"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M13.5 3 5.2 17.5H2l7.1-12.1L13.5 3Z"/><path fill="#0284C7" d="M14.3 4.8 9.2 17.5l4.9-.8-1.6 4.3H22L14.3 4.8Z"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="AWS · IAM, S3 security &amp; ACM TLS certificates" aria-label="AWS: IAM, S3 security and ACM TLS certificates"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity="0.88" d="M6.8 13.8h10.2a3.3 3.3 0 0 0 .4-6.58A4.6 4.6 0 0 0 8.2 6a3.8 3.8 0 0 0-1.4 7.8Z"/><path fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" d="M5.2 17.6c4.2 2.4 9.4 2.4 13.6 0"/><path fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16.6 17 2.5.4-.7 2.3"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Terraform IaC · PAM JIT, IAM &amp; network guardrails" aria-label="Terraform IaC: PAM JIT, IAM and network guardrails"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8B5CF6" d="M3 4.5 9.2 8v7L3 11.5v-7Z"/><path fill="#A78BFA" d="M9.9 8.4 16 12v7l-6.1-3.5v-7Z"/><path fill="#7C3AED" d="M16.7 8.4 22.8 5v7l-6.1 3.5v-7Z"/><path fill="#6D28D9" d="M9.9 16.3 16 19.8v3.7l-6.1-3.5v-3.7Z"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Tailscale · Zero-Trust mesh replacing legacy VPNs" aria-label="Tailscale: Zero-Trust mesh replacing legacy VPNs"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="#64748B"/><circle cx="12" cy="6" r="2.1" fill="#64748B"/><circle cx="18" cy="6" r="2.1" fill="#64748B"/><circle cx="6" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="12" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="6" cy="18" r="2.1" fill="#64748B"/><circle cx="12" cy="18" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="18" r="2.1" fill="#64748B"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="GitHub Actions · CI/CD gates, SCA &amp; branch rulesets" aria-label="GitHub Actions: CI/CD gates, SCA and branch rulesets"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#60A5FA" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Docker · Hardened containers &amp; runtime upgrades" aria-label="Docker: Hardened containers and runtime upgrades"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M3 12h3v3H3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM6.5 8.5h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM10 5h3v3h-3z"/><path fill="#0EA5E9" d="M22.2 11.4c-.6-.4-1.5-.6-2.3-.4-.2-.9-.8-1.7-1.6-2.2l-.3-.2-.2.3c-.4.7-.5 1.7-.3 2.5.2.5.5 1 .9 1.3H2c-.1 1.8.4 3.6 1.5 5 1.2 1.4 3 2.1 5.3 2.1 5.1 0 9.1-2.3 10.9-6.6.8.1 1.9 0 2.5-.8l.2-.3-.2-.7Z"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Python · Security automation, FastAPI &amp; AI agents" aria-label="Python: Security automation, FastAPI and AI agents"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3B82F6" d="M12 3c-4.5 0-4.2 1.9-4.2 1.9v2h4.3v.6H6.1S3 7.1 3 11.8c0 4.6 2.7 4.4 2.7 4.4h1.6v-2.1s-.1-2.7 2.6-2.7h4.4s2.5 0 2.5-2.4V5.1S17.2 3 12 3Zm-2.4 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/><path fill="#FBBF24" d="M12 21c4.5 0 4.2-1.9 4.2-1.9v-2h-4.3v-.6h6s3.1.4 3.1-4.3c0-4.6-2.7-4.4-2.7-4.4h-1.6v2.1s.1 2.7-2.6 2.7H9.7s-2.5 0-2.5 2.4v3.9S6.8 21 12 21Zm2.4-1.3a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Burp Suite · Web, API &amp; mobile AppSec VAPT" aria-label="Burp Suite: Web, API and mobile AppSec VAPT"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(251,146,60,0.20)" stroke="#FB923C" stroke-width="1.8" stroke-linejoin="round" d="M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z"/><path fill="#FDBA74" d="M13 6.8 9.2 12h3.4l-.6 5.2 3.8-5.2h-3.4l.6-5.2Z"/></svg></span>
-                        <span class="hero-brand-icon" tabindex="0" data-tip="Gemini AI · Threat triage, RAG &amp; agent workflows" aria-label="Gemini AI: Threat triage, RAG and agent workflows"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg></span>
+                        <a class="social-chip" href="https://g.dev/chinmaydhok" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="8 7 3 12 8 17"></polyline>
+                                <polyline points="16 7 21 12 16 17"></polyline>
+                                <line x1="13.5" y1="5.5" x2="10.5" y2="18.5"></line>
+                            </svg>
+                            <span>Google Dev</span>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Interactive Radar Security Architecture Console -->
+                <!-- Upgraded Organization Defense Matrix Console (Matches SecBot v4.0 Craft) -->
                 <div class="orbit-stage" id="orbit-stage">
-                    <div class="orbit-console spotlight" id="orbit-console">
-                        <div class="console-topbar">
-                            <span class="console-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                            <span class="console-title">defense-matrix.live</span>
-                            <span class="console-live"><span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span>4 Pillars</span>
+                    <div class="orbit-console orbit-console-v2 spotlight" id="orbit-console">
+                        <div class="aaa-spectrum-rule orbit-top-rule" aria-hidden="true"></div>
+                        <div class="console-topbar console-topbar-v2">
+                            <span class="console-brand-v2">
+                                <span class="console-shield-badge" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2.5 4.5 5.8v5.5c0 4.8 3.2 9.1 7.5 10.2 4.3-1.1 7.5-5.4 7.5-10.2V5.8L12 2.5Z" fill="color-mix(in srgb, var(--primary) 18%, transparent)" stroke="var(--primary)" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <path d="m8.8 12.1 2.2 2.2 4.4-4.6" stroke="var(--live-fg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="console-title-stack">
+                                    <span class="console-title-main">Org Defense Matrix</span>
+                                    <span class="console-title-sub">defense-matrix.live</span>
+                                </span>
+                            </span>
+                            <span class="console-live console-live-v2"><span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span>5 Layers · Live</span>
                         </div>
 
-                        <div class="orbit-viewport">
+                        <div class="orbit-viewport orbit-viewport-v2">
                             <div class="radar-sweep" aria-hidden="true"></div>
-                            <svg class="orbit-svg" viewBox="0 0 460 360" role="group" aria-label="Interactive Security Architecture Radar covering Cloud Security, AppSec, CodeSec, GRC, and AI SecOps">
+                            <svg class="orbit-svg" viewBox="0 0 460 330" role="group" aria-label="Interactive Organization Defense Matrix covering Cloud and Infra, App and Product, Code and CI/CD, GRC and Trust, and AI and Identity">
                                 <defs>
                                     <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#60a5fa"/>
@@ -213,118 +213,134 @@
                                         <stop offset="70%" stop-color="#a78bfa"/>
                                         <stop offset="100%" stop-color="#f472b6"/>
                                     </linearGradient>
+                                    <linearGradient id="coreShellGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="var(--dm-core-top)"/>
+                                        <stop offset="100%" stop-color="var(--dm-core-bot)"/>
+                                    </linearGradient>
+                                    <radialGradient id="coreGlowGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="rgba(66,133,244,0.34)"/>
+                                        <stop offset="100%" stop-color="rgba(66,133,244,0)"/>
+                                    </radialGradient>
                                 </defs>
 
-                                <circle class="orbit-ring orbit-ring-outer" cx="230" cy="180" r="134"></circle>
-                                <circle class="orbit-ring orbit-ring-dashed" cx="230" cy="180" r="100"></circle>
-                                <circle class="orbit-ring-arc" cx="230" cy="180" r="68"></circle>
+                                <circle cx="230" cy="165" r="90" fill="url(#coreGlowGrad)"></circle>
+                                <circle class="orbit-ring orbit-ring-outer" cx="230" cy="165" r="126"></circle>
+                                <circle class="orbit-ring orbit-ring-dashed" cx="230" cy="165" r="94" style="transform-origin:230px 165px"></circle>
+                                <circle class="orbit-ring-arc" cx="230" cy="165" r="64" style="transform-origin:230px 165px"></circle>
 
-                                <line class="orbit-spoke is-active" data-spoke="cloud" x1="230" y1="180" x2="230" y2="46"></line>
-                                <line class="orbit-spoke" data-spoke="appsec" x1="230" y1="180" x2="360" y2="140"></line>
-                                <line class="orbit-spoke" data-spoke="codesec" x1="230" y1="180" x2="310" y2="294"></line>
-                                <line class="orbit-spoke" data-spoke="grc" x1="230" y1="180" x2="150" y2="294"></line>
-                                <line class="orbit-spoke" data-spoke="aisec" x1="230" y1="180" x2="100" y2="140"></line>
+                                <line class="orbit-spoke is-active" data-spoke="cloud" x1="230" y1="165" x2="230" y2="39"></line>
+                                <line class="orbit-spoke" data-spoke="appsec" x1="230" y1="165" x2="362" y2="126"></line>
+                                <line class="orbit-spoke" data-spoke="codesec" x1="230" y1="165" x2="312" y2="272"></line>
+                                <line class="orbit-spoke" data-spoke="grc" x1="230" y1="165" x2="148" y2="272"></line>
+                                <line class="orbit-spoke" data-spoke="aisec" x1="230" y1="165" x2="98" y2="126"></line>
 
-                                <circle class="orbit-core-halo" cx="230" cy="180" r="56"></circle>
-                                <circle class="orbit-core" cx="230" cy="180" r="45"></circle>
-                                <g transform="translate(221, 148)" aria-hidden="true">
-                                    <path d="M9 1 2 4v5.2c0 4.3 2.9 8.2 7 9.4 4.1-1.2 7-5.1 7-9.4V4L9 1Z" fill="rgba(138,180,248,0.16)" stroke="#8ab4f8" stroke-width="1.4"/>
-                                    <path d="m6.2 9.4 2 2 4-4" fill="none" stroke="#81c995" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Subtle telemetry signal packets gliding from perimeter to core -->
+                                <circle class="orbit-packet is-active" data-packet="cloud" cx="230" cy="39" r="3.4" fill="#60a5fa">
+                                    <animateMotion dur="2.6s" repeatCount="indefinite" path="M0,0 L0,126"/>
+                                </circle>
+                                <circle class="orbit-packet" data-packet="appsec" cx="362" cy="126" r="3.2" fill="#f28b82">
+                                    <animateMotion dur="2.9s" repeatCount="indefinite" path="M0,0 L-132,39"/>
+                                </circle>
+                                <circle class="orbit-packet" data-packet="codesec" cx="312" cy="272" r="3.2" fill="#81c995">
+                                    <animateMotion dur="3.1s" repeatCount="indefinite" path="M0,0 L-82,-107"/>
+                                </circle>
+                                <circle class="orbit-packet" data-packet="grc" cx="148" cy="272" r="3.2" fill="#fdd663">
+                                    <animateMotion dur="3.0s" repeatCount="indefinite" path="M0,0 L82,-107"/>
+                                </circle>
+                                <circle class="orbit-packet" data-packet="aisec" cx="98" cy="126" r="3.2" fill="#c58af9">
+                                    <animateMotion dur="2.8s" repeatCount="indefinite" path="M0,0 L132,39"/>
+                                </circle>
+
+                                <!-- Central 3D-shaded Org Core Hub -->
+                                <circle class="orbit-pulse-wave" cx="230" cy="165" r="46"></circle>
+                                <circle class="orbit-core-halo" cx="230" cy="165" r="54" style="transform-origin:230px 165px"></circle>
+                                <circle class="orbit-core orbit-core-v2" cx="230" cy="165" r="45"></circle>
+                                <path d="M206 138 Q230 124 254 138" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>
+                                <g transform="translate(221, 134)" aria-hidden="true">
+                                    <path d="M9 1 2 4v5.2c0 4.3 2.9 8.2 7 9.4 4.1-1.2 7-5.1 7-9.4V4L9 1Z" fill="rgba(138,180,248,0.18)" stroke="#8ab4f8" stroke-width="1.45"/>
+                                    <path d="m6.2 9.4 2 2 4-4" fill="none" stroke="#81c995" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
                                 </g>
-                                <text class="orbit-core-label" x="230" y="183">SecOps</text>
-                                <text class="orbit-core-sub" x="230" y="198">FULL STACK</text>
+                                <text class="orbit-core-label" x="230" y="169">ORG CORE</text>
+                                <text class="orbit-core-sub" x="230" y="183">360° DEFENSE</text>
 
-                                <!-- Cloud Sec Node (Cloud + Lock SVG) -->
-                                <g class="orbit-node is-active" data-node="cloud" role="button" tabindex="0" aria-pressed="true" aria-label="Cloud Security domain">
-                                    <rect class="orbit-node-pill" x="166" y="27" width="128" height="38" rx="19"></rect>
-                                    <circle class="orbit-node-well well-cloud" cx="186" cy="46" r="12.5"></circle>
-                                    <g transform="translate(178, 38)" aria-hidden="true">
-                                        <path d="M12.5 11.5H4.2a2.7 2.7 0 0 1-.4-5.4A3.8 3.8 0 0 1 11.1 5a3.3 3.3 0 0 1 1.4 6.5Z" fill="#8ab4f8" fill-opacity="0.92"/>
+                                <!-- Cloud & Infra Node -->
+                                <g class="orbit-node is-active" data-node="cloud" role="button" tabindex="0" aria-pressed="true" aria-label="Cloud and Infrastructure security layer">
+                                    <rect class="orbit-node-pill" x="158" y="20" width="144" height="38" rx="19"></rect>
+                                    <circle class="orbit-node-well well-cloud" cx="179" cy="39" r="12.5"></circle>
+                                    <g transform="translate(171, 31)" aria-hidden="true">
+                                        <path d="M12.5 11.5H4.2a2.7 2.7 0 0 1-.4-5.4A3.8 3.8 0 0 1 11.1 5a3.3 3.3 0 0 1 1.4 6.5Z" fill="#8ab4f8" fill-opacity="0.95"/>
                                         <path d="m6.4 8.5 1.2 1.2 2.4-2.5" fill="none" stroke="#0a0b0d" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
                                     </g>
-                                    <text class="orbit-node-text" x="206" y="50">Cloud Sec</text>
+                                    <text class="orbit-node-text" x="199" y="43">Cloud &amp; Infra</text>
                                 </g>
 
-                                <!-- AppSec Node (OWASP Shield + Bug SVG) -->
-                                <g class="orbit-node" data-node="appsec" role="button" tabindex="0" aria-pressed="false" aria-label="Application Security domain">
-                                    <rect class="orbit-node-pill" x="302" y="121" width="118" height="38" rx="19"></rect>
-                                    <circle class="orbit-node-well well-app" cx="322" cy="140" r="12.5"></circle>
-                                    <g transform="translate(314, 132)" aria-hidden="true">
+                                <!-- App & Product Node -->
+                                <g class="orbit-node" data-node="appsec" role="button" tabindex="0" aria-pressed="false" aria-label="Application and Product security layer">
+                                    <rect class="orbit-node-pill" x="292" y="107" width="140" height="38" rx="19"></rect>
+                                    <circle class="orbit-node-well well-app" cx="313" cy="126" r="12.5"></circle>
+                                    <g transform="translate(305, 118)" aria-hidden="true">
                                         <path d="M8 1.5 2.5 3.8v4.1c0 3.4 2.3 6.5 5.5 7.4 3.2-.9 5.5-4 5.5-7.4V3.8L8 1.5Z" fill="none" stroke="#f28b82" stroke-width="1.45"/>
                                         <circle cx="8" cy="8.2" r="2.2" fill="#f28b82"/>
-                                        <path d="M4.8 7.1h1.3M9.9 7.1h1.3M4.8 9.6h1.3M9.9 9.6h1.3" stroke="#f28b82" stroke-width="1.15" stroke-linecap="round"/>
                                     </g>
-                                    <text class="orbit-node-text" x="342" y="144">AppSec</text>
+                                    <text class="orbit-node-text" x="333" y="130">App &amp; Product</text>
                                 </g>
 
-                                <!-- CodeSec Node (Code Brackets + Check SVG) -->
-                                <g class="orbit-node" data-node="codesec" role="button" tabindex="0" aria-pressed="false" aria-label="Code Security domain">
-                                    <rect class="orbit-node-pill" x="250" y="275" width="122" height="38" rx="19"></rect>
-                                    <circle class="orbit-node-well well-code" cx="270" cy="294" r="12.5"></circle>
-                                    <g transform="translate(262, 286)" aria-hidden="true">
+                                <!-- Code & CI/CD Node -->
+                                <g class="orbit-node" data-node="codesec" role="button" tabindex="0" aria-pressed="false" aria-label="Code and CI/CD security layer">
+                                    <rect class="orbit-node-pill" x="242" y="253" width="140" height="38" rx="19"></rect>
+                                    <circle class="orbit-node-well well-code" cx="263" cy="272" r="12.5"></circle>
+                                    <g transform="translate(255, 264)" aria-hidden="true">
                                         <path d="M5.4 4.5 2 8l3.4 3.5M10.6 4.5 14 8l-3.4 3.5M9.1 3.2 6.9 12.8" fill="none" stroke="#81c995" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </g>
-                                    <text class="orbit-node-text" x="290" y="298">CodeSec</text>
+                                    <text class="orbit-node-text" x="283" y="276">Code &amp; CI/CD</text>
                                 </g>
 
-                                <!-- GRC Node (Verified Audit Seal SVG) -->
-                                <g class="orbit-node" data-node="grc" role="button" tabindex="0" aria-pressed="false" aria-label="GRC and Compliance domain">
-                                    <rect class="orbit-node-pill" x="92" y="275" width="110" height="38" rx="19"></rect>
-                                    <circle class="orbit-node-well well-grc" cx="112" cy="294" r="12.5"></circle>
-                                    <g transform="translate(104, 286)" aria-hidden="true">
+                                <!-- GRC & Trust Node -->
+                                <g class="orbit-node" data-node="grc" role="button" tabindex="0" aria-pressed="false" aria-label="GRC and Trust layer">
+                                    <rect class="orbit-node-pill" x="80" y="253" width="136" height="38" rx="19"></rect>
+                                    <circle class="orbit-node-well well-grc" cx="101" cy="272" r="12.5"></circle>
+                                    <g transform="translate(93, 264)" aria-hidden="true">
                                         <path d="M8 1.5 2.5 3.8v4.1c0 3.4 2.3 6.5 5.5 7.4 3.2-.9 5.5-4 5.5-7.4V3.8L8 1.5Z" fill="#fdd663" fill-opacity="0.18" stroke="#fdd663" stroke-width="1.4"/>
                                         <path d="m5.6 8.2 1.7 1.7 3.3-3.4" fill="none" stroke="#fdd663" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </g>
-                                    <text class="orbit-node-text" x="132" y="298">GRC</text>
+                                    <text class="orbit-node-text" x="121" y="276">GRC &amp; Trust</text>
                                 </g>
 
-                                <!-- AI SecOps Node (Gemini Sparkle SVG) -->
-                                <g class="orbit-node" data-node="aisec" role="button" tabindex="0" aria-pressed="false" aria-label="AI SecOps domain">
-                                    <rect class="orbit-node-pill" x="34" y="121" width="128" height="38" rx="19"></rect>
-                                    <circle class="orbit-node-well well-ai" cx="54" cy="140" r="12.5"></circle>
-                                    <g transform="translate(46, 132)" aria-hidden="true">
+                                <!-- AI & Identity Node -->
+                                <g class="orbit-node" data-node="aisec" role="button" tabindex="0" aria-pressed="false" aria-label="AI and Identity governance layer">
+                                    <rect class="orbit-node-pill" x="28" y="107" width="140" height="38" rx="19"></rect>
+                                    <circle class="orbit-node-well well-ai" cx="49" cy="126" r="12.5"></circle>
+                                    <g transform="translate(41, 118)" aria-hidden="true">
                                         <path d="M8 1.2c.5 3.7 3.1 6.3 6.8 6.8-3.7.5-6.3 3.1-6.8 6.8-.5-3.7-3.1-6.3-6.8-6.8 3.7-.5 6.3-3.1 6.8-6.8Z" fill="#c58af9"/>
                                     </g>
-                                    <text class="orbit-node-text" x="74" y="144">AI SecOps</text>
+                                    <text class="orbit-node-text" x="69" y="130">AI &amp; Identity</text>
                                 </g>
                             </svg>
                         </div>
 
-                        <div class="orbit-pills" aria-label="Select security domain">
-                            <button class="orbit-pill-btn is-active" type="button" data-orbit-btn="cloud" aria-pressed="true">
-                                <svg class="orbit-pill-svg" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 11.5H4.2a2.7 2.7 0 0 1-.4-5.4A3.8 3.8 0 0 1 11.1 5a3.3 3.3 0 0 1 1.4 6.5Z" fill="#8ab4f8"/></svg>
-                                <span>Cloud</span>
-                            </button>
-                            <button class="orbit-pill-btn" type="button" data-orbit-btn="appsec" aria-pressed="false">
-                                <svg class="orbit-pill-svg" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.8v4.1c0 3.4 2.3 6.5 5.5 7.4 3.2-.9 5.5-4 5.5-7.4V3.8L8 1.5Z" fill="none" stroke="#f28b82" stroke-width="1.5"/><circle cx="8" cy="8.2" r="2.1" fill="#f28b82"/></svg>
-                                <span>AppSec</span>
-                            </button>
-                            <button class="orbit-pill-btn" type="button" data-orbit-btn="codesec" aria-pressed="false">
-                                <svg class="orbit-pill-svg" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 4.5 2 8l3.4 3.5M10.6 4.5 14 8l-3.4 3.5M9.1 3.2 6.9 12.8" fill="none" stroke="#81c995" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                <span>CodeSec</span>
-                            </button>
-                            <button class="orbit-pill-btn" type="button" data-orbit-btn="grc" aria-pressed="false">
-                                <svg class="orbit-pill-svg" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.8v4.1c0 3.4 2.3 6.5 5.5 7.4 3.2-.9 5.5-4 5.5-7.4V3.8L8 1.5Z" fill="none" stroke="#fdd663" stroke-width="1.4"/><path d="m5.6 8.2 1.7 1.7 3.3-3.4" fill="none" stroke="#fdd663" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                <span>GRC</span>
-                            </button>
-                            <button class="orbit-pill-btn" type="button" data-orbit-btn="aisec" aria-pressed="false">
-                                <svg class="orbit-pill-svg" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2c.5 3.7 3.1 6.3 6.8 6.8-3.7.5-6.3 3.1-6.8 6.8-.5-3.7-3.1-6.3-6.8-6.8 3.7-.5 6.3-3.1 6.8-6.8Z" fill="#c58af9"/></svg>
-                                <span>AI</span>
-                            </button>
+                        <div class="orbit-pills" aria-label="Select organization defense layer">
+                            <button class="orbit-pill-btn is-active" type="button" data-orbit-btn="cloud" aria-pressed="true">Cloud</button>
+                            <button class="orbit-pill-btn" type="button" data-orbit-btn="appsec" aria-pressed="false">AppSec</button>
+                            <button class="orbit-pill-btn" type="button" data-orbit-btn="codesec" aria-pressed="false">CodeSec</button>
+                            <button class="orbit-pill-btn" type="button" data-orbit-btn="grc" aria-pressed="false">GRC</button>
+                            <button class="orbit-pill-btn" type="button" data-orbit-btn="aisec" aria-pressed="false">AI &amp; ID</button>
                         </div>
 
-                        <div class="orbit-readout" id="orbit-readout" aria-live="polite">
+                        <div class="orbit-readout orbit-readout-v2" id="orbit-readout" aria-live="polite">
                             <div class="orbit-readout-head">
                                 <span class="orbit-readout-title-wrap">
                                     <span class="orbit-readout-badge" id="orbit-readout-badge" aria-hidden="true">
                                         <svg width="16" height="16" viewBox="0 0 16 16"><path d="M12.5 11.5H4.2a2.7 2.7 0 0 1-.4-5.4A3.8 3.8 0 0 1 11.1 5a3.3 3.3 0 0 1 1.4 6.5Z" fill="#8ab4f8"/></svg>
                                     </span>
-                                    <span class="orbit-readout-title" id="orbit-readout-title">Cloud Security</span>
+                                    <span class="orbit-readout-title" id="orbit-readout-title">Cloud &amp; Infrastructure</span>
                                 </span>
-                                <span class="orbit-readout-tag" id="orbit-readout-tag">GCP · Azure · AWS</span>
+                                <span class="orbit-readout-head-right">
+                                    <span class="orbit-readout-tag" id="orbit-readout-tag">GCP · Azure · AWS</span>
+                                    <button type="button" class="orbit-inspect-btn" id="orbit-inspect-btn" data-target-pillar="cloud">Inspect →</button>
+                                </span>
                             </div>
                             <p class="orbit-readout-desc" id="orbit-readout-desc">
-                                Zero-Trust IAM &amp; GCP PAM as Terraform code, WIF OIDC, UBLA/PAP bucket hardening, Tailscale mesh, and simulated SCC attack-path reduction.
+                                Short-lived Terraform IAM, OIDC keyless auth, locked storage &amp; Zero-Trust mesh.
                             </p>
                             <div class="orbit-readout-chips" id="orbit-readout-chips">
                                 <span class="orbit-chip"><svg class="brand-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8B5CF6" d="M3 4.5 9.2 8v7L3 11.5v-7Z"/><path fill="#A78BFA" d="M9.9 8.4 16 12v7l-6.1-3.5v-7Z"/><path fill="#7C3AED" d="M16.7 8.4 22.8 5v7l-6.1 3.5v-7Z"/><path fill="#6D28D9" d="M9.9 16.3 16 19.8v3.7l-6.1-3.5v-3.7Z"/></svg><span>Terraform IaC</span></span>
@@ -366,8 +382,8 @@
                             <span class="aaa-ledger-ico" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">workspace_premium</span></span>
                             <span class="aaa-ledger-kicker">Credentials</span>
                         </div>
-                        <strong class="aaa-ledger-stat">22 + 8 Certs</strong>
-                        <span class="aaa-ledger-sub">Google Skills (Diamond) + 8&nbsp;Microsoft</span>
+                        <strong class="aaa-ledger-stat">31 Certs</strong>
+                        <span class="aaa-ledger-sub">Google (Diamond), ISC2 &amp; 8&nbsp;Microsoft</span>
                         <span class="aaa-ledger-link">Verify profile <span aria-hidden="true">↗</span></span>
                     </a>
                     <a href="#projects" class="aaa-ledger-cell reveal" style="--cell-accent: var(--c-ai)">
@@ -384,86 +400,21 @@
         </section>
 
         <!-- ==============================================================
-             INFINITE SECURITY STACK MARQUEE
-             ============================================================== -->
-        <div class="marquee-section" aria-label="Security technologies and compliance frameworks">
-            <div class="marquee-track-wrap">
-                <div class="marquee-track">
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FBBF24" stroke-width="1.8"/><path fill="none" stroke="#FBBF24" stroke-width="1.6" d="M8.5 12.2 11 14.7l4.8-5.2"/></svg>ISO 27001:2022</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34D399" d="M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z"/><path fill="none" stroke="#062018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12.2 2.2 2.3 4.4-4.7"/></svg>SOC 2 Type II</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M15.6 8.3a4.6 4.6 0 0 0-7.5 1.1L5.8 7.6a7.4 7.4 0 0 1 12.1-1.3l-2.3 2Z"/><path fill="#4285F4" d="M17.9 6.3A7.3 7.3 0 0 1 19 10c2 .5 3.4 2.3 3.4 4.4 0 2.5-2 4.6-4.6 4.6h-5.3v-2.8h5.3a1.8 1.8 0 0 0 .2-3.6l-1.2-.2-.2-1.2a4.6 4.6 0 0 0-1-2.9l2.3-2Z"/><path fill="#34A853" d="M6.8 19a5.2 5.2 0 0 1-1-10.3l2.3 1.8a2.4 2.4 0 0 0-.3 4.7V19H6.8Z"/><rect x="6.8" y="16.2" width="5.7" height="2.8" rx="0.6" fill="#FBBC05"/></svg>GCP PAM &amp; SCC</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M13.5 3 5.2 17.5H2l7.1-12.1L13.5 3Z"/><path fill="#0284C7" d="M14.3 4.8 9.2 17.5l4.9-.8-1.6 4.3H22L14.3 4.8Z"/></svg>Azure &amp; Entra ID</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity="0.88" d="M6.8 13.8h10.2a3.3 3.3 0 0 0 .4-6.58A4.6 4.6 0 0 0 8.2 6a3.8 3.8 0 0 0-1.4 7.8Z"/><path fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" d="M5.2 17.6c4.2 2.4 9.4 2.4 13.6 0"/><path fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16.6 17 2.5.4-.7 2.3"/></svg>AWS Hybrid</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8B5CF6" d="M3 4.5 9.2 8v7L3 11.5v-7Z"/><path fill="#A78BFA" d="M9.9 8.4 16 12v7l-6.1-3.5v-7Z"/><path fill="#7C3AED" d="M16.7 8.4 22.8 5v7l-6.1 3.5v-7Z"/><path fill="#6D28D9" d="M9.9 16.3 16 19.8v3.7l-6.1-3.5v-3.7Z"/></svg>Terraform IaC</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="#64748B"/><circle cx="12" cy="6" r="2.1" fill="#64748B"/><circle cx="18" cy="6" r="2.1" fill="#64748B"/><circle cx="6" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="12" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="6" cy="18" r="2.1" fill="#64748B"/><circle cx="12" cy="18" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="18" r="2.1" fill="#64748B"/></svg>Tailscale Zero-Trust</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(242,139,130,0.20)" stroke="#f28b82" stroke-width="1.8" d="M12 2.5 4.5 5.8v5.5c0 4.8 3.2 9.1 7.5 10.2 4.3-1.1 7.5-5.4 7.5-10.2V5.8L12 2.5Z"/><circle cx="12" cy="11.5" r="2.4" fill="#f28b82"/></svg>OWASP &amp; VAPT</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(251,146,60,0.20)" stroke="#FB923C" stroke-width="1.8" stroke-linejoin="round" d="M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z"/><path fill="#FDBA74" d="M13 6.8 9.2 12h3.4l-.6 5.2 3.8-5.2h-3.4l.6-5.2Z"/></svg>Burp Suite</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#60A5FA" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Org-Wide Repo Audits</span>
-                    <span class="marquee-item"><span class="material-symbols-rounded brand-svg" style="font-size:16px;color:#60A5FA" aria-hidden="true">workspace_premium</span>Google Cloud + 8 MS Certs</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M3 12h3v3H3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM6.5 8.5h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM10 5h3v3h-3z"/><path fill="#0EA5E9" d="M22.2 11.4c-.6-.4-1.5-.6-2.3-.4-.2-.9-.8-1.7-1.6-2.2l-.3-.2-.2.3c-.4.7-.5 1.7-.3 2.5.2.5.5 1 .9 1.3H2c-.1 1.8.4 3.6 1.5 5 1.2 1.4 3 2.1 5.3 2.1 5.1 0 9.1-2.3 10.9-6.6.8.1 1.9 0 2.5-.8l.2-.3-.2-.7Z"/></svg>Docker &amp; FastAPI</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3B82F6" d="M12 3c-4.5 0-4.2 1.9-4.2 1.9v2h4.3v.6H6.1S3 7.1 3 11.8c0 4.6 2.7 4.4 2.7 4.4h1.6v-2.1s-.1-2.7 2.6-2.7h4.4s2.5 0 2.5-2.4V5.1S17.2 3 12 3Zm-2.4 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/><path fill="#FBBF24" d="M12 21c4.5 0 4.2-1.9 4.2-1.9v-2h-4.3v-.6h6s3.1.4 3.1-4.3c0-4.6-2.7-4.4-2.7-4.4h-1.6v2.1s.1 2.7-2.6 2.7H9.7s-2.5 0-2.5 2.4v3.9S6.8 21 12 21Zm2.4-1.3a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>Python &amp; PySpark</span>
-                    <span class="marquee-item"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg>Gemini &amp; Claude RAG</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FBBF24" stroke-width="1.8"/><path fill="none" stroke="#FBBF24" stroke-width="1.6" d="M8.5 12.2 11 14.7l4.8-5.2"/></svg>ISO 27001:2022</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34D399" d="M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z"/><path fill="none" stroke="#062018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12.2 2.2 2.3 4.4-4.7"/></svg>SOC 2 Type II</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M15.6 8.3a4.6 4.6 0 0 0-7.5 1.1L5.8 7.6a7.4 7.4 0 0 1 12.1-1.3l-2.3 2Z"/><path fill="#4285F4" d="M17.9 6.3A7.3 7.3 0 0 1 19 10c2 .5 3.4 2.3 3.4 4.4 0 2.5-2 4.6-4.6 4.6h-5.3v-2.8h5.3a1.8 1.8 0 0 0 .2-3.6l-1.2-.2-.2-1.2a4.6 4.6 0 0 0-1-2.9l2.3-2Z"/><path fill="#34A853" d="M6.8 19a5.2 5.2 0 0 1-1-10.3l2.3 1.8a2.4 2.4 0 0 0-.3 4.7V19H6.8Z"/><rect x="6.8" y="16.2" width="5.7" height="2.8" rx="0.6" fill="#FBBC05"/></svg>GCP PAM &amp; SCC</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M13.5 3 5.2 17.5H2l7.1-12.1L13.5 3Z"/><path fill="#0284C7" d="M14.3 4.8 9.2 17.5l4.9-.8-1.6 4.3H22L14.3 4.8Z"/></svg>Azure &amp; Entra ID</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity="0.88" d="M6.8 13.8h10.2a3.3 3.3 0 0 0 .4-6.58A4.6 4.6 0 0 0 8.2 6a3.8 3.8 0 0 0-1.4 7.8Z"/><path fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" d="M5.2 17.6c4.2 2.4 9.4 2.4 13.6 0"/><path fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16.6 17 2.5.4-.7 2.3"/></svg>AWS Hybrid</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8B5CF6" d="M3 4.5 9.2 8v7L3 11.5v-7Z"/><path fill="#A78BFA" d="M9.9 8.4 16 12v7l-6.1-3.5v-7Z"/><path fill="#7C3AED" d="M16.7 8.4 22.8 5v7l-6.1 3.5v-7Z"/><path fill="#6D28D9" d="M9.9 16.3 16 19.8v3.7l-6.1-3.5v-3.7Z"/></svg>Terraform IaC</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="#64748B"/><circle cx="12" cy="6" r="2.1" fill="#64748B"/><circle cx="18" cy="6" r="2.1" fill="#64748B"/><circle cx="6" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="12" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="6" cy="18" r="2.1" fill="#64748B"/><circle cx="12" cy="18" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="18" r="2.1" fill="#64748B"/></svg>Tailscale Zero-Trust</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(242,139,130,0.20)" stroke="#f28b82" stroke-width="1.8" d="M12 2.5 4.5 5.8v5.5c0 4.8 3.2 9.1 7.5 10.2 4.3-1.1 7.5-5.4 7.5-10.2V5.8L12 2.5Z"/><circle cx="12" cy="11.5" r="2.4" fill="#f28b82"/></svg>OWASP &amp; VAPT</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(251,146,60,0.20)" stroke="#FB923C" stroke-width="1.8" stroke-linejoin="round" d="M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z"/><path fill="#FDBA74" d="M13 6.8 9.2 12h3.4l-.6 5.2 3.8-5.2h-3.4l.6-5.2Z"/></svg>Burp Suite</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#60A5FA" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>Org-Wide Repo Audits</span>
-                    <span class="marquee-item" aria-hidden="true"><span class="material-symbols-rounded brand-svg" style="font-size:16px;color:#60A5FA" aria-hidden="true">workspace_premium</span>Google Cloud + 8 MS Certs</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M3 12h3v3H3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM6.5 8.5h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM10 5h3v3h-3z"/><path fill="#0EA5E9" d="M22.2 11.4c-.6-.4-1.5-.6-2.3-.4-.2-.9-.8-1.7-1.6-2.2l-.3-.2-.2.3c-.4.7-.5 1.7-.3 2.5.2.5.5 1 .9 1.3H2c-.1 1.8.4 3.6 1.5 5 1.2 1.4 3 2.1 5.3 2.1 5.1 0 9.1-2.3 10.9-6.6.8.1 1.9 0 2.5-.8l.2-.3-.2-.7Z"/></svg>Docker &amp; FastAPI</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3B82F6" d="M12 3c-4.5 0-4.2 1.9-4.2 1.9v2h4.3v.6H6.1S3 7.1 3 11.8c0 4.6 2.7 4.4 2.7 4.4h1.6v-2.1s-.1-2.7 2.6-2.7h4.4s2.5 0 2.5-2.4V5.1S17.2 3 12 3Zm-2.4 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/><path fill="#FBBF24" d="M12 21c4.5 0 4.2-1.9 4.2-1.9v-2h-4.3v-.6h6s3.1.4 3.1-4.3c0-4.6-2.7-4.4-2.7-4.4h-1.6v2.1s.1 2.7-2.6 2.7H9.7s-2.5 0-2.5 2.4v3.9S6.8 21 12 21Zm2.4-1.3a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>Python &amp; PySpark</span>
-                    <span class="marquee-item" aria-hidden="true"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs><path fill="url(#gemG)" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg>Gemini &amp; Claude RAG</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==============================================================
              ASYMMETRIC BENTO IMPACT MATRIX
              ============================================================== -->
         <section id="impact" class="section">
             <div class="container">
-                <header class="section-header reveal">
-                    <p class="section-kicker">Measured Impact</p>
-                    <h2 class="section-title">Proof over <span class="aaa-ring-text">buzzwords</span></h2>
+                <header class="section-header section-header-row reveal">
+                    <div class="section-head-left">
+                        <p class="section-kicker">Measured Impact</p>
+                        <h2 class="section-title">Proof over <span class="aaa-ring-text">buzzwords</span></h2>
+                    </div>
                     <p class="section-desc">
-                        Practical outcomes across production cloud hardening, code supply chain audits, enterprise migrations, and compliance delivery.
+                        Production cloud hardening, supply chain audits, enterprise migrations, and clean compliance delivery.
                     </p>
                 </header>
 
                 <div class="impact-shell reveal">
-                    <div class="bento-grid">
-                        <article class="bento-card spotlight">
-                            <p class="bento-label"><span class="impact-dot dot-cloud" aria-hidden="true"></span>Experience</p>
-                            <p class="bento-value"><span data-count-to="6">6</span>+ yrs</p>
-                            <p class="bento-sub">Enterprise hybrid systems to full-spectrum 4-pillar security.</p>
-                        </article>
-
-                        <article class="bento-card spotlight">
-                            <p class="bento-label"><span class="impact-dot dot-code" aria-hidden="true"></span>CodeSec &amp; SCA</p>
-                            <p class="bento-value">Org-Wide</p>
-                            <p class="bento-sub">Continuous CVE, IOC, EOL runtime &amp; branch ruleset audits.</p>
-                        </article>
-
-                        <article class="bento-card spotlight">
-                            <p class="bento-label"><span class="impact-dot dot-grc" aria-hidden="true"></span>DevOps &amp; Cloud</p>
-                            <p class="bento-value">CI/CD</p>
-                            <p class="bento-sub">Hundreds of projects moved from GitLab to Azure DevOps.</p>
-                        </article>
-
-                        <article class="bento-card spotlight">
-                            <p class="bento-label"><span class="impact-dot dot-ai" aria-hidden="true"></span>Open Academy</p>
-                            <p class="bento-value"><span data-count-to="113">113</span> hrs</p>
-                            <p class="bento-sub">
-                                Free 12-week lab track ·
-                                <a class="impact-inline-link" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Launch →</a>
-                            </p>
-                        </article>
-                    </div>
-
                     <article class="scorecard-strip spotlight">
                         <p class="bento-label scorecard-strip-label">Audit &amp; Posture Scorecard</p>
                         <div class="scorecard-list">
@@ -497,6 +448,16 @@
                             </div>
                         </div>
                     </article>
+
+                    <details class="clean-expander">
+                        <summary>View detailed audit, repo &amp; migration scope</summary>
+                        <ul class="clean-expander-list">
+                            <li><strong>Org-wide repo audits:</strong> Continuous CVE, IOC, EOL runtime, MCP exposure &amp; branch ruleset checks across hundreds of repositories (0 active IOCs).</li>
+                            <li><strong>CI/CD migrations:</strong> Moved hundreds of projects from GitLab to Azure DevOps, improving delivery reliability and cutting spend.</li>
+                            <li><strong>Enterprise workspace &amp; identity:</strong> Organization-wide Google Workspace Enterprise migration &amp; Entra ID Global Admin governance.</li>
+                            <li><strong>Resilience &amp; DR:</strong> Led live Cloud SQL &amp; BigQuery disaster-recovery drills and RAG-automated enterprise security RFPs.</li>
+                        </ul>
+                    </details>
                 </div>
             </div>
         </section>
@@ -506,16 +467,13 @@
              ============================================================== -->
         <section id="capabilities" class="section aaa-band-alt">
             <div class="container">
-                <header class="section-header reveal">
-                    <p class="section-kicker">4-Pillar Security Architecture</p>
-                    <h2 class="section-title">Cloud, App, Code &amp; <span class="aaa-ring-text">GRC</span></h2>
-                    <p class="section-desc">
-                        Switch between pillars to inspect real deliverables, tooling, and control blueprints from production environments.
-                    </p>
-                </header>
-
                 <div class="tabs-wrapper reveal">
-                    <div class="tablist" role="tablist" aria-label="Four security pillars">
+                    <header class="section-header section-header-row section-header-tabs">
+                        <div class="section-head-left">
+                            <p class="section-kicker">4-Pillar Security Architecture</p>
+                            <h2 class="section-title">Cloud, App, Code &amp; <span class="aaa-ring-text">GRC</span></h2>
+                        </div>
+                        <div class="tablist" role="tablist" aria-label="Four security pillars">
                         <span class="tab-slider" id="tab-slider" aria-hidden="true"></span>
                         <button class="tab-btn" id="tab-cloud" role="tab" type="button" aria-selected="true" aria-controls="panel-cloud" tabindex="0">
                             <span class="material-symbols-rounded" aria-hidden="true">cloud</span>
@@ -534,16 +492,17 @@
                             GRC &amp; Compliance
                         </button>
                     </div>
+                    </header>
 
                     <!-- Cloud Security -->
                     <div class="tabpanel spotlight" id="panel-cloud" role="tabpanel" aria-labelledby="tab-cloud" style="--pillar-accent: var(--c-cloud);">
-                        <div class="cap-grid">
+                        <div class="cap-grid cap-grid-clean">
                             <div>
-                                <p class="cap-lead">Multi-cloud infrastructure locked down with Zero-Trust identity boundaries, Terraform IaC, and zero legacy VPN sprawl.</p>
+                                <p class="cap-lead">Multi-cloud infrastructure locked down with Zero-Trust identity, Terraform IaC, and zero legacy VPN sprawl.</p>
                                 <ul class="cap-list">
-                                    <li><strong>GCP PAM, WIF &amp; SCC Hardening:</strong> Engineered scoped Privileged Access Management entitlements as code, analyzed simulated SCC attack routes across production resources, migrated static keys to GitHub OIDC WIF, enforced UBLA &amp; PAP on GCS, and closed critical SCC findings.</li>
-                                    <li><strong>Enterprise AI &amp; Hybrid Networks:</strong> Governed an enterprise GenAI &amp; CLI rollout (idle-seat reclamation &amp; spend guardrails), served as Entra ID Global Admin, and managed zero-downtime multi-cloud TLS cutovers.</li>
-                                    <li><strong>Cloud Migrations at Scale:</strong> Led large-scale Azure DevOps CI/CD migrations (improving velocity &amp; lowering cost) and an organization-wide Google Workspace Enterprise migration.</li>
+                                    <li><strong>GCP PAM, WIF &amp; SCC:</strong> Just-in-time access as code, keyless OIDC &amp; locked buckets.</li>
+                                    <li><strong>AI &amp; Hybrid Identity:</strong> Enterprise GenAI/CLI guardrails, Entra ID Global Admin &amp; TLS cutovers.</li>
+                                    <li><strong>Org-Scale Migrations:</strong> Azure DevOps CI/CD &amp; Google Workspace Enterprise rollouts.</li>
                                 </ul>
                                 <div class="chip-group">
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M15.6 8.3a4.6 4.6 0 0 0-7.5 1.1L5.8 7.6a7.4 7.4 0 0 1 12.1-1.3l-2.3 2Z"/><path fill="#4285F4" d="M17.9 6.3A7.3 7.3 0 0 1 19 10c2 .5 3.4 2.3 3.4 4.4 0 2.5-2 4.6-4.6 4.6h-5.3v-2.8h5.3a1.8 1.8 0 0 0 .2-3.6l-1.2-.2-.2-1.2a4.6 4.6 0 0 0-1-2.9l2.3-2Z"/><path fill="#34A853" d="M6.8 19a5.2 5.2 0 0 1-1-10.3l2.3 1.8a2.4 2.4 0 0 0-.3 4.7V19H6.8Z"/><rect x="6.8" y="16.2" width="5.7" height="2.8" rx="0.6" fill="#FBBC05"/></svg>GCP</span>
@@ -553,12 +512,13 @@
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="#64748B"/><circle cx="12" cy="6" r="2.1" fill="#64748B"/><circle cx="18" cy="6" r="2.1" fill="#64748B"/><circle cx="6" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="12" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="12" r="2.2" fill="#8ab4f8"/><circle cx="6" cy="18" r="2.1" fill="#64748B"/><circle cx="12" cy="18" r="2.2" fill="#8ab4f8"/><circle cx="18" cy="18" r="2.1" fill="#64748B"/></svg>Tailscale</span>
                                     <span class="chip"><span class="material-symbols-rounded" aria-hidden="true">devices</span>Intune / Hexnode</span>
                                 </div>
-                            </div>
-                            <div class="terminal-card" aria-label="Cloud security Terraform blueprint">
-                                <div class="terminal-bar">
-                                    <span>terraform/pam.tf</span>
-                                    <span class="tk-val">ENFORCED</span>
-                                </div>
+                                <details class="clean-expander cap-code-expander">
+                                    <summary>View guardrail blueprint &amp; sample config</summary>
+                                    <div class="terminal-card" aria-label="Cloud security Terraform blueprint">
+                                        <div class="terminal-bar">
+                                            <span>terraform/pam.tf</span>
+                                            <span class="tk-val">ENFORCED</span>
+                                        </div>
 <pre class="terminal-body"><span class="tk-dim"># Just-in-time privileged access tier</span>
 <span class="tk-key">resource</span> <span class="tk-str">"google_pam_entitlement"</span> <span class="tk-str">"prod_ro"</span> {
   parent         = <span class="tk-val">"projects/prod-core"</span>
@@ -570,19 +530,21 @@
 <span class="tk-key">uniform_bucket_level_access</span> = <span class="tk-val">true</span>
 <span class="tk-key">public_access_prevention</span>    = <span class="tk-str">"enforced"</span>
 <span class="tk-key">remote_access_mesh</span>          = <span class="tk-str">"tailscale-acl"</span></pre>
+                                    </div>
+                                </details>
                             </div>
                         </div>
                     </div>
 
                     <!-- AppSec -->
                     <div class="tabpanel spotlight" id="panel-app" role="tabpanel" aria-labelledby="tab-app" style="--pillar-accent: var(--c-app);" hidden>
-                        <div class="cap-grid">
+                        <div class="cap-grid cap-grid-clean">
                             <div>
-                                <p class="cap-lead">Offensive testing and business-risk triage across web applications, mobile apps, APIs, and ad-serving platforms.</p>
+                                <p class="cap-lead">Offensive testing and business-risk triage across web apps, mobile SDKs, APIs, and brand email.</p>
                                 <ul class="cap-list">
-                                    <li><strong>Web, Mobile &amp; Ad-Tech VAPT:</strong> Executed hands-on vulnerability assessments, reproduced findings reliably, and partnered with engineering teams through fix verification.</li>
-                                    <li><strong>Contextual CVSS Re-rating:</strong> Replaced noisy scanner severity lists with exploitability-grounded CVSS ratings and concise developer-ready remediation steps.</li>
-                                    <li><strong>Email Brand Authentication:</strong> Deployed BIMI/VMC with strict DMARC <code>p=reject</code> and neutralized an active invoice-fraud phishing campaign.</li>
+                                    <li><strong>Web, Mobile &amp; API VAPT:</strong> Reproduced real vulnerabilities and verified fixes with product teams.</li>
+                                    <li><strong>Contextual CVSS Re-rating:</strong> Prioritized true exploitability over noisy raw scanner lists.</li>
+                                    <li><strong>Email &amp; Phishing Defense:</strong> Deployed BIMI/VMC + DMARC <code>p=reject</code> and blocked fraud campaigns.</li>
                                 </ul>
                                 <div class="chip-group">
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(251,146,60,0.20)" stroke="#FB923C" stroke-width="1.8" stroke-linejoin="round" d="M12 2.5 4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5Z"/><path fill="#FDBA74" d="M13 6.8 9.2 12h3.4l-.6 5.2 3.8-5.2h-3.4l.6-5.2Z"/></svg>Burp Suite</span>
@@ -591,12 +553,13 @@
                                     <span class="chip"><span class="material-symbols-rounded" aria-hidden="true">monitoring</span>Sentinel SIEM</span>
                                     <span class="chip"><span class="material-symbols-rounded" aria-hidden="true">mark_email_read</span>DMARC p=reject</span>
                                 </div>
-                            </div>
-                            <div class="terminal-card" aria-label="Application security VAPT workflow">
-                                <div class="terminal-bar">
-                                    <span>appsec/vapt-pipeline.yaml</span>
-                                    <span class="tk-hot">TRIAGE</span>
-                                </div>
+                                <details class="clean-expander cap-code-expander">
+                                    <summary>View guardrail blueprint &amp; sample config</summary>
+                                    <div class="terminal-card" aria-label="Application security VAPT workflow">
+                                        <div class="terminal-bar">
+                                            <span>appsec/vapt-pipeline.yaml</span>
+                                            <span class="tk-hot">TRIAGE</span>
+                                        </div>
 <pre class="terminal-body"><span class="tk-dim"># AI-assisted VAPT validation workflow</span>
 <span class="tk-key">surface:</span>     [<span class="tk-str">"web"</span>, <span class="tk-str">"mobile"</span>, <span class="tk-str">"ad-tech-api"</span>]
 <span class="tk-key">reproduce:</span>   <span class="tk-val">burp-poc + curl-replay</span>
@@ -604,19 +567,21 @@
 <span class="tk-key">email_auth:</span>  <span class="tk-str">"DMARC p=reject + BIMI/VMC"</span>
 <span class="tk-key">incident:</span>    <span class="tk-val">phishing_campaign_neutralized</span>
 <span class="tk-key">status:</span>      <span class="tk-ai">remediation_verified ✔</span></pre>
+                                    </div>
+                                </details>
                             </div>
                         </div>
                     </div>
 
                     <!-- CodeSec -->
                     <div class="tabpanel spotlight" id="panel-code" role="tabpanel" aria-labelledby="tab-code" style="--pillar-accent: var(--c-code);" hidden>
-                        <div class="cap-grid">
+                        <div class="cap-grid cap-grid-clean">
                             <div>
-                                <p class="cap-lead">Shift-left repository auditing, software supply chain hardening, and automated CI/CD security guardrails at org scale.</p>
+                                <p class="cap-lead">Org-wide repository auditing, supply-chain hardening, and automated CI/CD merge gates.</p>
                                 <ul class="cap-list">
-                                    <li><strong>Org-Wide Repository &amp; Runtime Audits:</strong> Automated security auditing across hundreds of repositories (confirming no active IOCs), remediating critical dependency CVEs, upgrading aging Node.js services, and scanning for MCP exposures.</li>
-                                    <li><strong>Branch Governance &amp; Semver Pinning:</strong> Standardized protected <code>feature → stage → release</code> branch rulesets across engineering repositories alongside strict semantic version pinning.</li>
-                                    <li><strong>CI/CD Security Dashboards:</strong> Embedded continuous code-review dashboards directly into GitHub Actions and Azure DevOps delivery pipelines.</li>
+                                    <li><strong>Repo &amp; Runtime Audits:</strong> Scanned hundreds of repos (0 active IOCs), fixed CVEs &amp; upgraded Node runtimes.</li>
+                                    <li><strong>Branch &amp; Dependency Rules:</strong> Protected <code>feature → stage → release</code> flows with semver pinning.</li>
+                                    <li><strong>CI/CD Security Gates:</strong> Embedded code-review &amp; MCP exposure checks into GitHub Actions &amp; Azure DevOps.</li>
                                 </ul>
                                 <div class="chip-group">
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#60A5FA" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub Actions</span>
@@ -626,12 +591,13 @@
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38BDF8" d="M3 12h3v3H3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM6.5 8.5h3v3h-3zm3.5 0h3v3h-3zm3.5 0h3v3h-3zM10 5h3v3h-3z"/><path fill="#0EA5E9" d="M22.2 11.4c-.6-.4-1.5-.6-2.3-.4-.2-.9-.8-1.7-1.6-2.2l-.3-.2-.2.3c-.4.7-.5 1.7-.3 2.5.2.5.5 1 .9 1.3H2c-.1 1.8.4 3.6 1.5 5 1.2 1.4 3 2.1 5.3 2.1 5.1 0 9.1-2.3 10.9-6.6.8.1 1.9 0 2.5-.8l.2-.3-.2-.7Z"/></svg>Docker</span>
                                     <span class="chip"><span class="material-symbols-rounded" aria-hidden="true">rule</span>Checkov IaC</span>
                                 </div>
-                            </div>
-                            <div class="terminal-card" aria-label="Code security audit summary">
-                                <div class="terminal-bar">
-                                    <span>codesec/supply-chain-audit</span>
-                                    <span class="tk-val">0 IOCs</span>
-                                </div>
+                                <details class="clean-expander cap-code-expander">
+                                    <summary>View guardrail blueprint &amp; sample config</summary>
+                                    <div class="terminal-card" aria-label="Code security audit summary">
+                                        <div class="terminal-bar">
+                                            <span>codesec/supply-chain-audit</span>
+                                            <span class="tk-val">0 IOCs</span>
+                                        </div>
 <pre class="terminal-body"><span class="tk-dim">$ org-audit --scope all-repos --enforce-pinning</span>
 <span class="tk-key">repos_scanned</span>     : <span class="tk-val">org-wide (hundreds)</span>
 <span class="tk-key">active_iocs</span>       : <span class="tk-val">0 (clean)</span>
@@ -639,19 +605,21 @@
 <span class="tk-key">eol_services_fixed</span>: <span class="tk-val">upgraded</span>
 <span class="tk-key">mcp_exposure_gate</span> : <span class="tk-val">integrated</span>
 <span class="tk-key">result</span>            : <span class="tk-val">SUPPLY CHAIN HARDENED ✔</span></pre>
+                                    </div>
+                                </details>
                             </div>
                         </div>
                     </div>
 
                     <!-- GRC & Compliance -->
                     <div class="tabpanel spotlight" id="panel-grc" role="tabpanel" aria-labelledby="tab-grc" style="--pillar-accent: var(--c-grc);" hidden>
-                        <div class="cap-grid">
+                        <div class="cap-grid cap-grid-clean">
                             <div>
-                                <p class="cap-lead">Audit-ready governance, global privacy alignment, and automated vendor risk programs built to accelerate enterprise sales.</p>
+                                <p class="cap-lead">Audit-ready governance, global privacy alignment, and vendor risk programs built to win enterprise trust.</p>
                                 <ul class="cap-list">
-                                    <li><strong>ISO 27001 &amp; SOC 2 Type II:</strong> Led ISO 27001:2022 Stage-2 surveillance (zero major NCs) and owned the full SOC 2 Type II audit lifecycle yielding a clean report.</li>
-                                    <li><strong>Global Privacy &amp; Governance:</strong> Executed GDPR, CCPA, Singapore PDPA, and India DPDPA reviews while harmonizing dozens of enterprise ISMS policies into reusable governance templates.</li>
-                                    <li><strong>TPRM &amp; Live BCP/DR Ownership:</strong> Built a Discovery Engine RAG app to accelerate enterprise security RFPs from days to hours and led live Cloud SQL &amp; BigQuery disaster-recovery drills.</li>
+                                    <li><strong>ISO 27001 &amp; SOC 2 Type II:</strong> Stage-2 surveillance with 0 major NCs and clean Type II opinion.</li>
+                                    <li><strong>Global Privacy &amp; Policies:</strong> GDPR, CCPA, PDPA &amp; India DPDPA reviews across harmonized ISMS policies.</li>
+                                    <li><strong>TPRM &amp; Live BCP/DR:</strong> RAG-accelerated security RFPs plus Cloud SQL &amp; BigQuery DR drills.</li>
                                 </ul>
                                 <div class="chip-group">
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FBBF24" stroke-width="1.8"/><path fill="none" stroke="#FBBF24" stroke-width="1.6" d="M8.5 12.2 11 14.7l4.8-5.2"/></svg>ISO 27001:2022</span>
@@ -661,12 +629,13 @@
                                     <span class="chip"><span class="material-symbols-rounded" aria-hidden="true">handshake</span>TPRM / DPIA</span>
                                     <span class="chip"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg>Purview / Power BI</span>
                                 </div>
-                            </div>
-                            <div class="terminal-card" aria-label="GRC audit readiness report">
-                                <div class="terminal-bar">
-                                    <span>grc/compliance-matrix.json</span>
-                                    <span class="tk-str">PASS</span>
-                                </div>
+                                <details class="clean-expander cap-code-expander">
+                                    <summary>View guardrail blueprint &amp; sample config</summary>
+                                    <div class="terminal-card" aria-label="GRC audit readiness report">
+                                        <div class="terminal-bar">
+                                            <span>grc/compliance-matrix.json</span>
+                                            <span class="tk-str">PASS</span>
+                                        </div>
 <pre class="terminal-body">{
   <span class="tk-key">"iso_27001_2022"</span>: <span class="tk-val">"0 major NCs"</span>,
   <span class="tk-key">"soc2_type_ii"</span>:   <span class="tk-val">"Clean report"</span>,
@@ -675,6 +644,8 @@
   <span class="tk-key">"tprm_engine"</span>:    <span class="tk-ai">"Discovery Engine RAG"</span>,
   <span class="tk-key">"resilience"</span>:     <span class="tk-val">"Cloud SQL / BQ DR ✔"</span>
 }</pre>
+                                    </div>
+                                </details>
                             </div>
                         </div>
                     </div>
@@ -700,156 +671,176 @@
              ============================================================== -->
         <section id="projects" class="section">
             <div class="container">
-                <header class="section-header reveal">
-                    <p class="section-kicker">Selected Work</p>
-                    <h2 class="section-title">Platforms, toolkits &amp; <span class="aaa-ring-text">live apps</span></h2>
-                    <p class="section-desc">
-                        Live interactive platforms, open-source tooling, and clearly labeled methodology case studies.
-                    </p>
+                <header class="section-header section-header-row reveal">
+                    <div class="section-head-left">
+                        <p class="section-kicker">Selected Work</p>
+                        <h2 class="section-title">Platforms, toolkits &amp; <span class="aaa-ring-text">live apps</span></h2>
+                    </div>
+                    <div class="projects-toolbar">
+                        <div class="filter-group" role="group" aria-label="Filter projects by category">
+                            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+                            <button class="filter-btn" type="button" data-filter="live" aria-pressed="false">Live Apps</button>
+                            <button class="filter-btn" type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
+                            <button class="filter-btn" type="button" data-filter="ai-data" aria-pressed="false">AI &amp; Data</button>
+                        </div>
+                        <span class="projects-count" id="projects-count">10 builds</span>
+                    </div>
                 </header>
 
-                <div class="projects-toolbar reveal">
-                    <div class="filter-group" role="group" aria-label="Filter projects by category">
-                        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-                        <button class="filter-btn" type="button" data-filter="live" aria-pressed="false">Live Apps</button>
-                        <button class="filter-btn" type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
-                        <button class="filter-btn" type="button" data-filter="ai-data" aria-pressed="false">AI &amp; Data</button>
+                <div class="projects-directory-grid reveal" id="projects-split-dir">
+                    <!-- Left Column: Live Interactive Platforms & Playbooks (Click to Expand) -->
+                    <div class="toolkits-directory projects-dir-col" id="live-apps-col">
+                        <div class="toolkits-bar">
+                            <div class="toolkits-bar-title">
+                                <span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>
+                                <span>Live Interactive Platforms</span>
+                                <span class="toolkits-subcount" id="live-apps-subcount">5</span>
+                            </div>
+                        </div>
+
+                        <div class="toolkits-list" id="live-apps-list">
+                            <!-- Live #1: CyberSkills Academy -->
+                            <article class="toolkit-item project-item spotlight" data-categories="live architecture">
+                                <button class="toolkit-trigger toolkit-trigger-slim" type="button" aria-expanded="false" aria-controls="la-cyber">
+                                    <span class="tk-emblem tk-emblem-live"><span class="pillar-dot dot-code" aria-hidden="true"></span><span>LIVE</span></span>
+                                    <span class="tk-main">
+                                        <span class="tk-title">CyberSkills Academy</span>
+                                        <span class="tk-gist">113 hrs · Cloud IAM, OWASP, Terraform &amp; SOC 2 labs</span>
+                                    </span>
+                                    <span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span>
+                                </button>
+                                <div class="toolkit-panel" id="la-cyber">
+                                    <div class="toolkit-panel-inner">
+                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
+                                            <p>Free interactive 12-week + 4-course lab platform covering Cloud IAM, OWASP, Terraform, YARA-L, and NIST / SOC 2.</p>
+                                            <div class="project-tags">
+                                                <span class="project-tag">Cloud IAM</span>
+                                                <span class="project-tag">OWASP</span>
+                                                <span class="project-tag">NIST / SOC 2</span>
+                                            </div>
+                                            <div class="project-links">
+                                                <a class="project-link" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open Academy <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Live #2: Risk & Claims Medallion Platform -->
+                            <article class="toolkit-item project-item spotlight" data-categories="live ai-data">
+                                <button class="toolkit-trigger toolkit-trigger-slim" type="button" aria-expanded="false" aria-controls="la-medallion">
+                                    <span class="tk-emblem tk-emblem-live"><span class="pillar-dot dot-code" aria-hidden="true"></span><span>LIVE</span></span>
+                                    <span class="tk-main">
+                                        <span class="tk-title">Risk &amp; Claims Medallion Platform</span>
+                                        <span class="tk-gist">PySpark, DuckDB, SQL &amp; FastAPI lakehouse</span>
+                                    </span>
+                                    <span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span>
+                                </button>
+                                <div class="toolkit-panel" id="la-medallion">
+                                    <div class="toolkit-panel-inner">
+                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
+                                            <p>Bronze → Silver → Gold risk lakehouse powered by PySpark, DuckDB, SQL &amp; FastAPI, paired with a 10-module visual academy.</p>
+                                            <div class="project-tags">
+                                                <span class="project-tag">PySpark</span>
+                                                <span class="project-tag">FastAPI</span>
+                                                <span class="project-tag">SQL</span>
+                                            </div>
+                                            <div class="project-links">
+                                                <a class="project-link" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch Platform <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/marsh-de-interview-bootcamp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Live #3: ISC2 9-Cert Study Studio -->
+                            <article class="toolkit-item project-item spotlight" data-categories="live architecture">
+                                <button class="toolkit-trigger toolkit-trigger-slim" type="button" aria-expanded="false" aria-controls="la-isc2">
+                                    <span class="tk-emblem tk-emblem-live"><span class="pillar-dot dot-code" aria-hidden="true"></span><span>LIVE</span></span>
+                                    <span class="tk-main">
+                                        <span class="tk-title">ISC2 9-Cert Study Studio</span>
+                                        <span class="tk-gist">56 domains · 137 Qs · 134 cards · 5 labs</span>
+                                    </span>
+                                    <span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span>
+                                </button>
+                                <div class="toolkit-panel" id="la-isc2">
+                                    <div class="toolkit-panel-inner">
+                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
+                                            <p>Study studio for all 9 ISC2 exam outlines with timed mock exams, flashcards &amp; 5 hands-on labs.</p>
+                                            <div class="project-tags">
+                                                <span class="project-tag">CISSP / CCSP</span>
+                                                <span class="project-tag">CC / CGRC</span>
+                                                <span class="project-tag">5 Labs</span>
+                                            </div>
+                                            <div class="project-links">
+                                                <a class="project-link" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open Studio <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Live #4: Gemini Tasks -->
+                            <article class="toolkit-item project-item spotlight" data-categories="live ai-data">
+                                <button class="toolkit-trigger toolkit-trigger-slim" type="button" aria-expanded="false" aria-controls="la-gemini">
+                                    <span class="tk-emblem tk-emblem-live"><span class="pillar-dot dot-code" aria-hidden="true"></span><span>LIVE</span></span>
+                                    <span class="tk-main">
+                                        <span class="tk-title">Gemini Tasks (8 Blueprints)</span>
+                                        <span class="tk-gist">On-site scheduled AI agent library</span>
+                                    </span>
+                                    <span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span>
+                                </button>
+                                <div class="toolkit-panel" id="la-gemini">
+                                    <div class="toolkit-panel-inner">
+                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
+                                            <p>Autonomous workflow blueprints for cloud radar, video coaching, inbox triage &amp; job search.</p>
+                                            <div class="project-tags">
+                                                <span class="project-tag">Gemini</span>
+                                                <span class="project-tag">Scheduled Agents</span>
+                                                <span class="project-tag">Vision AI</span>
+                                            </div>
+                                            <div class="project-links">
+                                                <a class="project-link" href="gemini-spark">Open Library <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Live #5: AI Strategy & 4-Pillar Playbook -->
+                            <article class="toolkit-item project-item spotlight" data-categories="live architecture ai-data">
+                                <button class="toolkit-trigger toolkit-trigger-slim" type="button" aria-expanded="false" aria-controls="la-playbook">
+                                    <span class="tk-emblem tk-emblem-live"><span class="pillar-dot dot-code" aria-hidden="true"></span><span>LIVE</span></span>
+                                    <span class="tk-main">
+                                        <span class="tk-title">AI Strategy &amp; 4-Pillar Playbook</span>
+                                        <span class="tk-gist">Executive 30/60/90-day security roadmap</span>
+                                    </span>
+                                    <span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span>
+                                </button>
+                                <div class="toolkit-panel" id="la-playbook">
+                                    <div class="toolkit-panel-inner">
+                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
+                                            <p>Executive operating model uniting Zero-Trust, AppSec, CodeSec, DPDPA &amp; AI governance.</p>
+                                            <div class="project-tags">
+                                                <span class="project-tag">AI Governance</span>
+                                                <span class="project-tag">4 Pillars</span>
+                                                <span class="project-tag">30/60/90d</span>
+                                            </div>
+                                            <div class="project-links">
+                                                <a class="project-link" href="strategic-playbook">Read Playbook <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
                     </div>
-                    <span class="projects-count" id="projects-count">Showing 10 of 10</span>
-                </div>
 
-                <div class="projects-grid projects-grid-compact" id="live-apps-grid">
-                    <!-- Live #1: CyberSkills Academy -->
-                    <article class="project-card project-card-compact project-item spotlight is-featured" data-categories="live architecture">
-                        <div class="project-head-compact">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">school</span></span>
-                            <div class="project-title-wrap">
-                                <h3>CyberSkills Academy</h3>
-                                <span class="project-meta-tag">113 hrs · 12-week + 4-course platform</span>
-                            </div>
-                            <span class="status-badge status-live">Live App</span>
-                        </div>
-                        <p>Free interactive Cybersecurity &amp; Cloud Security platform with hands-on OWASP, Checkov Terraform, SAST, YARA-L, and NIST / SOC 2 labs.</p>
-                        <div class="project-foot-compact">
-                            <div class="project-tags">
-                                <span class="project-tag">Cloud IAM</span>
-                                <span class="project-tag">OWASP</span>
-                                <span class="project-tag">NIST / SOC 2</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-link" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">
-                                    Open Academy <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                </a>
-                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Repo</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Live #2: Risk & Claims Medallion Platform -->
-                    <article class="project-card project-card-compact project-item spotlight is-featured" data-categories="live ai-data">
-                        <div class="project-head-compact">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">layers</span></span>
-                            <div class="project-title-wrap">
-                                <h3>Risk &amp; Claims Medallion Platform</h3>
-                                <span class="project-meta-tag">Bronze → Silver → Gold + FastAPI</span>
-                            </div>
-                            <span class="status-badge status-live">Live App</span>
-                        </div>
-                        <p>End-to-end PySpark, DuckDB, SQL, Docker, and FastAPI commercial risk lakehouse paired with a 10-module visual data engineering academy.</p>
-                        <div class="project-foot-compact">
-                            <div class="project-tags">
-                                <span class="project-tag">PySpark</span>
-                                <span class="project-tag">FastAPI</span>
-                                <span class="project-tag">SQL</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-link" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">
-                                    Launch Platform <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                </a>
-                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/marsh-de-interview-bootcamp" target="_blank" rel="noopener noreferrer">Repo</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Live #3: ISC2 9-Certification Study Studio -->
-                    <article class="project-card project-card-compact project-item spotlight is-featured" data-categories="live architecture">
-                        <div class="project-head-compact">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">verified_user</span></span>
-                            <div class="project-title-wrap">
-                                <h3>ISC2 9-Cert Study Studio</h3>
-                                <span class="project-meta-tag">56 domains · 137 Qs · 134 cards · 5 labs</span>
-                            </div>
-                            <span class="status-badge status-live">Live App</span>
-                        </div>
-                        <p>Original interactive study studio aligned to all 9 public ISC2 exam outlines (CC, SSCP, CISSP, CCSP, CGRC, CSSLP, ISSAP, ISSEP, ISSMP) with timed mocks &amp; cheat sheets.</p>
-                        <div class="project-foot-compact">
-                            <div class="project-tags">
-                                <span class="project-tag">CISSP / CCSP</span>
-                                <span class="project-tag">CC / CGRC</span>
-                                <span class="project-tag">5 Labs</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-link" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">
-                                    Open Studio <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                </a>
-                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Repo</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Live #4: Gemini Tasks -->
-                    <article class="project-card project-card-compact project-item spotlight" data-categories="live ai-data">
-                        <div class="project-head-compact">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span></span>
-                            <div class="project-title-wrap">
-                                <h3>Gemini Tasks (8 Blueprints)</h3>
-                                <span class="project-meta-tag">On-site scheduled agent library</span>
-                            </div>
-                            <span class="status-badge status-live">Live App</span>
-                        </div>
-                        <p>24/7 autonomous workflow specs covering Weekly Cloud &amp; Security Radar, Court Notes v5.0 Video Coach, inbox triage, job search, and logistics.</p>
-                        <div class="project-foot-compact">
-                            <div class="project-tags">
-                                <span class="project-tag">Gemini</span>
-                                <span class="project-tag">Scheduled Agents</span>
-                                <span class="project-tag">Vision AI</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-link" href="gemini-spark">
-                                    Open Library <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Live #4: AI Strategy & 4-Pillar Playbook -->
-                    <article class="project-card project-card-compact project-item spotlight" data-categories="live architecture ai-data">
-                        <div class="project-head-compact">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">menu_book</span></span>
-                            <div class="project-title-wrap">
-                                <h3>AI Strategy &amp; 4-Pillar Playbook</h3>
-                                <span class="project-meta-tag">On-site executive roadmap</span>
-                            </div>
-                            <span class="status-badge status-live">Live App</span>
-                        </div>
-                        <p>Executive operating model uniting Cloud Zero-Trust, AppSec/VAPT, org-wide CodeSec, GRC/DPDPA, and enterprise AI governance.</p>
-                        <div class="project-foot-compact">
-                            <div class="project-tags">
-                                <span class="project-tag">AI Governance</span>
-                                <span class="project-tag">4 Pillars</span>
-                                <span class="project-tag">30/60/90d</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-link" href="strategic-playbook">
-                                    Read Playbook <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Expandable Open-Source Security Toolkits & Engineering Repos (Cert-Style Accordion) -->
-                <div class="toolkits-directory reveal" id="toolkits-directory">
+                    <!-- Right Column: Public Open-Source Toolkits & Personal Builds (Click to Expand) -->
+                    <div class="toolkits-directory projects-dir-col" id="toolkits-directory">
                     <div class="toolkits-bar">
                         <div class="toolkits-bar-title">
                             <span class="material-symbols-rounded" aria-hidden="true">inventory_2</span>
@@ -863,9 +854,9 @@
                     </div>
 
                     <div class="toolkits-list">
-                        <!-- Public #1: Internal VAPT AI Workflow (Open by default) -->
-                        <article class="toolkit-item project-item spotlight open" data-categories="architecture ai-data">
-                            <button class="toolkit-trigger" type="button" aria-expanded="true" aria-controls="tk-vapt">
+                        <!-- Public #1: Internal VAPT AI Workflow (Collapsed by default) -->
+                        <article class="toolkit-item project-item spotlight" data-categories="architecture ai-data">
+                            <button class="toolkit-trigger" type="button" aria-expanded="false" aria-controls="tk-vapt">
                                 <span class="tk-emblem"><span class="pillar-dot dot-app" aria-hidden="true"></span><span>APPSEC</span></span>
                                 <span class="tk-main">
                                     <span class="tk-title">Internal VAPT AI Workflow</span>
@@ -1094,75 +1085,112 @@
                         </article>
                     </div>
                 </div>
+                </div>
             </div>
         </section>
 
         <!-- ==============================================================
-             SCROLL-DRAWN CAREER TIMELINE
+             COMPACT 2-COLUMN CAREER JOURNEY (OFFICIAL LOGOS · CLICK TO EXPAND)
              ============================================================== -->
         <section id="experience" class="section aaa-band-alt">
             <div class="container">
-                <div class="aaa-split-section">
-                    <header class="section-header aaa-sticky-col reveal">
+                <header class="section-header section-header-row reveal">
+                    <div class="section-head-left">
                         <p class="section-kicker">Career Journey</p>
                         <h2 class="section-title">Built in production, <span class="aaa-ring-text">stage by stage</span></h2>
-                        <p class="section-desc">
-                            Progressive ownership from multi-cloud enterprise systems engineering into full-spectrum CloudSec, AppSec, CodeSec, GRC, and AI governance.
-                        </p>
-                        <div class="aaa-stage-pills" aria-label="Progression stages">
-                            <span class="aaa-stage-pill"><span class="aaa-stage-num">01</span>Hybrid Cloud &amp; Infra</span>
-                            <span class="aaa-stage-pill"><span class="aaa-stage-num">02</span>DevOps &amp; Identity Admin</span>
-                            <span class="aaa-stage-pill"><span class="aaa-stage-num">03</span>4-Pillar InfoSec &amp; AI</span>
-                        </div>
-                    </header>
+                    </div>
+                    <div class="stage-pills-inline" aria-label="Progression stages">
+                        <span class="aaa-stage-pill-sm"><span class="aaa-stage-num">01</span>Cloud &amp; Infra</span>
+                        <span class="stage-arrow" aria-hidden="true">→</span>
+                        <span class="aaa-stage-pill-sm"><span class="aaa-stage-num">02</span>DevOps &amp; Identity</span>
+                        <span class="stage-arrow" aria-hidden="true">→</span>
+                        <span class="aaa-stage-pill-sm"><span class="aaa-stage-num">03</span>4-Pillar InfoSec &amp; AI</span>
+                    </div>
+                </header>
 
-                    <div class="timeline" id="timeline">
-                    <div class="timeline-fill" id="timeline-fill" aria-hidden="true"></div>
-
-                    <article class="timeline-item spotlight reveal">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <div class="timeline-meta">
-                            <h3 class="timeline-role">Senior Information Security Analyst</h3>
-                            <span class="timeline-period">2025 – Present</span>
+                <div class="experience-cards-grid reveal" id="timeline">
+                    <!-- Card 1: Osmos (Official Ring Mark + Lowercase Wordmark SVG) -->
+                    <article class="timeline-item timeline-employer timeline-card-compact spotlight">
+                        <div class="timeline-employer-top">
+                            <span class="company-badge company-badge--osmos" tabindex="0" data-tip="Osmos · Org-Wide Information Security (2025–Present)">
+                                <svg class="company-logo-osmos" viewBox="0 0 130 24" height="16" fill="none" aria-hidden="true">
+                                    <path class="osmos-logo-fill" fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm0 3.7a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6Z"/>
+                                    <circle class="osmos-logo-fill" cx="12" cy="12" r="4.1"/>
+                                    <g transform="translate(30, 2.5)">
+                                        <path class="osmos-logo-fill" d="M1.39903 14.3447C0.466342 12.8939 0 11.2703 0 9.47405C0 8.14411 0.276351 6.88326 0.811781 5.70877C1.34721 4.53428 2.0899 3.53251 3.03986 2.68618C3.98982 1.83986 5.07795 1.16625 6.30426 0.699911C7.53056 0.233568 8.80869 0.0090332 10.1214 0.0090332C11.4513 0.0090332 12.7294 0.233568 13.9557 0.699911C15.1648 1.13171 16.2529 1.78804 17.2201 2.66891C18.1701 3.54978 18.9128 4.56882 19.4482 5.70877C19.9836 6.88326 20.26 8.14411 20.26 9.47405C20.26 10.8558 20.0009 12.1167 19.4655 13.2393C18.93 14.3966 18.1701 15.4156 17.2201 16.2965C16.2356 17.1773 15.1475 17.8337 13.9557 18.2827C12.7294 18.7491 11.4513 18.9909 10.1214 18.9909C8.37689 18.9909 6.70151 18.5764 5.12976 17.7473C3.55802 16.9183 2.31444 15.7783 1.39903 14.3447ZM10.1214 13.982C11.3649 13.982 12.4531 13.533 13.3685 12.6521C14.2839 11.7712 14.7502 10.7004 14.7502 9.47405C14.7502 8.66227 14.543 7.91958 14.1112 7.24597C13.6621 6.5551 13.0921 6.01967 12.4012 5.62241C11.6931 5.22516 10.9331 5.01789 10.1214 5.01789C9.32684 5.01789 8.56688 5.22516 7.85873 5.62241C7.16785 6.01967 6.59788 6.5551 6.14881 7.24597C5.71701 7.91958 5.50975 8.66227 5.50975 9.47405C5.50975 10.7004 5.97609 11.7712 6.8915 12.6521C7.80691 13.533 8.89505 13.982 10.1214 13.982Z"/>
+                                        <path class="osmos-logo-fill" d="M21.52 16.5383L24.3181 12.8421C25.4062 13.9303 26.7534 14.483 28.3252 14.483C29.966 14.483 30.795 13.9994 30.795 13.0321C30.795 12.5312 30.346 12.1513 29.4306 11.9095C28.6015 11.7195 27.5825 11.4604 26.3562 11.1322C25.1989 10.8386 24.249 10.2859 23.4717 9.47411C22.6945 8.69688 22.3145 7.47057 22.3145 5.81246C22.3145 4.55161 22.6254 3.48075 23.2645 2.59989C23.9035 1.73629 24.7326 1.09723 25.7689 0.665429C26.8052 0.23363 27.9452 0.0263672 29.206 0.0263672C29.8796 0.0263672 30.6051 0.129999 31.3478 0.31999C32.1595 0.579069 32.8504 0.872692 33.4549 1.21813C34.1285 1.59811 34.7158 2.02991 35.2512 2.49625L32.2113 5.51884C31.3305 4.84524 30.3633 4.51707 29.3097 4.51707C28.0488 4.51707 27.427 4.86251 27.427 5.57066C27.427 6.19245 27.8934 6.64152 28.826 6.9006C29.8105 7.15968 30.8296 7.41875 31.9177 7.67783C33.0749 7.97146 34.0249 8.50689 34.7676 9.26685C35.5448 10.0441 35.9248 11.2704 35.9248 12.963C35.9248 14.2239 35.5966 15.2948 34.923 16.2102C34.2494 17.1429 33.3513 17.8337 32.2459 18.2655C31.1059 18.7319 29.9487 18.9737 28.7742 18.9737C27.807 18.9737 26.9089 18.8873 26.0625 18.7319C25.2335 18.5764 24.4735 18.3173 23.7999 17.9719C23.0227 17.5919 22.2627 17.1083 21.52 16.5383Z"/>
+                                        <path class="osmos-logo-fill" d="M52.7641 7.81603V18.6973H47.2198V7.81603C47.1334 6.20974 46.4426 5.36341 45.1299 5.3116H44.819C43.42 5.36341 42.7118 6.34791 42.7118 8.23055V18.6973H37.1848V8.23055C37.1848 3.22169 39.7238 0.579085 44.819 0.302734H45.1299C47.1507 0.423638 48.7743 0.907252 50.0006 1.75358C51.2096 0.907252 52.8332 0.423638 54.854 0.302734H55.1649C60.2601 0.579085 62.7991 3.22169 62.7991 8.23055V18.6973H57.2721V8.23055C57.2721 6.34791 56.5639 5.36341 55.1649 5.3116H54.854C53.5413 5.36341 52.8505 6.20974 52.7641 7.81603Z"/>
+                                        <path class="osmos-logo-fill" d="M65.4581 14.3447C64.5254 12.8939 64.0591 11.2703 64.0591 9.47405C64.0591 8.14411 64.3354 6.88326 64.8709 5.70877C65.4063 4.53428 66.149 3.53251 67.0989 2.68618C68.0489 1.83986 69.137 1.16625 70.3633 0.699911C71.5896 0.233568 72.8678 0.0090332 74.1804 0.0090332C75.5104 0.0090332 76.7885 0.233568 78.0148 0.699911C79.2238 1.13171 80.312 1.78804 81.2792 2.66891C82.2292 3.54978 82.9719 4.56882 83.5073 5.70877C84.0427 6.88326 84.3191 8.14411 84.3191 9.47405C84.3191 10.8558 84.06 12.1167 83.5246 13.2393C82.9891 14.3966 82.2292 15.4156 81.2792 16.2965C80.2947 17.1773 79.2066 17.8337 78.0148 18.2827C76.7885 18.7491 75.5104 18.9909 74.1804 18.9909C72.436 18.9909 70.7606 18.5764 69.1888 17.7473C67.6171 16.9183 66.3735 15.7783 65.4581 14.3447ZM74.1804 13.982C75.424 13.982 76.5121 13.533 77.4276 12.6521C78.343 11.7712 78.8093 10.7004 78.8093 9.47405C78.8093 8.66227 78.6021 7.91958 78.1703 7.24597C77.7212 6.5551 77.1512 6.01967 76.4603 5.62241C75.7522 5.22516 74.9922 5.01789 74.1804 5.01789C73.3859 5.01789 72.626 5.22516 71.9178 5.62241C71.2269 6.01967 70.657 6.5551 70.2079 7.24597C69.7761 7.91958 69.5688 8.66227 69.5688 9.47405C69.5688 10.7004 70.0352 11.7712 70.9506 12.6521C71.866 13.533 72.9541 13.982 74.1804 13.982Z"/>
+                                        <path class="osmos-logo-fill" d="M85.579 16.5383L88.377 12.8421C89.4652 13.9303 90.8124 14.483 92.3841 14.483C94.025 14.483 94.854 13.9994 94.854 13.0321C94.854 12.5312 94.4049 12.1513 93.4895 11.9095C92.6605 11.7195 91.6414 11.4604 90.4151 11.1322C89.2579 10.8386 88.3079 10.2859 87.5307 9.47411C86.7535 8.69688 86.3735 7.47057 86.3735 5.81246C86.3735 4.55161 86.6844 3.48075 87.3234 2.59989C87.9625 1.73629 88.7916 1.09723 89.8279 0.665429C90.8642 0.23363 92.0041 0.0263672 93.265 0.0263672C93.9386 0.0263672 94.664 0.129999 95.4067 0.31999C96.2185 0.579069 96.9094 0.872692 97.5139 1.21813C98.1875 1.59811 98.7747 2.02991 99.3102 2.49625L96.2703 5.51884C95.3894 4.84524 94.4222 4.51707 93.3686 4.51707C92.1078 4.51707 91.486 4.86251 91.486 5.57066C91.486 6.19245 91.9523 6.64152 92.885 6.9006C93.8695 7.15968 94.8886 7.41875 95.9767 7.67783C97.1339 7.97146 98.0839 8.50689 98.8266 9.26685C99.6038 10.0441 99.9838 11.2704 99.9838 12.963C99.9838 14.2239 99.6556 15.2948 98.982 16.2102C98.3084 17.1429 97.4103 17.8337 96.3049 18.2655C95.1649 18.7319 94.0077 18.9737 92.8332 18.9737C91.866 18.9737 90.9678 18.8873 90.1215 18.7319C89.2924 18.5764 88.5325 18.3173 87.8589 17.9719C87.0816 17.5919 86.3217 17.1083 85.579 16.5383Z"/>
+                                    </g>
+                                </svg>
+                                <span class="sr-only">Osmos</span>
+                            </span>
+                            <span class="timeline-period">2025 – Present · Org-Wide</span>
                         </div>
-                        <div class="timeline-brand-row"><span class="company-badge" tabindex="0" data-tip="Osmos · Full-spectrum InfoSec (2025–Present)"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#38BDF8" stroke-width="2.4"/><circle cx="12" cy="12" r="3.6" fill="#34D399"/></svg>Osmos</span><span class="cert-track">Cloud · AppSec · CodeSec · GRC</span></div>
-                        <p class="timeline-desc">Leading full-spectrum security across GCP Zero-Trust PAM/WIF, SCC attack-path reduction, offensive VAPT, org-wide supply chain audits, enterprise AI governance, and global compliance programs.</p>
-                        <div class="timeline-metrics"><span class="t-metric">Org-wide repo audits</span><span class="t-metric">SCC hardened</span><span class="t-metric">ISO 27001 &amp; SOC 2 clean</span><span class="t-metric">AI governance</span></div>
+                        <h3 class="timeline-role">Senior Information Security Analyst</h3>
+                        <p class="timeline-desc">Securing cloud, products, codebases, AI &amp; global compliance end-to-end.</p>
+                        <details class="clean-expander timeline-expander">
+                            <summary>ISO 27001 &amp; SOC 2 clean · Role highlights (3)</summary>
+                            <div class="timeline-expander-inner">
+                                <div class="timeline-metrics"><span class="t-metric">Org-wide repo audits</span><span class="t-metric">ISO 27001 &amp; SOC 2 clean</span><span class="t-metric">AI &amp; Cloud PAM</span></div>
+                                <ul class="clean-expander-list">
+                                    <li>Engineered GCP PAM JIT entitlements as code, WIF OIDC &amp; SCC attack-path reduction.</li>
+                                    <li>Led web/mobile/API VAPT, BIMI/VMC + DMARC p=reject &amp; org-wide supply chain audits.</li>
+                                    <li>Delivered clean ISO 27001:2022 surveillance &amp; SOC 2 Type II audits plus DPDPA/GDPR alignment.</li>
+                                </ul>
+                            </div>
+                        </details>
                     </article>
 
-                    <article class="timeline-item spotlight reveal">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <div class="timeline-meta">
-                            <h3 class="timeline-role">Lead Systems Engineer</h3>
-                            <span class="timeline-period">Mar 2025</span>
+                    <!-- Card 2: MAQ Software (Official Logo SVG + Collapsed 3-Role Progression) -->
+                    <article class="timeline-item timeline-employer timeline-card-compact spotlight">
+                        <div class="timeline-employer-top">
+                            <span class="company-badge company-badge--maq" tabindex="0" data-tip="MAQ Software · 3× Promoted · Cloud, Identity &amp; DevOps (2021–2025)">
+                                <svg class="company-logo-maq" viewBox="0 0 400 52.06" height="14" aria-hidden="true">
+                                    <polygon class="maq-mark-fill" points="94.11 51.13 102.65 51.17 85.08 13.5 80.49 3.67 75.88 13.56 68.85 28.61 65.54 27.19 59.5 40.87 63.41 40.28 58.33 51.17 66.44 51.17 71.88 39.01 87.63 36.64 75.29 31.36 80.49 19.74 94.11 51.13"/>
+                                    <path class="maq-word-fill" d="M166.18,48.57V42a13,13,0,0,0,2.69,1.79,21.53,21.53,0,0,0,3.32,1.34,25.7,25.7,0,0,0,3.49.85,20.56,20.56,0,0,0,3.25.3q5.13,0,7.67-1.91a6.44,6.44,0,0,0,2.53-5.48,6.48,6.48,0,0,0-.84-3.35A9.65,9.65,0,0,0,186,33a23.4,23.4,0,0,0-3.53-2.25q-2-1.08-4.39-2.27c-1.65-.84-3.2-1.69-4.63-2.55A19.86,19.86,0,0,1,169.65,23a11.89,11.89,0,0,1-2.5-3.53,10.85,10.85,0,0,1-.91-4.62,10.91,10.91,0,0,1,1.43-5.65,12.07,12.07,0,0,1,3.74-3.95A16.73,16.73,0,0,1,176.69,3a24.12,24.12,0,0,1,6.05-.77c4.68,0,8.09.57,10.23,1.69v6.26q-4.2-2.91-10.79-2.91a18.1,18.1,0,0,0-3.65.38,10.21,10.21,0,0,0-3.24,1.24A7.25,7.25,0,0,0,173,11.07a5.87,5.87,0,0,0-.9,3.31,6.84,6.84,0,0,0,.68,3.15,7.65,7.65,0,0,0,2,2.42A19.86,19.86,0,0,0,178,22.07c1.27.69,2.74,1.44,4.39,2.25S185.69,26,187.21,27a22.72,22.72,0,0,1,4,3.08A13.65,13.65,0,0,1,194,33.8a10.55,10.55,0,0,1,1,4.7,12,12,0,0,1-1.37,6,11.33,11.33,0,0,1-3.71,3.95,16.27,16.27,0,0,1-5.39,2.21,29.59,29.59,0,0,1-6.42.68,26.77,26.77,0,0,1-2.78-.19c-1.11-.12-2.24-.29-3.38-.53a26,26,0,0,1-3.27-.86A10,10,0,0,1,166.18,48.57Z"/>
+                                    <path class="maq-word-fill" d="M214.07,51.29q-7.51,0-12-4.76c-3-3.16-4.49-7.37-4.49-12.6q0-8.55,4.67-13.35t12.62-4.8q7.59,0,11.85,4.67t4.25,13q0,8.12-4.59,13C223.32,49.66,219.21,51.29,214.07,51.29Zm.4-30.94a10.29,10.29,0,0,0-8.28,3.56q-3.06,3.56-3.05,9.82,0,6,3.08,9.51a10.45,10.45,0,0,0,8.25,3.47c3.51,0,6.21-1.13,8.09-3.41s2.84-5.51,2.84-9.7-1-7.51-2.84-9.81S218,20.35,214.47,20.35Z"/>
+                                    <path class="maq-mark-fill" d="M51,3.44H40.31S26.42,38,25.61,40.51h-.17C25.15,39.32,11.1,3.44,11.1,3.44H0v47.5H7.29S7.2,12.86,7,11h.14c.44,2.12,15.47,40,15.47,40h5.43S43,13,43.53,11h.13c-.31,3.65-.46,40-.46,40H51Z"/>
+                                    <path class="maq-word-fill" d="M345.72,51.26h-5.43V46h-.13a11.38,11.38,0,0,1-10.44,6.1q-5.07,0-7.93-2.68a9.32,9.32,0,0,1-2.87-7.13q0-9.49,11.2-11.06l10.17-1.42q0-8.65-7-8.65a16.73,16.73,0,0,0-11.07,4.17V19.73a21,21,0,0,1,11.53-3.18q12,0,12,12.65Zm-5.43-17.47-8.18,1.12a13.43,13.43,0,0,0-5.7,1.87c-1.28.9-1.92,2.48-1.92,4.76a5.18,5.18,0,0,0,1.77,4.06A6.83,6.83,0,0,0,331,47.17a8.7,8.7,0,0,0,6.67-2.83,10.11,10.11,0,0,0,2.64-7.17Z"/>
+                                    <path class="maq-word-fill" d="M369.43,22.82a6.64,6.64,0,0,0-4.11-1.09A6.93,6.93,0,0,0,359.51,25q-2.33,3.28-2.33,8.94V51.24h-5.44V17.32h5.44v7h.13a11.84,11.84,0,0,1,3.54-5.59,8.12,8.12,0,0,1,5.34-2,8.83,8.83,0,0,1,3.24.46Z"/>
+                                    <path class="maq-word-fill" d="M400,35.05H376.05c.09,3.77,1.1,6.69,3.05,8.74a10.47,10.47,0,0,0,8,3.08,16.69,16.69,0,0,0,10.53-3.77v5.1q-4.47,3.24-11.83,3.24-7.19,0-11.29-4.62t-4.11-13q0-7.92,4.49-12.9a14.38,14.38,0,0,1,11.15-5q6.65,0,10.3,4.31t3.64,12Zm-5.57-4.31c0-3.13-.77-5.58-2.26-7.32A7.71,7.71,0,0,0,386,20.8a8.79,8.79,0,0,0-6.53,2.75,12.46,12.46,0,0,0-3.31,7.19Z"/>
+                                    <path class="maq-word-fill" d="M313.57,17.34l-6.89,25.58a13.85,13.85,0,0,0-.56,3h-.27a18.4,18.4,0,0,0-.49-3l-7-25.58h-5l-7.82,25.44a14.72,14.72,0,0,0-.6,3.12h-.26a15.47,15.47,0,0,0-.47-3l-6.89-25L277.2,17H262.1V7l-5.43,1.75V17H241.6V11.79q0-7.18,5.7-7.19a7.19,7.19,0,0,1,3.61.9V.6A10.55,10.55,0,0,0,247,0a10.4,10.4,0,0,0-7.69,3.1,11.43,11.43,0,0,0-3.08,8.43V17h-5.79v4.63h5.79V51h5.4V21.66h15.07V41.74q0,9.93,8.91,9.94a10.55,10.55,0,0,0,5.07-1.06V46a5.74,5.74,0,0,1-3.55,1.12,4.62,4.62,0,0,1-3.84-1.45c-.77-1-1.16-2.6-1.16-4.87V21.66h10.71l9,29.6h5.43l7.59-24.34a14.31,14.31,0,0,0,.69-3.08h.14a15.43,15.43,0,0,0,.53,3.14l7,24.28h5.63l10.17-33.92Z"/>
+                                    <path class="maq-mark-fill" d="M142.36,44.19q6.27-6.76,6.26-18.38,0-10.71-6.11-17.33T126.4,1.85q-10.8,0-17.09,6.83T103,27q0,10.68,6.18,17.33T125.64,51a24.84,24.84,0,0,0,9.57-1.77l1.56,2h8.85l-4.5-5.77C141.54,45,142,44.62,142.36,44.19Zm-16.69-.13a12.79,12.79,0,0,1-10.4-4.84q-4-4.83-4-12.75t4.09-12.82A13.22,13.22,0,0,1,126,8.78q6.72,0,10.55,4.64t3.83,13.15q0,8.25-3.92,12.85l-2.92-3.75H124.6l6,7.66A16.1,16.1,0,0,1,125.67,44.06Z"/>
+                                </svg>
+                                <span class="sr-only">MAQ Software</span>
+                            </span>
+                            <span class="timeline-period">Apr 2021 – Mar 2025 · 4 yrs</span>
                         </div>
-                        <div class="timeline-brand-row"><span class="company-badge" tabindex="0" data-tip="MAQ Software · Enterprise Cloud, Identity &amp; DevOps (2021–2025)"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#DC2626"/><path fill="#FFFFFF" d="M6.8 16.5v-9h2.1l3.1 4.8 3.1-4.8h2.1v9h-2v-5.6L12 15.6l-3.2-4.7v5.6h-2Z"/></svg>MAQ Software</span><span class="cert-track">Identity &amp; Zero Trust</span></div>
-                        <p class="timeline-desc">Global Admin for Entra ID tenant driving ISO 27001 readiness, Conditional Access, and automated governance reporting.</p>
-                        <div class="timeline-metrics"><span class="t-metric">Global Admin</span><span class="t-metric">Purview + Power BI</span><span class="t-metric">Graph API</span></div>
+                        <h3 class="timeline-role">Lead Systems Engineer</h3>
+                        <p class="timeline-desc">3× promoted (System → Senior → Lead) across Entra ID, Azure/AWS &amp; CI/CD.</p>
+                        <details class="clean-expander timeline-expander">
+                            <summary>3 promotions · Progression &amp; highlights</summary>
+                            <div class="timeline-expander-inner">
+                                <ol class="maq-progression" aria-label="Promotions at MAQ Software">
+                                    <li>
+                                        <div class="maq-step-head"><strong>Lead Systems Engineer</strong><span>Mar 2025</span></div>
+                                        <p>Entra ID Global Admin, ISO 27001 readiness &amp; Purview/Graph governance.</p>
+                                    </li>
+                                    <li>
+                                        <div class="maq-step-head"><strong>Senior Systems Engineer</strong><span>Mar 2024 – Mar 2025</span></div>
+                                        <p>Scaled GitLab → Azure DevOps CI/CD migrations &amp; Azure network hardening.</p>
+                                    </li>
+                                    <li>
+                                        <div class="maq-step-head"><strong>System Engineer</strong><span>Apr 2021 – Mar 2024</span></div>
+                                        <p>Hybrid Azure/AWS enterprise networking &amp; Terraform/ARM automation.</p>
+                                    </li>
+                                </ol>
+                                <div class="timeline-metrics"><span class="t-metric">Entra Global Admin</span><span class="t-metric">CI/CD migrations</span><span class="t-metric">Terraform / ARM</span><span class="t-metric">Purview + Graph</span></div>
+                                <ul class="clean-expander-list">
+                                    <li>Enforced Conditional Access, MFA/passwordless hardening &amp; PIM reviews tenant-wide.</li>
+                                    <li>Built automated compliance reporting pipelines via Graph API, Purview &amp; Power BI.</li>
+                                    <li>Migrated hundreds of projects from GitLab to Azure DevOps, improving reliability and spend.</li>
+                                    <li>Designed multi-site VNets, NSGs, Private Link &amp; secure virtual desktop infrastructure.</li>
+                                </ul>
+                            </div>
+                        </details>
                     </article>
-
-                    <article class="timeline-item spotlight reveal">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <div class="timeline-meta">
-                            <h3 class="timeline-role">Senior Systems Engineer</h3>
-                            <span class="timeline-period">Mar 2024 – Mar 2025</span>
-                        </div>
-                        <div class="timeline-brand-row"><span class="company-badge" tabindex="0" data-tip="MAQ Software · Enterprise Cloud, Identity &amp; DevOps (2021–2025)"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#DC2626"/><path fill="#FFFFFF" d="M6.8 16.5v-9h2.1l3.1 4.8 3.1-4.8h2.1v9h-2v-5.6L12 15.6l-3.2-4.7v5.6h-2Z"/></svg>MAQ Software</span><span class="cert-track">Cloud &amp; DevOps</span></div>
-                        <p class="timeline-desc">Scaled CI/CD migrations, hardened Azure networking, and automated cloud provisioning across engineering teams.</p>
-                        <div class="timeline-metrics"><span class="t-metric">CI/CD migrations</span><span class="t-metric">Steadier delivery</span><span class="t-metric">Lower cloud spend</span></div>
-                    </article>
-
-                    <article class="timeline-item spotlight reveal">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <div class="timeline-meta">
-                            <h3 class="timeline-role">System Engineer</h3>
-                            <span class="timeline-period">Apr 2021 – Mar 2024</span>
-                        </div>
-                        <div class="timeline-brand-row"><span class="company-badge" tabindex="0" data-tip="MAQ Software · Enterprise Cloud, Identity &amp; DevOps (2021–2025)"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#DC2626"/><path fill="#FFFFFF" d="M6.8 16.5v-9h2.1l3.1 4.8 3.1-4.8h2.1v9h-2v-5.6L12 15.6l-3.2-4.7v5.6h-2Z"/></svg>MAQ Software</span><span class="cert-track">Azure &amp; AWS Infra</span></div>
-                        <p class="timeline-desc">Architected hybrid networks supporting a large enterprise workforce with Terraform/ARM and led cross-location teams.</p>
-                        <div class="timeline-metrics"><span class="t-metric">Enterprise scale</span><span class="t-metric">Cross-site teams</span><span class="t-metric">Terraform / ARM</span></div>
-                    </article>
-                </div>
                 </div>
             </div>
         </section>
@@ -1172,11 +1200,13 @@
              ============================================================== -->
         <section id="certifications" class="section">
             <div class="container">
-                <header class="section-header reveal">
-                    <p class="section-kicker">Verified Credentials</p>
-                    <h2 class="section-title">Google Cloud &amp; Microsoft <span class="aaa-ring-text">certified</span></h2>
+                <header class="section-header section-header-row reveal">
+                    <div class="section-head-left">
+                        <p class="section-kicker">Verified Credentials</p>
+                        <h2 class="section-title">Google Cloud &amp; Microsoft <span class="aaa-ring-text">certified</span></h2>
+                    </div>
                     <p class="section-desc">
-                        22 Google Skills badges (Diamond League · 17,489 pts) covering Cybersecurity, Agentic AI, ADK, MCP &amp; Model Armor, ISC2 Candidate (2026–2027), plus 8 Microsoft credentials — expand any row to inspect coverage.
+                        22 Google Skills badges (Diamond · 17,489 pts), ISC2 Candidate &amp; 8 Microsoft credentials — expand any row for details.
                     </p>
                 </header>
 
@@ -1187,19 +1217,29 @@
                             <span class="certs-donut-meta">31 badges &amp; certs</span>
                         </div>
                         <div class="aaa-spectrum-rule" aria-hidden="true"></div>
+                        <p class="certs-donut-hint">Select any slice or domain to filter credentials</p>
                         <div class="certs-donut-body">
-                            <div class="certs-conic-ring" role="img" aria-label="Domain breakdown: 31 Google Skills badges, ISC2 Candidate, and Microsoft certifications across Cloud, Identity, SecOps, GRC, and Agentic AI">
-                                <div class="certs-conic-hole">
-                                    <strong>31</strong>
-                                    <span>badges+certs</span>
-                                </div>
+                            <div class="certs-donut-wrap">
+                                <svg class="certs-donut-svg" id="certs-donut-svg" viewBox="0 0 146 146" role="group" aria-label="Filter certifications by domain">
+                                    <g transform="rotate(-90 73 73)">
+                                        <circle class="certs-donut-seg" cx="73" cy="73" r="56" fill="none" stroke="#4285f4" stroke-width="24" stroke-dasharray="84.46 351.86" stroke-dashoffset="0" data-cert-domain="cloud" role="button" tabindex="0" aria-pressed="false" aria-label="Filter by Cloud and Network (25%)"></circle>
+                                        <circle class="certs-donut-seg" cx="73" cy="73" r="56" fill="none" stroke="#ea4335" stroke-width="24" stroke-dasharray="49.28 351.86" stroke-dashoffset="-87.96" data-cert-domain="identity" role="button" tabindex="0" aria-pressed="false" aria-label="Filter by Identity and Zero-Trust (15%)"></circle>
+                                        <circle class="certs-donut-seg" cx="73" cy="73" r="56" fill="none" stroke="#fbbc04" stroke-width="24" stroke-dasharray="49.28 351.86" stroke-dashoffset="-140.74" data-cert-domain="secops" role="button" tabindex="0" aria-pressed="false" aria-label="Filter by SecOps and Threat Hunting (15%)"></circle>
+                                        <circle class="certs-donut-seg" cx="73" cy="73" r="56" fill="none" stroke="#34a853" stroke-width="24" stroke-dasharray="31.69 351.86" stroke-dashoffset="-193.52" data-cert-domain="grc" role="button" tabindex="0" aria-pressed="false" aria-label="Filter by GRC and Data Protection (10%)"></circle>
+                                        <circle class="certs-donut-seg seg-ink" cx="73" cy="73" r="56" fill="none" stroke-width="24" stroke-dasharray="119.65 351.86" stroke-dashoffset="-228.71" data-cert-domain="ai" role="button" tabindex="0" aria-pressed="false" aria-label="Filter by Agentic AI, ADK and Model Armor (35%)"></circle>
+                                    </g>
+                                </svg>
+                                <button type="button" class="certs-donut-center" id="certs-donut-reset" aria-label="Show all 31 badges and certifications">
+                                    <strong id="certs-donut-count">31</strong>
+                                    <span id="certs-donut-label">badges+certs</span>
+                                </button>
                             </div>
                             <ul class="certs-legend">
-                                <li><span class="legend-dot" style="background:#4285f4" aria-hidden="true"></span><span>Cloud &amp; Network</span><span class="legend-pct" style="color:#4285f4">~25%</span></li>
-                                <li><span class="legend-dot" style="background:#ea4335" aria-hidden="true"></span><span>Identity &amp; Zero-Trust</span><span class="legend-pct" style="color:#ea4335">~15%</span></li>
-                                <li><span class="legend-dot" style="background:#fbbc04" aria-hidden="true"></span><span>SecOps &amp; Threat Hunting</span><span class="legend-pct" style="color:#fbbc04">~15%</span></li>
-                                <li><span class="legend-dot" style="background:#34a853" aria-hidden="true"></span><span>GRC &amp; Data Protection</span><span class="legend-pct" style="color:#34a853">~10%</span></li>
-                                <li><span class="legend-dot legend-dot-ink" aria-hidden="true"></span><span>Agentic AI, ADK &amp; Armor</span><span class="legend-pct">~35%</span></li>
+                                <li><button type="button" class="certs-legend-btn" data-cert-domain="cloud" aria-pressed="false"><span class="legend-dot" style="background:#4285f4" aria-hidden="true"></span><span>Cloud &amp; Network</span><span class="legend-pct">~25%</span></button></li>
+                                <li><button type="button" class="certs-legend-btn" data-cert-domain="identity" aria-pressed="false"><span class="legend-dot" style="background:#ea4335" aria-hidden="true"></span><span>Identity &amp; Zero-Trust</span><span class="legend-pct">~15%</span></button></li>
+                                <li><button type="button" class="certs-legend-btn" data-cert-domain="secops" aria-pressed="false"><span class="legend-dot" style="background:#fbbc04" aria-hidden="true"></span><span>SecOps &amp; Threat Hunting</span><span class="legend-pct">~15%</span></button></li>
+                                <li><button type="button" class="certs-legend-btn" data-cert-domain="grc" aria-pressed="false"><span class="legend-dot" style="background:#34a853" aria-hidden="true"></span><span>GRC &amp; Data Protection</span><span class="legend-pct">~10%</span></button></li>
+                                <li><button type="button" class="certs-legend-btn" data-cert-domain="ai" aria-pressed="false"><span class="legend-dot legend-dot-ink" aria-hidden="true"></span><span>Agentic AI, ADK &amp; Armor</span><span class="legend-pct">~35%</span></button></li>
                             </ul>
                         </div>
                         <a class="aaa-ghost-pill" href="https://www.skills.google/public_profiles/811247a3-b945-4442-bb47-a09a9c6648e4" target="_blank" rel="noopener noreferrer">
@@ -1208,8 +1248,12 @@
                     </aside>
 
                     <div class="certs-list reveal">
-                    <div class="cert-item spotlight open">
-                        <button class="cert-trigger" type="button" aria-expanded="true" aria-controls="cert-gcp-ai">
+                    <div class="certs-filter-bar" id="certs-filter-bar" aria-live="polite" hidden>
+                        <span class="certs-filter-status" id="certs-filter-status"></span>
+                        <button type="button" class="certs-filter-clear" id="certs-filter-clear">Show all (10) &times;</button>
+                    </div>
+                    <div class="cert-item spotlight" data-cert-domains="ai">
+                        <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-gcp-ai">
                             <span class="cert-emblem" tabindex="0" data-tip="Google Cloud · 16 Agentic AI, ADK, MCP &amp; Model Armor Badges" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gemCert" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs><path fill="url(#gemCert)" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg><span>GCP-AI</span></span>
                             <span class="cert-title">Google Cloud Agentic AI, ADK, MCP &amp; Model Armor (16 New Badges)</span>
                             <span class="cert-date">Dec 2026</span>
@@ -1218,8 +1262,32 @@
                         <div class="cert-panel" id="cert-gcp-ai">
                             <div class="cert-panel-inner">
                                 <div class="cert-panel-content">
-                                    <p><strong>AI Security &amp; Governance (4):</strong> <em>Secure Agent Egress with Agent Gateway and Model Armor</em>, <em>Model Armor: Securing AI Deployments</em>, <em>Google Cloud Agent Governance and Security</em>, and <em>Secure Enterprise AI Agents</em>.</p>
-                                    <p style="margin-top:0.45rem"><strong>ADK, MCP &amp; Multi-Agent Systems (12):</strong> <em>Build Collaborative Multi-Agent Systems with ADK &amp; MCP</em>, <em>Use Agent Skills with Multi-Agent Systems</em>, <em>Build and Deploy Agents in Production</em>, <em>Build Agent Skills with Google</em>, <em>Engineer AI Agents with ADK</em>, <em>Build Your First Agent with ADK</em>, <em>Deploy Your First Agent</em>, <em>Manage Agent Memory and State</em>, <em>Optimize Agent Behavior</em>, <em>Create Your First Gemini Application</em>, <em>Enterprise Agents and Use Cases</em>, and <em>Agent Fundamentals</em>.</p>
+                                    <div class="cert-badge-group">
+                                        <p class="cert-badge-group-title">AI Security &amp; Governance (4)</p>
+                                        <div class="cert-badge-chips">
+                                            <span class="cert-badge-chip">Secure Agent Egress with Agent Gateway and Model Armor</span>
+                                            <span class="cert-badge-chip">Model Armor: Securing AI Deployments</span>
+                                            <span class="cert-badge-chip">Google Cloud Agent Governance and Security</span>
+                                            <span class="cert-badge-chip">Secure Enterprise AI Agents</span>
+                                        </div>
+                                    </div>
+                                    <div class="cert-badge-group">
+                                        <p class="cert-badge-group-title">ADK, MCP &amp; Multi-Agent Systems (12)</p>
+                                        <div class="cert-badge-chips">
+                                            <span class="cert-badge-chip">Build Collaborative Multi-Agent Systems with ADK &amp; MCP</span>
+                                            <span class="cert-badge-chip">Use Agent Skills with Multi-Agent Systems</span>
+                                            <span class="cert-badge-chip">Build and Deploy Agents in Production</span>
+                                            <span class="cert-badge-chip">Build Agent Skills with Google</span>
+                                            <span class="cert-badge-chip">Engineer AI Agents with ADK</span>
+                                            <span class="cert-badge-chip">Build Your First Agent with ADK</span>
+                                            <span class="cert-badge-chip">Deploy Your First Agent</span>
+                                            <span class="cert-badge-chip">Manage Agent Memory and State</span>
+                                            <span class="cert-badge-chip">Optimize Agent Behavior</span>
+                                            <span class="cert-badge-chip">Create Your First Gemini Application</span>
+                                            <span class="cert-badge-chip">Enterprise Agents and Use Cases</span>
+                                            <span class="cert-badge-chip">Agent Fundamentals</span>
+                                        </div>
+                                    </div>
                                     <span class="cert-note">
                                         <span class="material-symbols-rounded" style="font-size:15px" aria-hidden="true">verified</span>
                                         <a href="https://www.skills.google/public_profiles/811247a3-b945-4442-bb47-a09a9c6648e4" target="_blank" rel="noopener noreferrer">Diamond League · 17,489 pts · 22 badges on Google Skills ↗</a>
@@ -1229,7 +1297,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="cloud secops">
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-gcp-cyber">
                             <span class="cert-emblem" tabindex="0" data-tip="Google Cloud · 5-course Cybersecurity Certificate" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M15.6 8.3a4.6 4.6 0 0 0-7.5 1.1L5.8 7.6a7.4 7.4 0 0 1 12.1-1.3l-2.3 2Z"/><path fill="#4285F4" d="M17.9 6.3A7.3 7.3 0 0 1 19 10c2 .5 3.4 2.3 3.4 4.4 0 2.5-2 4.6-4.6 4.6h-5.3v-2.8h5.3a1.8 1.8 0 0 0 .2-3.6l-1.2-.2-.2-1.2a4.6 4.6 0 0 0-1-2.9l2.3-2Z"/><path fill="#34A853" d="M6.8 19a5.2 5.2 0 0 1-1-10.3l2.3 1.8a2.4 2.4 0 0 0-.3 4.7V19H6.8Z"/><rect x="6.8" y="16.2" width="5.7" height="2.8" rx="0.6" fill="#FBBC05"/></svg><span>GCP-SEC</span></span>
                             <span class="cert-title">Google Cloud Cybersecurity Certificate (5 Courses + Automation Skill Badge)</span>
@@ -1249,7 +1317,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="grc secops cloud">
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-isc2-cand">
                             <span class="cert-emblem" tabindex="0" data-tip="ISC2 Candidate · Pursuing ISC2 Certification Track" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34D399" d="M12 2 4 5.5v5.8c0 5 3.4 9.6 8 10.7 4.6-1.1 8-5.7 8-10.7V5.5L12 2Z"/><path fill="none" stroke="#062018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12.2 2.2 2.3 4.4-4.7"/></svg><span>ISC2</span></span>
                             <span class="cert-title">ISC2 Candidate — Active Cybersecurity Certification Track</span>
@@ -1269,7 +1337,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="grc">
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-sc401">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Purview DLP &amp; Info Protection (SC-401)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>SC-401</span></span>
                             <span class="cert-title">Microsoft Certified: Information Security Administrator Associate</span>
@@ -1289,7 +1357,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="identity">
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-sc300">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Entra ID, Conditional Access &amp; PIM (SC-300)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>SC-300</span></span>
                             <span class="cert-title">Microsoft Certified: Identity and Access Administrator Associate</span>
@@ -1305,7 +1373,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="cloud identity" data-cert-extra="true" hidden>
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-az700">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Azure VNets, NSGs &amp; Private Link (AZ-700)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>AZ-700</span></span>
                             <span class="cert-title">Microsoft Certified: Azure Network Engineer Associate</span>
@@ -1321,7 +1389,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="cloud" data-cert-extra="true" hidden>
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-az140">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Azure Virtual Desktop Specialty (AZ-140)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>AZ-140</span></span>
                             <span class="cert-title">Microsoft Certified: Azure Virtual Desktop Specialty</span>
@@ -1337,7 +1405,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="cloud identity" data-cert-extra="true" hidden>
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-az500">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Defender for Cloud, Key Vault &amp; Security (AZ-500)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>AZ-500</span></span>
                             <span class="cert-title">Microsoft Certified: Azure Security Engineer Associate</span>
@@ -1353,7 +1421,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="secops" data-cert-extra="true" hidden>
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-sc200">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Sentinel SIEM, KQL &amp; Defender XDR (SC-200)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>SC-200</span></span>
                             <span class="cert-title">Microsoft Certified: Security Operations Analyst Associate</span>
@@ -1369,7 +1437,7 @@
                         </div>
                     </div>
 
-                    <div class="cert-item spotlight">
+                    <div class="cert-item spotlight" data-cert-domains="cloud" data-cert-extra="true" hidden>
                         <button class="cert-trigger" type="button" aria-expanded="false" aria-controls="cert-az104">
                             <span class="cert-emblem" tabindex="0" data-tip="Microsoft · Azure Compute, Storage &amp; RBAC Admin (AZ-104)" data-tip-pos="right"><svg class="brand-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg><span>AZ-104</span></span>
                             <span class="cert-title">Microsoft Certified: Azure Administrator Associate</span>
@@ -1384,58 +1452,31 @@
                             </div>
                         </div>
                     </div>
+                    <button type="button" class="certs-more-toggle" id="certs-more-toggle" aria-expanded="false">
+                        <span id="certs-more-label">Show all 10 credentials (+5 Microsoft Azure &amp; SecOps certs)</span>
+                        <span class="material-symbols-rounded" id="certs-more-icon" aria-hidden="true">expand_more</span>
+                    </button>
                 </div>
                 </div>
             </div>
         </section>
 
         <!-- ==============================================================
-             INTERACTIVE SECURITY LAB (MINI-GAME, QUIPS & DAILY BRIEF)
+             COMPACT INTERACTIVE SECURITY BREAK (OPENS AEGIS SECBOT)
              ============================================================== -->
         <section id="sec-lab" class="section sec-lab-section aaa-band-alt">
             <div class="container">
-                <header class="section-header reveal">
-                    <p class="section-kicker">Interactive Break</p>
-                    <h2 class="section-title">Hands-on <span class="aaa-ring-text">Security Lab</span> &amp; Daily Brief</h2>
-                    <p class="section-desc">
-                        Quick hands-on security mini-game, rotating CloudSec humor, and a link to my automated daily threat briefing.
-                    </p>
-                </header>
-
-                <div class="lab-grid reveal">
-                    <article class="lab-card spotlight" aria-live="polite">
-                        <div class="lab-card-top">
-                            <span class="doc-badge lab-badge-game">Mini-Game · 4 Rounds</span>
-                            <span class="lab-score" id="lab-game-score">Score: 0/4</span>
-                        </div>
-                        <h3 class="lab-title">Spot the Risk</h3>
-                        <p class="lab-prompt" id="lab-game-prompt">Loading scenario...</p>
-                        <div class="lab-choices" id="lab-game-choices"></div>
-                        <p class="lab-feedback" id="lab-game-feedback"></p>
-                        <div class="lab-actions">
-                            <button class="btn-secondary lab-btn" id="lab-game-next" type="button" hidden>Next Scenario</button>
-                            <button class="btn-secondary lab-btn" id="lab-game-reset" type="button" hidden>Play Again</button>
-                        </div>
-                    </article>
-
-                    <article class="lab-card spotlight lab-card-side">
-                        <div class="lab-card-top">
-                            <span class="doc-badge lab-badge-meme">Infosec Quip</span>
-                            <button class="lab-chip-btn" id="lab-snow-toggle" type="button" aria-pressed="false">
-                                <span aria-hidden="true">❄</span> Festive Mode
-                            </button>
-                        </div>
-                        <blockquote class="lab-quote" id="lab-quip-text">
-                            &ldquo;It&rsquo;s not DNS. There&rsquo;s no way it&rsquo;s DNS. It was DNS.&rdquo;
-                        </blockquote>
-                        <p class="lab-quip-tag" id="lab-quip-tag">#DNS · Classic Incident Law</p>
-                        <div class="lab-actions lab-actions-split">
-                            <button class="btn-secondary lab-btn" id="lab-quip-next" type="button">Shuffle Quip</button>
-                            <a class="doc-cta" href="sparks/daily-news">
-                                Daily Security Brief <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                            </a>
-                        </div>
-                    </article>
+                <div class="sec-lab-compact spotlight reveal">
+                    <div class="sec-lab-compact-copy">
+                        <p class="section-kicker" style="margin-bottom:0.35rem">Interactive Break</p>
+                        <h2 class="sec-lab-compact-title">Test your instincts or catch the <span class="aaa-ring-text">daily threat brief</span></h2>
+                        <p class="sec-lab-compact-desc">Jump straight into Aegis&rsquo;s 10-question security quiz, live cyber &amp; AI radar, or the automated morning brief.</p>
+                    </div>
+                    <div class="sec-lab-compact-actions">
+                        <button class="btn btn-primary" type="button" data-open-secbot="quiz">Start Security Quiz</button>
+                        <button class="btn btn-secondary" type="button" data-open-secbot="radar">Open Live Radar</button>
+                        <a class="btn btn-secondary" href="sparks/daily-news">Daily Brief →</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1445,55 +1486,59 @@
              ============================================================== -->
         <section id="documents" class="section">
             <div class="container">
-                <header class="section-header reveal">
-                    <p class="section-kicker">Downloads &amp; Briefings</p>
-                    <h2 class="section-title">Executive resumes &amp; <span class="aaa-ring-text">briefings</span></h2>
+                <header class="section-header section-header-row reveal">
+                    <div class="section-head-left">
+                        <p class="section-kicker">Downloads &amp; Briefings</p>
+                        <h2 class="section-title">Resume &amp; <span class="aaa-ring-text">cover letter</span></h2>
+                    </div>
                     <p class="section-desc">
-                        Up-to-date resume formats and cover letter ready for hiring teams and technical leaders.
+                        Up-to-date documents ready for hiring teams and technical leaders.
                     </p>
                 </header>
 
-                <div class="docs-grid reveal">
-                    <a class="doc-card spotlight" href="Chinmay_Dhok_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
-                        <div class="doc-top">
+                <div class="docs-grid docs-grid-compact reveal">
+                    <a class="doc-card doc-card-row spotlight" href="Chinmay_Dhok_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
+                        <div class="doc-row-main">
                             <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">article</span></span>
+                            <div class="doc-row-copy">
+                                <h3>Modern Resume (2026)</h3>
+                                <p>ATS-optimized 2-page layout covering org-wide security, clean audits &amp; verified projects.</p>
+                            </div>
+                        </div>
+                        <div class="doc-row-right">
                             <span class="doc-badge">PDF · 2026</span>
+                            <span class="doc-cta">Open PDF <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
                         </div>
-                        <h3>Modern Resume (2026)</h3>
-                        <p>ATS-optimized 2-page layout highlighting 4-pillar security ownership, Google Cloud Cybersecurity Certificate, and verified public projects.</p>
-                        <span class="doc-cta">Open PDF <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
                     </a>
 
-                    <a class="doc-card spotlight" href="cover-letter">
-                        <div class="doc-top">
+                    <a class="doc-card doc-card-row spotlight" href="cover-letter">
+                        <div class="doc-row-main">
                             <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">edit_document</span></span>
+                            <div class="doc-row-copy">
+                                <h3>Cover Letter</h3>
+                                <p>Concise narrative outlining end-to-end Zero-Trust, compliance delivery &amp; AI SecOps.</p>
+                            </div>
+                        </div>
+                        <div class="doc-row-right">
                             <span class="doc-badge">Interactive</span>
+                            <span class="doc-cta">Read <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
                         </div>
-                        <h3>Cover Letter</h3>
-                        <p>Structured executive narrative outlining Zero-Trust architecture, enterprise compliance delivery, and AI SecOps outcomes.</p>
-                        <span class="doc-cta">Read Cover Letter <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-                    </a>
-
-                    <a class="doc-card spotlight" href="archived/Chinmay_Dhok_Resume_Classic.pdf" target="_blank" rel="noopener noreferrer">
-                        <div class="doc-top">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">account_balance</span></span>
-                            <span class="doc-badge">Archived · Full</span>
-                        </div>
-                        <h3>Classic Resume (Full)</h3>
-                        <p>Traditional multi-section format with expanded paragraph descriptions of past systems and infrastructure engagements.</p>
-                        <span class="doc-cta">Open PDF <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-                    </a>
-
-                    <a class="doc-card spotlight" href="archived/Chinmay_Dhok_Resume_Classic_Summary.pdf" target="_blank" rel="noopener noreferrer">
-                        <div class="doc-top">
-                            <span class="card-icon" aria-hidden="true"><span class="material-symbols-rounded" aria-hidden="true">bolt</span></span>
-                            <span class="doc-badge">Archived · Summary</span>
-                        </div>
-                        <h3>Classic Resume (Summary)</h3>
-                        <p>Concise traditional summary emphasizing core cloud architecture, governance, and DevSecOps milestones.</p>
-                        <span class="doc-cta">Open PDF <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
                     </a>
                 </div>
+
+                <details class="clean-expander docs-archive-expander reveal">
+                    <summary>Archived classic resume formats (2)</summary>
+                    <div class="docs-archive-links">
+                        <a class="docs-archive-item" href="archived/Chinmay_Dhok_Resume_Classic.pdf" target="_blank" rel="noopener noreferrer">
+                            <strong>Classic Resume (Full) ↗</strong>
+                            <span>Traditional multi-section format with expanded project descriptions.</span>
+                        </a>
+                        <a class="docs-archive-item" href="archived/Chinmay_Dhok_Resume_Classic_Summary.pdf" target="_blank" rel="noopener noreferrer">
+                            <strong>Classic Resume (Summary) ↗</strong>
+                            <span>Concise traditional summary highlighting cloud, governance &amp; DevSecOps.</span>
+                        </a>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -1504,14 +1549,16 @@
             <div class="container">
                 <div class="aaa-cta-banner reveal">
                     <div class="aaa-cta-glow" aria-hidden="true"></div>
-                    <p class="section-kicker">Security Architecture · Cloud · AppSec · CodeSec · GRC</p>
-                    <h2 id="cta-architect-title" class="aaa-cta-heading">
-                        Don&rsquo;t bolt security on.<br>
-                        <span class="aaa-ring-text">Architect it.</span>
-                    </h2>
-                    <p class="aaa-cta-lede">
-                        Looking for a hands-on security engineer who pairs multi-cloud Zero-Trust guardrails with Python, Terraform, and governed AI workflows? Let&rsquo;s connect.
-                    </p>
+                    <div class="aaa-cta-copy">
+                        <p class="section-kicker">Security Architecture · Cloud · AppSec · CodeSec · GRC</p>
+                        <h2 id="cta-architect-title" class="aaa-cta-heading">
+                            Don&rsquo;t bolt security on.<br>
+                            <span class="aaa-ring-text">Architect it.</span>
+                        </h2>
+                        <p class="aaa-cta-lede">
+                            Looking for a hands-on security engineer who pairs multi-cloud Zero-Trust guardrails with Python, Terraform, and governed AI workflows? Let&rsquo;s connect.
+                        </p>
+                    </div>
                     <div class="aaa-cta-actions">
                         <a href="Chinmay_Dhok_Resume_2026.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download 2026 Resume ↗</a>
                         <a href="strategic-playbook" class="btn btn-secondary">Read Strategic Playbook →</a>
@@ -1554,6 +1601,7 @@
                         <li><a href="#experience">Experience</a></li>
                         <li><a href="#certifications">Certifications</a></li>
                         <li><a href="#documents">Documents</a></li>
+                        <li><a href="parents">Family / मराठी</a></li>
                     </ul>
                 </div>
 
@@ -1563,6 +1611,7 @@
                         <li><a href="mailto:chinmaydhok2013@gmail.com">chinmaydhok2013@gmail.com</a></li>
                         <li><a href="https://linkedin.com/in/chinmaydhok" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                         <li><a href="https://github.com/chinmay-dhok" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://g.dev/chinmaydhok" target="_blank" rel="noopener noreferrer">Google Dev</a></li>
                         <li><a href="strategic-playbook">Strategic Playbook</a></li>
                         <li><a href="gemini-spark">Gemini Tasks</a></li>
                         <li><a href="job-prep">Job Prep Studio</a></li>
@@ -1581,7 +1630,7 @@
         </div>
     </footer>
 
-    <script src="portfolio.js?v=24" defer></script>
-    <script src="secbot.js?v=8" defer></script>
+    <script src="portfolio.js?v=30" defer></script>
+    <script src="secbot.js?v=16" defer></script>
 </body>
 </html>

@@ -39,14 +39,20 @@
         });
     }
 
-    // 2. Sticky Navbar Scroll State
+    // 2. Sticky Navbar Scroll State + 120Hz Smooth-Scroll Transition Guard
     const navbar = document.querySelector('.navbar');
     let ticking = false;
+    let scrollEndTimer = null;
     const onScroll = () => {
         if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 12);
         ticking = false;
     };
     window.addEventListener('scroll', () => {
+        document.documentElement.classList.add('is-scrolling');
+        if (scrollEndTimer) window.clearTimeout(scrollEndTimer);
+        scrollEndTimer = window.setTimeout(() => {
+            document.documentElement.classList.remove('is-scrolling');
+        }, 120);
         if (!ticking) {
             window.requestAnimationFrame(onScroll);
             ticking = true;
@@ -149,11 +155,27 @@
             } catch {}
         };
         sendEvent('pageview');
+        try {
+            const sp = new URLSearchParams(window.location.search);
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => {
+                const v = sp.get(k);
+                if (v) sessionStorage.setItem(`cd_${k}`, v.slice(0, 64));
+            });
+            const isStandaloneNow = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (isStandaloneNow && !sessionStorage.getItem('cd_pwa_launch_sent')) {
+                sessionStorage.setItem('cd_pwa_launch_sent', '1');
+                sendEvent('pwa_launch_standalone');
+            }
+        } catch {}
+        window.addEventListener('appinstalled', () => sendEvent('pwa_install'));
         document.addEventListener('click', (e) => {
             const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
             if (!a) return;
-            const href = a.getAttribute('href') || '';
-            if (href.endsWith('.pdf')) sendEvent('resume_download');
+            const href = (a.getAttribute('href') || '').toLowerCase();
+            if (href.endsWith('.pdf') && href.includes('resume')) sendEvent('resume_download');
+            else if (a.classList.contains('link-card') || a.classList.contains('compact-dir-row') || a.classList.contains('spark-row')) {
+                sendEvent('project_click');
+            }
         });
     }
 })();
