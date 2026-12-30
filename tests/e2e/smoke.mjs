@@ -170,6 +170,16 @@ try {
     const res = await fetch(`${baseUrl}/definitely-missing-page-e2e`);
     assert(res.status === 404, `Expected 404, got ${res.status}`);
   });
+
+  await runCheck('Ecosystem Switcher button opens menu on /', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+    await page.click('#eco-switcher-btn');
+    const visible = await page.locator('#eco-switcher-menu').isVisible();
+    assert(visible, 'Ecosystem switcher menu did not open on click');
+    await ctx.close();
+  });
 } finally {
   await browser.close();
   server.close();

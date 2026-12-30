@@ -1408,3 +1408,171 @@ html.is-scrolling .compact-dir-row {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Ecosystem Switcher & Standalone Dock ---------- */
+.eco-switcher-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.eco-menu {
+    position: fixed;
+    top: 72px;
+    right: 20px;
+    z-index: 1600;
+    width: min(332px, calc(100vw - 24px));
+    padding: 14px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    -webkit-backdrop-filter: blur(24px) saturate(1.18);
+    backdrop-filter: blur(24px) saturate(1.18);
+    box-shadow: var(--shadow-md);
+}
+.eco-menu[hidden] {
+    display: none;
+}
+
+.eco-menu-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin: 0 0 10px 2px;
+}
+
+.eco-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.eco-menu-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 10px 6px;
+    border-radius: 14px;
+    background: var(--surface-variant);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 150ms ease, transform 150ms ease;
+}
+.eco-menu-tile:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+}
+.eco-menu-tile.is-current {
+    border-color: var(--primary);
+}
+.eco-menu-tile strong {
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.eco-menu-sub {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
+}
+.eco-menu-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.eco-menu-quick {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.eco-menu-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-variant);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: border-color 150ms ease, color 150ms ease;
+}
+.eco-menu-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.eco-dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 1500;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--nav-capsule-bg);
+    border: 1px solid var(--nav-capsule-border);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    backdrop-filter: blur(24px) saturate(1.2);
+    box-shadow: var(--shadow-md);
+}
+
+.eco-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: background-color 150ms ease, color 150ms ease;
+}
+.eco-dock-item.is-active {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+body.has-eco-dock {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+}
+
+body.has-eco-dock #secbot-fab,
+body.has-eco-dock .secbot-fab {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco-menu-tile,
+    .eco-menu-chip,
+    .eco-dock-item {
+        transition-duration: 0.01ms !important;
+    }
+}
