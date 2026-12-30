@@ -1639,7 +1639,8 @@
                 e.preventDefault();
                 items[items.length - 1].focus();
             } else if (e.key === 'Tab') {
-                setEcoOpen(false);
+                e.preventDefault();
+                setEcoOpen(false, true);
             } else if (e.key === 'Escape') {
                 e.preventDefault();
                 setEcoOpen(false, true);
