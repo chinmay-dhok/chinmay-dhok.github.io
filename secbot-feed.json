@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-29T19:59:44Z",
+  "updated_at": "2026-12-30T06:34:15Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-      "detail": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal…",
-      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "detail": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL…",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "detail": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands…",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "detail": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in…",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
       "cta": "Read Report"
     },
     {
@@ -38,23 +38,23 @@
     },
     {
       "tag": "LIVE · KREBS",
-      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
-      "detail": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a…",
-      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "title": "Happy 17th Birthday to KrebsOnSecurity.com",
+      "detail": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on…",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
       "cta": "Read Investigation"
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar…",
-      "detail": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove…",
-      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and…",
+      "detail": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation…",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Wyoming declares state of emergency after flood of cyberattacks",
-      "detail": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems…",
-      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "detail": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands…",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
       "cta": "Read Report"
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Removing a fraud prevention test from Claude",
-      "detail": "Front-page engineering & AI discussion (1064 pts · 739 comments on HN).",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "detail": "Front-page engineering & AI discussion (495 pts · 124 comments on HN).",
+      "url": "https://github.com/simeronAI/marlin",
       "cta": "Open Story"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
-      "detail": "Front-page engineering & AI discussion (723 pts · 315 comments on HN).",
-      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "detail": "Front-page engineering & AI discussion (211 pts · 33 comments on HN).",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-      "detail": "Front-page engineering & AI discussion (612 pts · 346 comments on HN).",
-      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "title": "Troomi: “Military-grade security” for kids, zero-grade security in practice",
+      "detail": "Front-page engineering & AI discussion (156 pts · 56 comments on HN).",
+      "url": "https://pentester.ca/blog/troomi",
       "cta": "Open Story"
     }
   ]
