@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./shared-page.css?v=21">
+    <link rel="stylesheet" href="./shared-page.css?v=23">
     <link rel="stylesheet" href="/secbot.css?v=4">
 </head>
 <body data-theme="dark">
@@ -94,6 +94,8 @@
                     <div class="surface-card surface-card-hover reveal">
                         <h2>2. First-Party Telemetry &amp; Hashed Visitor IPs</h2>
                         <p>First-party logs in Cloudflare D1 record event type, page path, referrer domain, device category, <strong>daily-salted SHA-256 hashed IP (<code>h:…</code>)</strong> — zero raw plaintext IPs stored — approximate city/region/country, timezone, ASN/network org, edge colo, TLS/HTTP protocol, and browser User-Agent strictly for security monitoring and site analytics. Access is restricted to the site owner and rows are automatically purged after <strong>30 days</strong> via a daily <code>03:00 UTC</code> Cloudflare Cron Trigger.</p>
+                        <p>Your browser's <strong>Do Not Track (DNT)</strong> and <strong>Global Privacy Control (GPC)</strong> signals are honored automatically. You can also opt out directly in this browser:</p>
+                        <button type="button" class="btn-secondary" id="cd-telemetry-toggle" aria-pressed="false">Telemetry: On — Click to Disable</button>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
                         <h2>3. Cloudflare Edge, Aegis SecBot &amp; Web Analytics</h2>
@@ -129,7 +131,7 @@
         </div>
     </footer>
 
-    <script src="./shared-page.js?v=18" defer></script>
+    <script src="./shared-page.js?v=21" defer></script>
     <script src="/secbot.js?v=17" defer></script>
 </body>
 </html>

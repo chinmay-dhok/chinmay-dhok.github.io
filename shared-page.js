@@ -137,8 +137,34 @@
         navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     }
 
-    // 7. First-Party Analytics Beacon (excludes /analytics dashboard itself)
-    if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname) && !/^\/analytics(\.html)?$/.test(window.location.pathname)) {
+    // 7. First-Party Analytics Beacon (excludes /analytics dashboard & respects opt-out)
+    const TELEMETRY_KEY = 'cd_telemetry_optout';
+    const isTelemetryOff = () => {
+        try {
+            if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
+            return localStorage.getItem(TELEMETRY_KEY) === '1';
+        } catch {
+            return false;
+        }
+    };
+    const telemetryBtn = document.getElementById('cd-telemetry-toggle');
+    if (telemetryBtn) {
+        const syncTelemetryBtn = () => {
+            const off = isTelemetryOff();
+            telemetryBtn.textContent = off ? 'Telemetry: Off — Click to Enable' : 'Telemetry: On — Click to Disable';
+            telemetryBtn.setAttribute('aria-pressed', String(off));
+        };
+        syncTelemetryBtn();
+        telemetryBtn.addEventListener('click', () => {
+            const nextOff = !isTelemetryOff();
+            try {
+                if (nextOff) localStorage.setItem(TELEMETRY_KEY, '1');
+                else localStorage.removeItem(TELEMETRY_KEY);
+            } catch {}
+            syncTelemetryBtn();
+        });
+    }
+    if (/^(www\.)?chinmaydhok\.com$/.test(window.location.hostname) && !/^\/analytics(\.html)?$/.test(window.location.pathname) && !isTelemetryOff()) {
         const sendEvent = (eventType) => {
             try {
                 fetch('https://analytics.chinmaydhok.com/event', {
@@ -177,5 +203,193 @@
                 sendEvent('project_click');
             }
         });
+    }
+
+    // 8. Ecosystem App Switcher (injected into .navbar .nav-actions) & Standalone Dock
+    const ECO_SVG_NS = 'http://www.w3.org/2000/svg';
+    const ECO_ICONS = {
+        grid: ['M4 4h4v4H4z', 'M10 4h4v4h-4z', 'M16 4h4v4h-4z', 'M4 10h4v4H4z', 'M10 10h4v4h-4z', 'M16 10h4v4h-4z', 'M4 16h4v4H4z', 'M10 16h4v4h-4z', 'M16 16h4v4h-4z'],
+        globe: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z', 'M2 12h20', 'M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10Z'],
+        cloud: ['M17.5 19H7a5 5 0 1 1 1.4-9.8A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z'],
+        school: ['m2 10 10-5 10 5-10 5-10-5Z', 'M6 12v5c3 3 9 3 12 0v-5'],
+        pulse: ['M3 12h4l3-7 4 14 3-7h4']
+    };
+    const makeEcoIcon = (name, size = 18) => {
+        const svg = document.createElementNS(ECO_SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.9');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        (ECO_ICONS[name] || ECO_ICONS.globe).forEach((d) => {
+            const p = document.createElementNS(ECO_SVG_NS, 'path');
+            p.setAttribute('d', d);
+            svg.appendChild(p);
+        });
+        return svg;
+    };
+
+    const navActions = document.querySelector('.navbar .nav-actions');
+    if (navActions && !document.getElementById('eco-switcher-wrap')) {
+        const wrap = document.createElement('div');
+        wrap.className = 'eco-switcher-wrap';
+        wrap.id = 'eco-switcher-wrap';
+
+        const btn = document.createElement('button');
+        btn.id = 'eco-switcher-btn';
+        btn.type = 'button';
+        btn.className = 'icon-btn eco-switcher-btn';
+        btn.setAttribute('aria-label', 'Open ecosystem app switcher');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-haspopup', 'menu');
+        btn.setAttribute('aria-controls', 'eco-switcher-menu');
+        btn.title = 'Ecosystem apps';
+        const dots = document.createElementNS(ECO_SVG_NS, 'svg');
+        dots.setAttribute('viewBox', '0 0 24 24');
+        dots.setAttribute('width', '18');
+        dots.setAttribute('height', '18');
+        dots.setAttribute('fill', 'currentColor');
+        dots.setAttribute('aria-hidden', 'true');
+        [[5, 5], [12, 5], [19, 5], [5, 12], [12, 12], [19, 12], [5, 19], [12, 19], [19, 19]].forEach(([cx, cy]) => {
+            const c = document.createElementNS(ECO_SVG_NS, 'circle');
+            c.setAttribute('cx', String(cx));
+            c.setAttribute('cy', String(cy));
+            c.setAttribute('r', '2');
+            dots.appendChild(c);
+        });
+        btn.appendChild(dots);
+
+        const menu = document.createElement('div');
+        menu.id = 'eco-switcher-menu';
+        menu.className = 'eco-menu';
+        menu.setAttribute('role', 'menu');
+        menu.setAttribute('aria-label', 'Chinmay Ecosystem switcher');
+        menu.hidden = true;
+
+        const heading = document.createElement('div');
+        heading.className = 'eco-menu-head';
+        const hLogo = document.createElement('img');
+        hLogo.src = '/icons/logo.svg';
+        hLogo.width = 18;
+        hLogo.height = 18;
+        hLogo.alt = '';
+        heading.append(hLogo, document.createTextNode('Chinmay Ecosystem'));
+
+        const isEcoMobileOrApp = () =>
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true ||
+            window.matchMedia('(max-width: 860px)').matches ||
+            /ChinmayOSAndroid/i.test(navigator.userAgent);
+
+        const grid = document.createElement('div');
+        grid.className = 'eco-menu-grid';
+        [
+            { label: 'Chinmay OS', sub: 'Launcher', href: 'https://app.chinmaydhok.com/', icon: 'grid', current: false, ext: true },
+            { label: 'Portfolio', sub: 'Current', href: '/', icon: 'globe', current: true, ext: false },
+            { label: 'Chinmay Hub', sub: 'Google SSO', href: 'https://hub.chinmaydhok.com/', icon: 'cloud', current: false, ext: true },
+            { label: 'Learning', sub: 'Invite SSO', href: 'https://learning.chinmaydhok.com/', icon: 'school', current: false, ext: true },
+            { label: 'Live Status', sub: '15m Uptime', href: 'https://status.chinmaydhok.com/', icon: 'pulse', current: false, ext: true }
+        ].forEach((it) => {
+            const a = document.createElement('a');
+            a.className = `eco-menu-tile${it.current ? ' is-current' : ''}`;
+            a.href = it.href;
+            a.setAttribute('role', 'menuitem');
+            if (it.current) a.setAttribute('aria-current', 'page');
+            if (it.ext) {
+                a.rel = 'noopener noreferrer';
+                if (!isEcoMobileOrApp()) a.target = '_blank';
+            }
+            const icoWrap = document.createElement('span');
+            icoWrap.className = 'eco-menu-ico';
+            icoWrap.appendChild(makeEcoIcon(it.icon, 17));
+            const title = document.createElement('strong');
+            title.textContent = it.label;
+            const sub = document.createElement('span');
+            sub.className = 'eco-menu-sub';
+            sub.textContent = it.sub;
+            a.append(icoWrap, title, sub);
+            grid.appendChild(a);
+        });
+
+        const quick = document.createElement('div');
+        quick.className = 'eco-menu-quick';
+        [
+            { label: 'Playbook', href: '/strategic-playbook' },
+            { label: 'Job Prep', href: '/job-prep' },
+            { label: 'Cyber Safety', href: '/cyber-safety' },
+            { label: 'Gemini Tasks', href: '/gemini-spark' }
+        ].forEach((q) => {
+            const a = document.createElement('a');
+            a.className = 'eco-menu-chip';
+            a.href = q.href;
+            a.setAttribute('role', 'menuitem');
+            a.textContent = q.label;
+            quick.appendChild(a);
+        });
+
+        menu.append(heading, grid, quick);
+        wrap.append(btn, menu);
+        const toggleRef = document.getElementById('theme-toggle');
+        if (toggleRef && toggleRef.parentNode === navActions) {
+            navActions.insertBefore(wrap, toggleRef);
+        } else {
+            navActions.appendChild(wrap);
+        }
+
+        const setOpen = (open, restore = false) => {
+            menu.hidden = !open;
+            btn.setAttribute('aria-expanded', String(open));
+            if (open) {
+                const first = menu.querySelector('a[href]');
+                if (first) window.setTimeout(() => first.focus(), 20);
+            } else if (restore) {
+                btn.focus();
+            }
+        };
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setOpen(menu.hidden);
+        });
+        document.addEventListener('click', (e) => {
+            if (!menu.hidden && !wrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !menu.hidden) setOpen(false, true);
+        });
+    }
+
+    const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandaloneApp && !document.getElementById('eco-dock')) {
+        document.body.classList.add('has-eco-dock');
+        const dock = document.createElement('nav');
+        dock.id = 'eco-dock';
+        dock.className = 'eco-dock';
+        dock.setAttribute('aria-label', 'Ecosystem navigation');
+        [
+            { label: 'App', href: 'https://app.chinmaydhok.com/', icon: 'grid', active: false, ext: true },
+            { label: 'Portfolio', href: '/', icon: 'globe', active: true, ext: false },
+            { label: 'Hub', href: 'https://hub.chinmaydhok.com/', icon: 'cloud', active: false, ext: true },
+            { label: 'Learning', href: 'https://learning.chinmaydhok.com/', icon: 'school', active: false, ext: true },
+            { label: 'Status', href: 'https://status.chinmaydhok.com/', icon: 'pulse', active: false, ext: true }
+        ].forEach((it) => {
+            const a = document.createElement('a');
+            a.className = `eco-dock-item${it.active ? ' is-active' : ''}`;
+            a.href = it.href;
+            if (it.active) a.setAttribute('aria-current', 'page');
+            if (it.ext) {
+                a.rel = 'noopener noreferrer';
+                const inApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || window.matchMedia('(max-width: 860px)').matches;
+                if (!inApp) a.target = '_blank';
+            }
+            const lbl = document.createElement('span');
+            lbl.textContent = it.label;
+            a.append(makeEcoIcon(it.icon, 18), lbl);
+            dock.appendChild(a);
+        });
+        document.body.appendChild(dock);
     }
 })();
