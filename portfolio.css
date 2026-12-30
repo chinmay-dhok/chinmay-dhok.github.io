@@ -1072,6 +1072,7 @@ img { display: block; max-width: 100%; }
 
 .orbit-node { cursor: pointer; }
 .orbit-node:focus-visible { outline: none; }
+.orbit-node:focus-visible .orbit-node-pill { stroke: var(--primary); stroke-width: 2.5; }
 
 .orbit-node-pill {
     fill: var(--bg-panel-solid);
@@ -1086,15 +1087,20 @@ img { display: block; max-width: 100%; }
 }
 
 .orbit-node[data-node="cloud"].is-active .orbit-node-pill,
-.orbit-node[data-node="cloud"]:hover .orbit-node-pill   { stroke: var(--c-cloud); stroke-width: 2.2; }
+.orbit-node[data-node="cloud"]:hover .orbit-node-pill,
+.orbit-node[data-node="cloud"]:focus-visible .orbit-node-pill   { stroke: var(--c-cloud); stroke-width: 2.2; }
 .orbit-node[data-node="appsec"].is-active .orbit-node-pill,
-.orbit-node[data-node="appsec"]:hover .orbit-node-pill  { stroke: var(--c-app); stroke-width: 2.2; }
+.orbit-node[data-node="appsec"]:hover .orbit-node-pill,
+.orbit-node[data-node="appsec"]:focus-visible .orbit-node-pill  { stroke: var(--c-app); stroke-width: 2.2; }
 .orbit-node[data-node="codesec"].is-active .orbit-node-pill,
-.orbit-node[data-node="codesec"]:hover .orbit-node-pill { stroke: var(--c-code); stroke-width: 2.2; }
+.orbit-node[data-node="codesec"]:hover .orbit-node-pill,
+.orbit-node[data-node="codesec"]:focus-visible .orbit-node-pill { stroke: var(--c-code); stroke-width: 2.2; }
 .orbit-node[data-node="grc"].is-active .orbit-node-pill,
-.orbit-node[data-node="grc"]:hover .orbit-node-pill     { stroke: var(--c-grc); stroke-width: 2.2; }
+.orbit-node[data-node="grc"]:hover .orbit-node-pill,
+.orbit-node[data-node="grc"]:focus-visible .orbit-node-pill     { stroke: var(--c-grc); stroke-width: 2.2; }
 .orbit-node[data-node="aisec"].is-active .orbit-node-pill,
-.orbit-node[data-node="aisec"]:hover .orbit-node-pill   { stroke: var(--c-ai); stroke-width: 2.2; }
+.orbit-node[data-node="aisec"]:hover .orbit-node-pill,
+.orbit-node[data-node="aisec"]:focus-visible .orbit-node-pill   { stroke: var(--c-ai); stroke-width: 2.2; }
 
 .orbit-node[data-node="cloud"] .orbit-node-dot   { fill: var(--c-cloud); }
 .orbit-node[data-node="appsec"] .orbit-node-dot  { fill: var(--c-app); }

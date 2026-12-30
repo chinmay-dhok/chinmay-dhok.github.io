@@ -28,6 +28,9 @@
     --c-code: #81c995;
     --c-grc: #fdd663;
     --c-ai: #c58af9;
+    --osmos-logo-fill: #8087ff;
+    --maq-mark-fill: #e11d24;
+    --maq-word-fill: #e5e7eb;
 
     --border: rgba(255, 255, 255, 0.09);
     --border-strong: rgba(255, 255, 255, 0.18);
@@ -77,6 +80,9 @@
     --c-code: #137333;
     --c-grc: #b06000;
     --c-ai: #7627bb;
+    --osmos-logo-fill: #636cff;
+    --maq-mark-fill: #ba141a;
+    --maq-word-fill: #595959;
 
     --border: rgba(0, 0, 0, 0.09);
     --border-strong: rgba(0, 0, 0, 0.18);
@@ -1372,28 +1378,28 @@ html.is-scrolling .compact-dir-row {
     flex-shrink: 0;
 }
 
-.osmos-logo-fill {
-    fill: #a5b4fc;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-[data-theme="light"] .osmos-logo-fill {
-    fill: #4f46e5;
+.osmos-logo-fill {
+    fill: var(--osmos-logo-fill);
 }
 
 .maq-mark-fill {
-    fill: #f87171;
-}
-
-[data-theme="light"] .maq-mark-fill {
-    fill: #dc2626;
+    fill: var(--maq-mark-fill);
 }
 
 .maq-word-fill {
-    fill: #e5e7eb;
-}
-
-[data-theme="light"] .maq-word-fill {
-    fill: #1f2937;
+    fill: var(--maq-word-fill);
 }
 
 @media (max-width: 860px) {

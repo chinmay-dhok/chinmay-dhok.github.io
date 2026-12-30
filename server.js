@@ -576,10 +576,11 @@ async function handleSecbotApi(req, res) {
       const inTok = Number(usage.promptTokenCount) || 550;
       const outTok = (Number(usage.candidatesTokenCount) || 0) + (Number(usage.thoughtsTokenCount) || 0) || 140;
       const reqCost = (inTok / 1000) * SECBOT_INR_PER_1K_IN + (outTok / 1000) * SECBOT_INR_PER_1K_OUT;
+      const latestBudget = sbLoadBudget(dayKey);
       const nextBudget = {
         dayKey,
-        spentInr: Number((budget.spentInr + reqCost).toFixed(6)),
-        requests: budget.requests + 1,
+        spentInr: Number((latestBudget.spentInr + reqCost).toFixed(6)),
+        requests: latestBudget.requests + 1,
       };
       sbSaveBudget(nextBudget);
 

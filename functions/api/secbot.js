@@ -526,10 +526,11 @@ export async function onRequest(context) {
     const outputTokens = (Number(usage.candidatesTokenCount) || 0) + (Number(usage.thoughtsTokenCount) || 0) || 140;
     const reqCost = (promptTokens / 1000) * INR_PER_1K_INPUT + (outputTokens / 1000) * INR_PER_1K_OUTPUT;
 
+    const latestBudget = memBudget.dayKey === dayKey ? memBudget : budget;
     const nextBudget = {
       dayKey,
-      spentInr: Number((budget.spentInr + reqCost).toFixed(6)),
-      requests: budget.requests + 1,
+      spentInr: Number((latestBudget.spentInr + reqCost).toFixed(6)),
+      requests: latestBudget.requests + 1,
     };
     await writeBudget(env, nextBudget);
 
