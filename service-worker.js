@@ -1,13 +1,16 @@
 // Service Worker — App Shell + Network-First Strategy
-const CACHE_NAME = 'chinmay-portfolio-v60';
+const CACHE_NAME = 'chinmay-portfolio-v61';
 const APP_SHELL = [
     '/',
-    '/portfolio.css?v=43',
-    '/secbot.css?v=3',
-    '/portfolio.js?v=30',
-    '/secbot.js?v=16',
+    '/portfolio.css?v=44',
+    '/secbot.css?v=4',
+    '/portfolio.js?v=31',
+    '/secbot.js?v=17',
     '/shared-page.css?v=21',
     '/shared-page.js?v=18',
+    '/cyber-safety',
+    '/cyber-safety.css?v=1',
+    '/cyber-safety.js?v=1',
     '/job-prep',
     '/job-prep.css?v=2',
     '/job-prep.js?v=3',

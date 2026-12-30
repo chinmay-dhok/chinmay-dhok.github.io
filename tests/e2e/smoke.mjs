@@ -131,6 +131,7 @@ try {
     '/cover-letter',
     '/gemini-spark',
     '/job-prep',
+    '/cyber-safety',
     '/parents',
     '/sparks/job-search',
     '/sparks/weekly-cloud-radar',
@@ -153,7 +154,7 @@ try {
     });
   }
 
-  for (const route of ['/strategic-playbook', '/job-prep']) {
+  for (const route of ['/strategic-playbook', '/job-prep', '/cyber-safety']) {
     await runCheck(`Subpage mobile 390x844 ${route} (no overflow)`, async () => {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       const page = await ctx.newPage();

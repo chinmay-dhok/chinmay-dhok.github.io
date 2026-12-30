@@ -1129,6 +1129,7 @@
         { label: 'Launch CyberSkills Academy (113 hrs)', cat: 'Live App', icon: 'school', run: () => window.open('https://learning.chinmaydhok.com/', '_blank', 'noopener,noreferrer') },
         { label: 'Launch ISC2 9-Certification Study Studio', cat: 'Live App', icon: 'verified_user', run: () => window.open('https://learning.chinmaydhok.com/isc2/', '_blank', 'noopener,noreferrer') },
         { label: 'Launch Risk & Claims Medallion Platform', cat: 'Live App', icon: 'layers', run: () => window.open('https://learning.chinmaydhok.com/data-engineering/', '_blank', 'noopener,noreferrer') },
+        { label: 'Take 90s Everyday Cyber Safety Check', cat: 'Community Tool', icon: 'shield_lock', run: () => { window.location.href = 'cyber-safety'; } },
         { label: 'Open Job Prep & Role Intelligence Studio', cat: 'Live App', icon: 'psychology', run: () => { window.location.href = 'job-prep'; } },
         { label: 'Open AI Strategy Playbook', cat: 'On-Site', icon: 'auto_awesome', run: () => { window.location.href = 'strategic-playbook'; } },
         { label: 'Open Gemini Tasks Library', cat: 'On-Site', icon: 'bolt', run: () => { window.location.href = 'gemini-spark'; } },

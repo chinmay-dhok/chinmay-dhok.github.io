@@ -5617,3 +5617,270 @@ html.is-scrolling .spotlight::after {
     }
     .stage-arrow { display: none; }
 }
+
+/* ==========================================================================
+   v3.4 — Click-Inviting Icon Tiles, Experience Accents & Cyber Safety Card
+   ========================================================================== */
+.toolkit-trigger-icon,
+.projects-directory-grid .toolkit-trigger.toolkit-trigger-icon {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.72rem 0.92rem;
+    gap: 0.72rem;
+    border-radius: calc(var(--r-lg, 18px) - 2px);
+}
+
+.tk-icon-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--tile-accent, var(--primary)) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tile-accent, var(--primary)) 32%, transparent);
+    color: var(--tile-accent, var(--primary));
+    flex-shrink: 0;
+    transition: transform 180ms var(--ease-out), background-color 180ms ease;
+}
+
+.tk-icon-tile .material-symbols-rounded {
+    font-size: 20px;
+}
+
+.toolkit-trigger-icon:hover .tk-icon-tile {
+    transform: scale(1.06);
+    background: color-mix(in srgb, var(--tile-accent, var(--primary)) 22%, transparent);
+}
+
+.tk-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+}
+
+.tk-mini-pill {
+    font-family: var(--font-mono);
+    font-size: 0.59rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--tile-accent, var(--primary)) 30%, transparent);
+    background: color-mix(in srgb, var(--tile-accent, var(--primary)) 10%, transparent);
+    color: var(--tile-accent, var(--primary));
+    white-space: nowrap;
+}
+
+.tk-mini-pill.is-live {
+    border-color: var(--live-bd);
+    background: var(--live-bg);
+    color: var(--live-fg);
+}
+
+.tk-right-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.16rem;
+    flex-shrink: 0;
+}
+
+.tk-cue-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 160ms ease;
+}
+
+.toolkit-trigger-icon:hover .tk-cue-label,
+.toolkit-item.open .tk-cue-label {
+    opacity: 1;
+    color: var(--tile-accent, var(--primary));
+}
+
+.toolkit-panel-body-compact {
+    padding: 0.1rem 0.95rem 0.95rem calc(0.92rem + 38px + 0.72rem);
+}
+
+/* Brand-colored 3px top accent hairlines + micro-KPI row on Experience cards */
+.timeline-card-osmos,
+.timeline-card-maq {
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-card-osmos::before,
+.timeline-card-maq::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+}
+
+.timeline-card-osmos::before {
+    background: linear-gradient(90deg, var(--osmos-logo-fill), var(--primary));
+}
+
+.timeline-card-maq::before {
+    background: linear-gradient(90deg, var(--maq-mark-fill), #f59e0b);
+}
+
+.timeline-kpi-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    margin-top: 0.68rem;
+}
+
+.timeline-kpi-chip {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.22rem 0.56rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+}
+
+.timeline-card-osmos .timeline-kpi-chip {
+    border-color: color-mix(in srgb, var(--osmos-logo-fill) 34%, transparent);
+    background: color-mix(in srgb, var(--osmos-logo-fill) 10%, transparent);
+}
+
+.timeline-card-maq .timeline-kpi-chip {
+    border-color: color-mix(in srgb, var(--maq-mark-fill) 30%, transparent);
+    background: color-mix(in srgb, var(--maq-mark-fill) 9%, transparent);
+}
+
+.timeline-expander > summary {
+    font-weight: 600;
+    color: var(--primary);
+    border-radius: 11px;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.timeline-expander > summary:hover {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+/* 2-Column Community Cyber Safety Spotlight (#sec-lab) */
+.sec-lab-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.85fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 2.2rem;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--bg-band-card);
+}
+
+.sec-lab-spotlight .sec-lab-compact-actions {
+    margin-top: 1.15rem;
+}
+
+.cs-preview-widget {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.15rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-hover);
+    background: var(--bg-panel);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 200ms var(--ease-out), border-color 180ms ease;
+}
+
+.cs-preview-widget:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.cs-preview-ring-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cs-preview-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cs-preview-center strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+}
+
+.cs-preview-center span {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    color: var(--text-muted);
+    margin-top: 0.14rem;
+}
+
+.cs-preview-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.cs-prev-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.42rem 0.52rem;
+    border-radius: 11px;
+    border: 1px solid color-mix(in srgb, var(--tile-c, var(--primary)) 26%, transparent);
+    background: color-mix(in srgb, var(--tile-c, var(--primary)) 10%, transparent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+}
+
+.cs-prev-tile .material-symbols-rounded {
+    font-size: 15px;
+    color: var(--tile-c, var(--primary));
+}
+
+@media (max-width: 960px) {
+    .sec-lab-spotlight {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+        padding: 1.5rem 1.3rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .tk-cue-label { display: none; }
+    .cs-preview-widget {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+    .cs-preview-tiles {
+        width: 100%;
+    }
+    .toolkit-panel-body-compact {
+        padding: 0.1rem 0.9rem 0.9rem;
+    }
+}
