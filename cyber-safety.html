@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Everyday Cyber Safety Check — Free 90s Personal Security Guide</title>
+    <meta name="description" content="Free, 100% private 90-second cyber awareness check for everyday humans — parents, students, friends, and families. Covers UPI/banking, WhatsApp/social media, passwords/2FA, and scam/deepfake safety with a personalized 2-minute fix checklist.">
+    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <link rel="canonical" href="https://chinmaydhok.com/cyber-safety">
+    <meta property="og:title" content="Everyday Cyber Safety Check — Free 90s Check & Fix Guide">
+    <meta property="og:description" content="Check how safe your banking, WhatsApp, social media, passwords & scam defenses are in 90 seconds. 100% private in your browser — zero signup, instant 2-minute fixes.">
+    <meta property="og:url" content="https://chinmaydhok.com/cyber-safety">
+    <meta property="og:image" content="https://chinmaydhok.com/og-image-hq.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Everyday Cyber Safety Check — Free 90s Check & Fix Guide">
+    <meta name="twitter:description" content="12 real-world safety checks for UPI/banking, WhatsApp/social media, passwords/2FA, and scam/deepfake protection.">
+    <meta name="twitter:image" content="https://chinmaydhok.com/og-image-hq.png">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared-page.css?v=21">
+    <link rel="stylesheet" href="./cyber-safety.css?v=1">
+    <link rel="stylesheet" href="/secbot.css?v=4">
+</head>
+<body data-theme="dark">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="navbar-inner">
+            <a class="nav-brand" href="./">
+                <img class="nav-brand-avatar" src="./main_profile.jpg?v=2" alt="" width="32" height="32">
+                <span>Chinmay Dhok</span>
+            </a>
+            <div class="nav-desktop">
+                <a class="nav-item" href="./#impact">About</a>
+                <a class="nav-item" href="./#projects">Projects</a>
+                <a class="nav-item active" href="./cyber-safety">Cyber Safety</a>
+                <a class="nav-item" href="./strategic-playbook">Playbook</a>
+                <a class="nav-item" href="./parents">Family / मराठी</a>
+                <a class="nav-item" href="./privacy">Privacy</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+                    <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <a class="btn btn-primary btn-sm" href="./">Portfolio Home</a>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="drawer-portal" id="drawer-portal" aria-hidden="true">
+        <div class="nav-overlay" id="nav-overlay"></div>
+        <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+            <div class="drawer-head">
+                <span class="nav-brand">Chinmay Dhok</span>
+                <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <a class="drawer-link" href="./#impact">About</a>
+            <a class="drawer-link" href="./#projects">Projects</a>
+            <a class="drawer-link" href="./cyber-safety">Cyber Safety Check</a>
+            <a class="drawer-link" href="./strategic-playbook">Playbook</a>
+            <a class="drawer-link" href="./parents">Family / मराठी</a>
+            <a class="drawer-link" href="./privacy">Privacy</a>
+            <a class="btn btn-primary drawer-cta" href="./">Portfolio Home</a>
+        </aside>
+    </div>
+
+    <main id="main-content">
+        <div class="container">
+            <header class="page-hero cs-hero">
+                <a class="back-link" href="./"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to Portfolio</a>
+                <p class="page-eyebrow">FREE COMMUNITY TOOL · 100% PRIVATE IN YOUR BROWSER</p>
+                <h1 class="page-title">Everyday Cyber <span class="aaa-ring-text">Safety Check</span></h1>
+                <p class="page-subtitle">A simple 90-second self-check for parents, students, friends, and small business owners. No signup, no server tracking — your answers stay strictly on your device and turn into an easy 2-minute fix checklist.</p>
+
+                <div class="cs-pillar-strip" aria-label="Four everyday safety pillars">
+                    <a class="cs-pillar-chip" href="#pillar-banking" style="--cs-accent: var(--c-code)">
+                        <span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet</span>
+                        <span>Banking &amp; UPI</span>
+                    </a>
+                    <a class="cs-pillar-chip" href="#pillar-social" style="--cs-accent: var(--c-cloud)">
+                        <span class="material-symbols-rounded" aria-hidden="true">chat</span>
+                        <span>WhatsApp &amp; Social</span>
+                    </a>
+                    <a class="cs-pillar-chip" href="#pillar-accounts" style="--cs-accent: var(--c-ai)">
+                        <span class="material-symbols-rounded" aria-hidden="true">passkey</span>
+                        <span>Passwords &amp; 2FA</span>
+                    </a>
+                    <a class="cs-pillar-chip" href="#pillar-scams" style="--cs-accent: var(--c-app)">
+                        <span class="material-symbols-rounded" aria-hidden="true">shield_lock</span>
+                        <span>Scam &amp; AI Shield</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Live Shield Score + Assessment Grid -->
+            <section class="cs-layout" aria-label="Interactive cyber safety self-assessment">
+                <!-- Left / Top Sticky Score Card -->
+                <aside class="cs-score-card" id="cs-score-card">
+                    <div class="aaa-spectrum-rule" aria-hidden="true"></div>
+                    <div class="cs-score-head" aria-live="polite">
+                        <div>
+                            <p class="cs-kicker">Your Shield Score</p>
+                            <h2 class="cs-tier-label" id="cs-tier-label">Start checking</h2>
+                        </div>
+                        <span class="cs-progress-pill" id="cs-progress-pill">0 / 12 checked</span>
+                    </div>
+
+                    <div class="cs-gauge-wrap">
+                        <svg class="cs-gauge-svg" viewBox="0 0 160 160" role="img" aria-label="Overall cyber safety shield score gauge">
+                            <circle class="cs-gauge-track" cx="80" cy="80" r="64" fill="none" stroke-width="14"></circle>
+                            <circle class="cs-gauge-fill" id="cs-gauge-fill" cx="80" cy="80" r="64" fill="none" stroke-width="14" stroke-dasharray="402.12" stroke-dashoffset="402.12" transform="rotate(-90 80 80)"></circle>
+                        </svg>
+                        <div class="cs-gauge-center">
+                            <strong id="cs-score-value">—</strong>
+                            <span id="cs-score-sub">out of 100</span>
+                        </div>
+                    </div>
+
+                    <div class="cs-pillar-bars" id="cs-pillar-bars"></div>
+
+                    <div class="cs-score-actions">
+                        <button type="button" class="btn btn-primary cs-btn-block" id="cs-share-btn">
+                            <span class="material-symbols-rounded" aria-hidden="true">share</span>
+                            <span id="cs-share-label">Copy Family Safety Card</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary cs-btn-block" id="cs-ask-aegis-btn">
+                            <span class="material-symbols-rounded" aria-hidden="true">smart_toy</span>
+                            <span>Ask Aegis about a message</span>
+                        </button>
+                        <button type="button" class="cs-reset-link" id="cs-reset-btn">Reset check</button>
+                    </div>
+                </aside>
+
+                <!-- Right: 12 Questions grouped by 4 pillars -->
+                <div class="cs-questions-col">
+                    <div class="cs-privacy-banner">
+                        <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+                        <span><strong>100% private:</strong> Answers are calculated inside your browser and saved only in your device&rsquo;s <code>localStorage</code> so you can come back and tick off fixes.</span>
+                    </div>
+                    <div class="cs-pillars-container" id="cs-pillars-container"></div>
+                </div>
+            </section>
+
+            <!-- Personalized 2-Minute Fix Checklist -->
+            <section class="cs-section" id="cs-fix-section" aria-labelledby="cs-fix-heading">
+                <div class="cs-section-head">
+                    <div>
+                        <p class="cs-kicker">Personalized Action Plan</p>
+                        <h2 id="cs-fix-heading" class="section-heading">Your 2-minute <span class="aaa-ring-text">fix checklist</span></h2>
+                    </div>
+                    <span class="cs-fix-count" id="cs-fix-count">Answer questions above</span>
+                </div>
+                <div class="cs-fix-list" id="cs-fix-list"></div>
+            </section>
+
+            <!-- Emergency Scam Response & Global Helplines -->
+            <section class="cs-section" id="cs-emergency" aria-labelledby="cs-emergency-heading">
+                <div class="cs-emergency-card">
+                    <div class="cs-emergency-top">
+                        <div>
+                            <p class="cs-kicker cs-kicker-alert">If Something Already Happened</p>
+                            <h2 id="cs-emergency-heading" class="section-heading">First 15 minutes after a scam</h2>
+                        </div>
+                        <span class="cs-emergency-badge">
+                            <span class="material-symbols-rounded" aria-hidden="true">emergency</span>
+                            Act fast · Freeze money first
+                        </span>
+                    </div>
+
+                    <ol class="cs-emergency-steps">
+                        <li>
+                            <strong>1. Stop &amp; disconnect</strong>
+                            <span>Hang up immediately. Turn on Airplane mode if you installed any unknown app (<code>.apk</code>, AnyDesk, TeamViewer).</span>
+                        </li>
+                        <li>
+                            <strong>2. Freeze your bank / cards</strong>
+                            <span>Call your bank&rsquo;s official number from the back of your card to block UPI, debit/credit cards, and netbanking.</span>
+                        </li>
+                        <li>
+                            <strong>3. Report within the golden hour</strong>
+                            <span>Save screenshots of transactions, phone numbers, and chats — early reports dramatically improve recovery odds.</span>
+                        </li>
+                        <li>
+                            <strong>4. Change passwords from a clean phone</strong>
+                            <span>Reset your primary email, WhatsApp PIN, and banking passwords on a trusted device, and turn on 2-Step Verification.</span>
+                        </li>
+                    </ol>
+
+                    <div class="cs-helplines-grid">
+                        <a class="cs-helpline-tile" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">
+                            <span class="cs-hl-region">INDIA · HELPLINE 1930</span>
+                            <strong>National Cyber Crime Portal ↗</strong>
+                            <span>Call 1930 immediately for UPI / bank fraud</span>
+                        </a>
+                        <a class="cs-helpline-tile" href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer">
+                            <span class="cs-hl-region">UNITED STATES</span>
+                            <strong>FBI IC3 Portal ↗</strong>
+                            <span>Report online scams &amp; financial fraud</span>
+                        </a>
+                        <a class="cs-helpline-tile" href="https://www.actionfraud.police.uk" target="_blank" rel="noopener noreferrer">
+                            <span class="cs-hl-region">UNITED KINGDOM</span>
+                            <strong>Action Fraud UK ↗</strong>
+                            <span>National fraud &amp; cybercrime reporting</span>
+                        </a>
+                        <a class="cs-helpline-tile" href="https://www.interpol.int/en/Crimes/Cybercrime" target="_blank" rel="noopener noreferrer">
+                            <span class="cs-hl-region">GLOBAL</span>
+                            <strong>INTERPOL Cybercrime ↗</strong>
+                            <span>Find your country&rsquo;s official reporting agency</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="mailto:chinmaydhok2013@gmail.com">chinmaydhok2013@gmail.com</a>
+                <a href="https://linkedin.com/in/chinmaydhok" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/chinmay-dhok" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://g.dev/chinmaydhok" target="_blank" rel="noopener noreferrer">Google Dev</a>
+                <a href="./parents">Family / मराठी</a>
+                <a href="./privacy">Privacy</a>
+                <a href="./security">Security</a>
+                <a href="./">Portfolio Home</a>
+            </div>
+            <p class="copyright">© 2026 Chinmay Dhok · chinmaydhok.com · Zero Tracking &amp; Strict CSP</p>
+        </div>
+    </footer>
+
+    <script src="./shared-page.js?v=18" defer></script>
+    <script src="./cyber-safety.js?v=1" defer></script>
+    <script src="/secbot.js?v=17" defer></script>
+</body>
+</html>

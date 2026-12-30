@@ -1191,12 +1191,161 @@ button.secbot-action-link {
     cursor: pointer;
 }
 
+/* Proactive 30s Idle Greeting + Live News Briefing Card */
+.secbot-idle-card {
+    width: min(328px, calc(100vw - 28px));
+    border-radius: 18px;
+    border: 1px solid var(--sb-border-strong);
+    background: var(--sb-bg);
+    color: var(--sb-text);
+    box-shadow: var(--sb-shadow);
+    overflow: hidden;
+    pointer-events: auto;
+    transform-origin: bottom right;
+    animation: secbot-whisper-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.secbot-idle-card[hidden],
+.secbot-root.is-open .secbot-idle-card {
+    display: none !important;
+}
+
+.secbot-idle-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.72rem 0.78rem 0.45rem;
+}
+
+.secbot-idle-greet-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+}
+
+.secbot-idle-title {
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--sb-text);
+}
+
+.secbot-idle-sub {
+    font-size: 0.72rem;
+    color: var(--sb-text-2);
+}
+
+.secbot-idle-body {
+    padding: 0 0.78rem 0.78rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.56rem;
+}
+
+.secbot-idle-news {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.56rem 0.68rem;
+    border-radius: 12px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.secbot-idle-news:hover {
+    border-color: var(--sb-border-strong);
+    background: var(--sb-surface-hover);
+}
+
+.secbot-idle-news-tag {
+    font-family: var(--sb-mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--sb-live);
+}
+
+.secbot-idle-news-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--sb-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.secbot-idle-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.36rem;
+}
+
+.secbot-idle-cta {
+    padding: 0.32rem 0.64rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text);
+    font-family: var(--sb-font);
+    font-size: 0.71rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.secbot-idle-cta:hover {
+    border-color: var(--sb-border-strong);
+    background: var(--sb-surface-hover);
+}
+
+.secbot-idle-cta.is-primary {
+    border-color: var(--sb-accent);
+    background: var(--sb-accent);
+    color: #ffffff;
+}
+
+.secbot-idle-cta.is-primary:hover {
+    background: var(--sb-accent-hover);
+}
+
+.secbot-quiz-modes {
+    margin-bottom: 0.1rem;
+}
+
+.secbot-quiz-cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.44rem 0.75rem;
+    border-radius: 999px;
+    border: 1px dashed var(--sb-border-strong);
+    background: color-mix(in srgb, var(--sb-primary) 8%, transparent);
+    color: var(--sb-primary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.secbot-quiz-cta-link:hover {
+    background: color-mix(in srgb, var(--sb-primary) 16%, transparent);
+}
+
 /* ---------------- Mobile & Reduced Motion ---------------- */
 @media (max-width: 560px) {
     .secbot-root { right: 12px; bottom: 12px; }
     .secbot-root.is-near-footer { bottom: 82px; }
     .secbot-launcher-hint { display: none; }
     .secbot-whisper { max-width: calc(100vw - 88px); font-size: 0.72rem; }
+    .secbot-idle-card { width: calc(100vw - 24px); }
     .secbot-avatar-btn,
     .secbot-buddy-svg { width: 58px; height: 58px; }
     .secbot-panel { width: calc(100vw - 24px); max-height: min(560px, calc(100vh - 90px)); }
@@ -1211,6 +1360,7 @@ button.secbot-action-link {
     .secbot-eye-pill,
     .secbot-hand,
     .secbot-panel,
+    .secbot-idle-card,
     .secbot-typing span {
         animation: none !important;
     }

@@ -270,6 +270,19 @@
             followUps: ['Show Live Apps', 'How to contact Chinmay']
         },
         {
+            keys: ['scam', 'upi', 'whatsapp', 'fraud', 'phishing', 'otp', 'deepfake', 'digital arrest', 'safety check', 'everyday', 'mom', 'dad', 'grandparent'],
+            text: [
+                '3 quick everyday safety rules to stay scam-free:',
+                '- **UPI:** Never enter your PIN to *receive* money.\n- **WhatsApp & Email:** Turn on 2-Step Verification (6-digit PIN / Passkey).\n- **Scam Calls:** Real police never hold a "Digital Arrest" video call or ask for OTPs.',
+                'Take the free, 100% private **90s Cyber Safety Check** for a personal Shield Score & 2-minute fix list!'
+            ],
+            actions: [
+                { label: '90s Cyber Safety Check', kind: 'link', target: '/cyber-safety' },
+                { label: 'Family Page (मराठी / EN)', kind: 'link', target: '/parents' }
+            ],
+            followUps: ['For Family (Simple)', '4 Security Pillars']
+        },
+        {
             keys: ['contact', 'email', 'reach', 'linkedin', 'hire', 'connect', 'call', 'message'],
             text: [
                 'Best ways to reach Chinmay: email **chinmaydhok2013@gmail.com**, or connect on LinkedIn and GitHub.'
@@ -399,7 +412,15 @@
         ]
     };
 
-    // ---------------- Quiz Bank (Tab 3) ----------------
+    // ---------------- Quiz Banks (Tab 3: Everyday Safety + Pro Cyber) ----------------
+    const EVERYDAY_QUIZ_BANK = [
+        { q: 'Someone buys your sofa online and sends a QR code asking for your UPI PIN to "receive" ₹5,000. What should you do?', opts: ['Decline immediately & block', 'Enter your UPI PIN once', 'Send ₹1 to test first', 'Share an SMS OTP'], a: 0, exp: 'Golden rule: UPI PIN is ONLY for sending money, never for receiving it.' },
+        { q: 'A video call from "Cyber Police" says your parcel has contraband and puts you under "Digital Arrest".', opts: ['Hang up — it is 100% a scam', 'Stay on video until cleared', 'Transfer a verification deposit', 'Share Aadhaar & bank balance'], a: 0, exp: 'Real police and courts never conduct arrests over video calls or ask for "verification transfers".' },
+        { q: 'Which WhatsApp setting stops scammers from stealing your account even if they trick you out of an SMS code?', opts: ['Two-Step Verification PIN', 'Turning off read receipts', 'Hiding your profile photo', 'Using dark mode'], a: 0, exp: 'A 6-digit Two-Step Verification PIN (Settings → Account) blocks SIM/OTP hijackers.' },
+        { q: 'You get an urgent voice call sounding like your relative begging for cash right now.', opts: ['Hang up & call their saved number', 'Send half the money immediately', 'Ask for a new UPI ID', 'Forward the call to a stranger'], a: 0, exp: 'AI voice cloning can mimic relatives in seconds — always call back on a saved number or check a family safe word.' },
+        { q: 'A chat message sends "Wedding_Invite.apk" or "Traffic_Challan.apk" to download on Android.', opts: ['Never install .apk files from chats', 'Install only on Wi-Fi', 'Grant SMS permission to view it', 'Forward to family first'], a: 0, exp: 'Chat-sent .apk files can secretly steal OTPs and take over banking apps. Use only official app stores.' }
+    ];
+
     const QUIZ_BANK = [
         { q: 'Which GCP feature replaces long-lived service account JSON keys in GitHub Actions?', opts: ['Workload Identity Federation', 'Public IAM allUsers', 'Hardcoded .env files', 'SSH password auth'], a: 0, exp: 'WIF issues short-lived federated tokens with zero static keys to leak.' },
         { q: 'A bucket holds private invoices. Which combination locks it down best?', opts: ['Public Access Prevention + UBLA', 'Make bucket listing public', 'Security by obscurity URL', 'HTTP-only signed links'], a: 0, exp: 'PAP blocks accidental public grants and UBLA enforces consistent IAM.' },
@@ -422,7 +443,7 @@
         return copy;
     };
 
-    const prepareQuizRound = () => shuffle(QUIZ_BANK).map((item) => ({
+    const prepareQuizRound = (mode = 'everyday') => shuffle(mode === 'everyday' ? EVERYDAY_QUIZ_BANK : QUIZ_BANK).map((item) => ({
         q: item.q,
         exp: item.exp,
         opts: shuffle(item.opts.map((label, idx) => ({ label, isRight: idx === item.a })))
@@ -439,7 +460,8 @@
     // ---------------- State ----------------
     let activeTab = 'ask';
     let radarFilter = 'threats';
-    let quizRound = prepareQuizRound();
+    let quizMode = 'everyday';
+    let quizRound = prepareQuizRound(quizMode);
     let quizPos = 0;
     let quizScore = 0;
     let quizStreak = 0;
@@ -511,7 +533,7 @@
             tabCountEls.radar = c;
             btn.appendChild(c);
         } else if (t.id === 'quiz') {
-            const c = el('span', { class: 'secbot-tab-count', 'aria-hidden': 'true' }, String(QUIZ_BANK.length));
+            const c = el('span', { class: 'secbot-tab-count', 'aria-hidden': 'true' }, String(EVERYDAY_QUIZ_BANK.length + QUIZ_BANK.length));
             tabCountEls.quiz = c;
             btn.appendChild(c);
         }
@@ -523,7 +545,8 @@
     panel.append(topRule, panelHead, tabsBar, bodyEl);
     root.appendChild(panel);
 
-    // Proactive whisper + animated buddy launcher
+    // Proactive 30s idle briefing card + whisper + animated buddy launcher
+    const idleCard = el('article', { class: 'secbot-idle-card', hidden: true, role: 'status', 'aria-live': 'polite' });
     const whisper = el('div', { class: 'secbot-whisper', hidden: true, role: 'status', 'aria-live': 'polite' });
     const whisperBtn = el('button', { type: 'button', class: 'secbot-whisper-btn' });
     const whisperClose = el('button', { type: 'button', class: 'secbot-whisper-close', 'aria-label': 'Dismiss suggestion' }, '×');
@@ -541,7 +564,7 @@
     });
     launcher.append(launcherBuddy.svg, el('span', { class: 'secbot-online-badge', 'aria-hidden': 'true' }));
     launcherWrap.append(whisper, hintPill, launcher);
-    root.appendChild(launcherWrap);
+    root.append(idleCard, launcherWrap);
     document.body.appendChild(root);
 
     // Set Gemini badge when backend confirms Gemini mode
@@ -706,8 +729,8 @@
             });
             if (res.ok) {
                 const data = await res.json();
-                if (data && data.mode === 'gemini' && Array.isArray(data.reply) && data.reply.length) {
-                    setGeminiBadge(data.budget?.remainingPct);
+                if (data && (data.mode === 'gemini' || data.mode === 'guardrail') && Array.isArray(data.reply) && data.reply.length) {
+                    if (data.mode === 'gemini') setGeminiBadge(data.budget?.remainingPct);
                     finalReply = {
                         text: data.reply,
                         actions: Array.isArray(data.actions) ? data.actions : [],
@@ -858,26 +881,57 @@
         return view;
     };
 
+    const resetQuiz = (nextMode) => {
+        if (nextMode) quizMode = nextMode;
+        quizRound = prepareQuizRound(quizMode);
+        quizPos = 0; quizScore = 0; quizStreak = 0; quizDone = false; selectedOptIdx = null;
+        renderActiveTab();
+    };
+
     const buildQuizView = () => {
         const view = el('div', { class: 'secbot-quiz-view' });
+
+        // 2-pill mode toggle: Everyday Safety vs Pro Cyber Quiz
+        const modeBar = el('div', { class: 'secbot-filter-pills secbot-quiz-modes', role: 'group', 'aria-label': 'Choose quiz mode' });
+        [
+            { id: 'everyday', label: `Everyday Safety (${EVERYDAY_QUIZ_BANK.length})` },
+            { id: 'pro', label: `Pro Cyber (${QUIZ_BANK.length})` }
+        ].forEach((m) => {
+            const pill = el('button', {
+                type: 'button',
+                class: `secbot-filter-pill${quizMode === m.id ? ' active' : ''}`,
+                'aria-pressed': quizMode === m.id ? 'true' : 'false'
+            }, m.label);
+            pill.addEventListener('click', () => {
+                if (quizMode !== m.id) resetQuiz(m.id);
+            });
+            modeBar.appendChild(pill);
+        });
+        view.appendChild(modeBar);
+
         if (quizDone) {
             const total = quizRound.length;
             const pct = Math.round((quizScore / total) * 100);
             const summary = el('div', { class: 'secbot-quiz-summary' });
             summary.append(
-                el('span', { class: 'secbot-feed-tag' }, 'ROUND COMPLETE'),
+                el('span', { class: 'secbot-feed-tag' }, quizMode === 'everyday' ? 'SAFETY CHECK COMPLETE' : 'ROUND COMPLETE'),
                 el('strong', { class: 'secbot-quiz-final-score' }, `${quizScore} / ${total}`),
-                el('p', { class: 'secbot-quiz-final-sub' }, `${pct}% accuracy across Cloud, AppSec, CSP & AI Security.`),
+                el(
+                    'p',
+                    { class: 'secbot-quiz-final-sub' },
+                    quizMode === 'everyday'
+                        ? `${pct}% awareness across UPI, WhatsApp, 2FA, Digital Arrest & AI voice scams.`
+                        : `${pct}% accuracy across Cloud, AppSec, CSP & AI Security.`
+                ),
                 (() => {
                     const retry = el('button', { type: 'button', class: 'secbot-quiz-next' }, 'Play New Round');
-                    retry.addEventListener('click', () => {
-                        quizRound = prepareQuizRound();
-                        quizPos = 0; quizScore = 0; quizStreak = 0; quizDone = false; selectedOptIdx = null;
-                        renderActiveTab();
-                    });
+                    retry.addEventListener('click', () => resetQuiz(quizMode));
                     return retry;
                 })()
             );
+            if (quizMode === 'everyday') {
+                summary.appendChild(el('a', { class: 'secbot-quiz-cta-link', href: '/cyber-safety' }, 'Take Full 12-Point Check + Fix Plan →'));
+            }
             view.appendChild(summary);
             return view;
         }
@@ -932,6 +986,10 @@
             });
             view.appendChild(nextBtn);
         }
+
+        if (quizMode === 'everyday') {
+            view.appendChild(el('a', { class: 'secbot-quiz-cta-link', href: '/cyber-safety' }, 'Full 12-Point Cyber Safety Check + Fix Plan →'));
+        }
         return view;
     };
 
@@ -959,6 +1017,12 @@
         if (focusTab) document.getElementById(`secbot-tab-${id}`)?.focus();
     };
 
+    let idleHideTimer = null;
+    const hideIdleCard = () => {
+        idleCard.hidden = true;
+        if (idleHideTimer) { window.clearTimeout(idleHideTimer); idleHideTimer = null; }
+    };
+
     let whisperHideTimer = null;
     const hideWhisper = () => {
         whisper.hidden = true;
@@ -971,6 +1035,7 @@
         root.classList.toggle('is-open', open);
         if (open) {
             hideWhisper();
+            hideIdleCard();
             pulseHappy(900);
             syncBackendStatus();
             renderActiveTab();
@@ -994,7 +1059,7 @@
 
     const showWhisperFor = (secId) => {
         const cfg = WHISPERS[secId];
-        if (!cfg || whispersDismissed || whispersShown >= 2 || !panel.hidden) return;
+        if (!cfg || whispersDismissed || whispersShown >= 2 || !panel.hidden || !idleCard.hidden) return;
         whispersShown += 1;
         whisperBtn.textContent = cfg.text;
         whisperBtn.onclick = () => {
@@ -1038,10 +1103,153 @@
         document.querySelectorAll('section[id]').forEach((s) => secObs.observe(s));
     }
 
+    // ---------------- 30s Idle Proactive Greeting + Live News Card (Budget-Aware) ----------------
+    const getGreeting = () => {
+        const hr = new Date().getHours();
+        if (hr < 12) return 'Good morning!';
+        if (hr < 17) return 'Good afternoon!';
+        return 'Good evening!';
+    };
+
+    let idleShown = false;
+    try { idleShown = sessionStorage.getItem('aegis_idle_shown') === '1'; } catch {}
+    let idleTimer = null;
+    let idleHovered = false;
+    let idleFocused = false;
+    let lastIdleMove = 0;
+
+    const isIdleActive = () => idleHovered || idleFocused || idleCard.contains(document.activeElement);
+
+    const scheduleIdleHide = (ms = 24000) => {
+        if (idleHideTimer) window.clearTimeout(idleHideTimer);
+        idleHideTimer = window.setTimeout(() => {
+            if (!isIdleActive()) hideIdleCard();
+        }, ms);
+    };
+
+    const renderIdleBriefing = (apiData) => {
+        if (whispersDismissed || document.hidden || !panel.hidden) return;
+        const remainingPct = Number(apiData?.budget?.remainingPct);
+        if (!Number.isFinite(remainingPct) || remainingPct <= 0) return;
+
+        hideWhisper();
+
+        const isGemini = Boolean(apiData?.configured && apiData?.mode === 'gemini');
+        if (isGemini) setGeminiBadge(remainingPct);
+
+        const story = FEEDS.threats[0] || FEEDS.ai[0];
+        const topBar = el('div', { class: 'secbot-top-rule', 'aria-hidden': 'true' });
+
+        const head = el('div', { class: 'secbot-idle-head' });
+        const greetWrap = el('div', { class: 'secbot-idle-greet-wrap' });
+        const greetRow = el('div', { class: 'secbot-mode-row' });
+        const badge = el(
+            'span',
+            { class: `secbot-mode-pill${isGemini ? ' is-gemini' : ''}` },
+            isGemini ? 'Gemini Live' : 'Aegis Live'
+        );
+        greetRow.append(el('strong', { class: 'secbot-idle-title' }, getGreeting()), badge);
+        greetWrap.append(greetRow, el('span', { class: 'secbot-idle-sub' }, 'Quick cyber update while you pause'));
+        const dismissBtn = el('button', { type: 'button', class: 'secbot-whisper-close', 'aria-label': 'Dismiss Aegis greeting' }, '×');
+        dismissBtn.addEventListener('click', (e) => { e.stopPropagation(); hideIdleCard(); });
+        head.append(greetWrap, dismissBtn);
+
+        const body = el('div', { class: 'secbot-idle-body' });
+        if (story) {
+            const info = safeHref(story.url);
+            const newsAttrs = { class: 'secbot-idle-news' };
+            const newsTag = info ? 'a' : 'div';
+            if (info) {
+                newsAttrs.href = info.href;
+                if (info.external) { newsAttrs.target = '_blank'; newsAttrs.rel = 'noopener noreferrer'; }
+            }
+            const newsCard = el(newsTag, newsAttrs);
+            newsCard.append(
+                el('span', { class: 'secbot-idle-news-tag' }, 'LIVE RADAR'),
+                el('span', { class: 'secbot-idle-news-title' }, story.title)
+            );
+            body.appendChild(newsCard);
+        }
+
+        const ctaRow = el('div', { class: 'secbot-idle-actions' });
+        const chatBtn = el('button', { type: 'button', class: 'secbot-idle-cta is-primary' }, 'Chat with Aegis');
+        chatBtn.addEventListener('click', () => { activeTab = 'ask'; setOpen(true); });
+        const safetyBtn = el('a', { class: 'secbot-idle-cta', href: '/cyber-safety' }, '90s Safety Check');
+        const radarBtn = el('button', { type: 'button', class: 'secbot-idle-cta' }, 'Live Radar');
+        radarBtn.addEventListener('click', () => { activeTab = 'radar'; setOpen(true); });
+        ctaRow.append(chatBtn, safetyBtn, radarBtn);
+        body.appendChild(ctaRow);
+
+        idleCard.replaceChildren(topBar, head, body);
+        idleCard.hidden = false;
+        pulseHappy(1800);
+        scheduleIdleHide(24000);
+    };
+
+    idleCard.addEventListener('pointerenter', () => {
+        idleHovered = true;
+        if (idleHideTimer) window.clearTimeout(idleHideTimer);
+    });
+    idleCard.addEventListener('pointerleave', () => {
+        idleHovered = false;
+        if (!idleCard.hidden && !isIdleActive()) scheduleIdleHide(8000);
+    });
+    idleCard.addEventListener('focusin', () => {
+        idleFocused = true;
+        if (idleHideTimer) window.clearTimeout(idleHideTimer);
+    });
+    idleCard.addEventListener('focusout', () => {
+        window.requestAnimationFrame(() => {
+            idleFocused = idleCard.contains(document.activeElement);
+            if (!idleCard.hidden && !isIdleActive()) scheduleIdleHide(8000);
+        });
+    });
+
+    const triggerIdleCheck = () => {
+        if (idleShown || whispersDismissed || document.hidden || !panel.hidden) return;
+        idleShown = true;
+        try { sessionStorage.setItem('aegis_idle_shown', '1'); } catch {}
+        fetch('/api/secbot', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => { if (data) renderIdleBriefing(data); })
+            .catch(() => {});
+    };
+
+    const resetIdleTimer = () => {
+        if (idleShown || whispersDismissed) return;
+        if (idleTimer) window.clearTimeout(idleTimer);
+        if (!document.hidden && panel.hidden) {
+            idleTimer = window.setTimeout(triggerIdleCheck, 30000);
+        }
+    };
+
+    if (!idleShown && !whispersDismissed) {
+        ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach((evt) => {
+            window.addEventListener(evt, resetIdleTimer, { passive: true });
+        });
+        window.addEventListener('pointermove', () => {
+            const now = Date.now();
+            if (now - lastIdleMove > 1500) {
+                lastIdleMove = now;
+                resetIdleTimer();
+            }
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && idleTimer) window.clearTimeout(idleTimer);
+            else resetIdleTimer();
+        });
+        resetIdleTimer();
+    }
+
     // Host page event hook
     window.addEventListener('secbot:open', (e) => {
         const tab = e.detail?.tab;
         if (tab && tabConfig.some((t) => t.id === tab)) activeTab = tab;
+        if (e.detail?.quizMode) {
+            quizMode = e.detail.quizMode;
+            quizRound = prepareQuizRound(quizMode);
+            quizPos = 0; quizScore = 0; quizStreak = 0; quizDone = false; selectedOptIdx = null;
+        }
         setOpen(true);
         if (e.detail?.prompt) submitUserPrompt(e.detail.prompt);
     });
