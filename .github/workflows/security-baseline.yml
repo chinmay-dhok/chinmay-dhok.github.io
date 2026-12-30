@@ -18,9 +18,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  baseline:
-    uses: chinmay-dhok/.github/.github/workflows/security-baseline.yml@main
+  security:
+    uses: chinmay-dhok/.github/.github/workflows/security-scan.yml@main
     with:
-      run_trivy: true
-      run_gitleaks: true
-      run_playwright_smoke: true
+      trivy_skip_dirs: ".git,archived"
+
+  e2e:
+    uses: chinmay-dhok/.github/.github/workflows/playwright-smoke.yml@main
