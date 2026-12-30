@@ -87,6 +87,13 @@ export default {
       if (!ALLOWED_ORIGINS.has(origin)) {
         return json({ error: 'Forbidden origin' }, 403, '');
       }
+      if (
+        /^(false|0|off|no)$/i.test(String(env.ANALYTICS_TELEMETRY ?? '').trim()) ||
+        request.headers.get('DNT') === '1' ||
+        request.headers.get('Sec-GPC') === '1'
+      ) {
+        return json({ ok: true, opted_out: true }, 200, origin);
+      }
       const ct = String(request.headers.get('Content-Type') || '').toLowerCase();
       if (!ct.includes('application/json')) {
         return json({ error: 'Unsupported Media Type' }, 415, origin);
@@ -128,8 +135,8 @@ export default {
       let refHost = 'direct';
       if (typeof body?.referrer === 'string' && body.referrer.startsWith('http')) {
         try {
-          const h = new URL(body.referrer).hostname.replace(/^www\./, '');
-          if (h && !h.endsWith('chinmaydhok.com')) refHost = h.slice(0, 64);
+          const h = new URL(body.referrer).hostname.toLowerCase().replace(/^www\./, '');
+          if (h && h !== 'chinmaydhok.com' && !h.endsWith('.chinmaydhok.com')) refHost = h.slice(0, 64);
         } catch {}
       }
 

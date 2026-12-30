@@ -340,12 +340,14 @@
             navActions.appendChild(wrap);
         }
 
-        const setOpen = (open, restore = false) => {
+        const getMenuItems = () => Array.from(menu.querySelectorAll('[role="menuitem"]'));
+        const setOpen = (open, restore = false, focusPos = 'first') => {
             menu.hidden = !open;
             btn.setAttribute('aria-expanded', String(open));
             if (open) {
-                const first = menu.querySelector('a[href]');
-                if (first) window.setTimeout(() => first.focus(), 20);
+                const items = getMenuItems();
+                const target = focusPos === 'last' ? items[items.length - 1] : items[0];
+                if (target) window.setTimeout(() => target.focus(), 20);
             } else if (restore) {
                 btn.focus();
             }
@@ -353,6 +355,39 @@
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             setOpen(menu.hidden);
+        });
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setOpen(true, false, 'first');
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setOpen(true, false, 'last');
+            }
+        });
+        menu.addEventListener('keydown', (e) => {
+            const items = getMenuItems();
+            if (!items.length) return;
+            const idx = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                items[(idx + 1 + items.length) % items.length].focus();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                items[(idx - 1 + items.length) % items.length].focus();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                items[0].focus();
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                items[items.length - 1].focus();
+            } else if (e.key === 'Tab') {
+                e.preventDefault();
+                setOpen(false, true);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                setOpen(false, true);
+            }
         });
         document.addEventListener('click', (e) => {
             if (!menu.hidden && !wrap.contains(e.target)) setOpen(false);

@@ -171,13 +171,38 @@ try {
     assert(res.status === 404, `Expected 404, got ${res.status}`);
   });
 
-  await runCheck('Ecosystem Switcher button opens menu on /', async () => {
+  await runCheck('Ecosystem Switcher button opens menu on / with solid bg & keyboard nav', async () => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
     await page.click('#eco-switcher-btn');
-    const visible = await page.locator('#eco-switcher-menu').isVisible();
-    assert(visible, 'Ecosystem switcher menu did not open on click');
+    const menu = page.locator('#eco-switcher-menu');
+    assert(await menu.isVisible(), 'Ecosystem switcher menu did not open on click');
+
+    const bg = await menu.evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert(bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent', `Expected non-transparent eco-menu bg, got ${bg}`);
+
+    await page.waitForTimeout(60);
+    const items = page.locator('#eco-switcher-menu [role="menuitem"]');
+    const count = await items.count();
+    assert(count >= 3, `Expected at least 3 menu items, got ${count}`);
+
+    const activeLabel = () => page.evaluate(() => document.activeElement?.textContent?.trim() || '');
+    const itemText = async (i) => ((await items.nth(i).textContent()) || '').trim();
+
+    await page.keyboard.press('ArrowDown');
+    assert((await activeLabel()) === (await itemText(1)), 'ArrowDown did not move focus to item 1');
+
+    await page.keyboard.press('End');
+    assert((await activeLabel()) === (await itemText(count - 1)), 'End did not move focus to last item');
+
+    await page.keyboard.press('Home');
+    assert((await activeLabel()) === (await itemText(0)), 'Home did not move focus to item 0');
+
+    await page.keyboard.press('Tab');
+    assert(await menu.evaluate((el) => el.hidden), 'Tab did not close #eco-switcher-menu');
+    const focusedId = await page.evaluate(() => document.activeElement?.id || '');
+    assert(focusedId === 'eco-switcher-btn', `Expected focus restored to #eco-switcher-btn after Tab, got "${focusedId}"`);
     await ctx.close();
   });
 } finally {
