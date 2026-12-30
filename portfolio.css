@@ -1454,14 +1454,15 @@ img { display: block; max-width: 100%; }
     .tablist {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        border-radius: 20px;
+        border-radius: var(--r-lg);
         width: 100%;
         overflow-x: visible;
         gap: 0.3rem;
     }
     .tablist .tab-slider { display: none; }
-    .tablist .tab-btn { justify-content: center; font-size: 0.82rem; padding: 0.55rem 0.6rem; border-radius: 14px; }
-    .tablist .tab-btn[aria-selected="true"] { background: var(--grad-cta); color: var(--cta-ink); }
+    .tablist .tab-btn { justify-content: center; font-size: 0.82rem; padding: 0.55rem 0.6rem; border-radius: var(--r-md); }
+    .tablist .tab-btn[aria-selected="true"] { background: var(--grad-cta); color: var(--bg); }
+    [data-theme="light"] .tablist .tab-btn[aria-selected="true"] { color: var(--cta-ink); }
 }
 
 .tablist::-webkit-scrollbar { display: none; }
