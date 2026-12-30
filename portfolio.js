@@ -1596,12 +1596,14 @@
         menu.append(heading, grid, quick);
         ecoWrap.appendChild(menu);
 
-        const setEcoOpen = (open, restore = false) => {
+        const getMenuItems = () => Array.from(menu.querySelectorAll('[role="menuitem"]'));
+        const setEcoOpen = (open, restore = false, focusPos = 'first') => {
             menu.hidden = !open;
             ecoBtn.setAttribute('aria-expanded', String(open));
             if (open) {
-                const firstItem = menu.querySelector('a[href]');
-                if (firstItem) window.setTimeout(() => firstItem.focus(), 20);
+                const items = getMenuItems();
+                const target = focusPos === 'last' ? items[items.length - 1] : items[0];
+                if (target) window.setTimeout(() => target.focus(), 20);
             } else if (restore) {
                 ecoBtn.focus();
             }
@@ -1610,6 +1612,38 @@
         ecoBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             setEcoOpen(menu.hidden);
+        });
+        ecoBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setEcoOpen(true, false, 'first');
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setEcoOpen(true, false, 'last');
+            }
+        });
+        menu.addEventListener('keydown', (e) => {
+            const items = getMenuItems();
+            if (!items.length) return;
+            const idx = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                items[(idx + 1 + items.length) % items.length].focus();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                items[(idx - 1 + items.length) % items.length].focus();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                items[0].focus();
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                items[items.length - 1].focus();
+            } else if (e.key === 'Tab') {
+                setEcoOpen(false);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                setEcoOpen(false, true);
+            }
         });
         document.addEventListener('click', (e) => {
             if (!menu.hidden && !ecoWrap.contains(e.target)) setEcoOpen(false);
