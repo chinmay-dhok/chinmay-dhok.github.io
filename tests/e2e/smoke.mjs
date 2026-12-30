@@ -125,8 +125,19 @@ try {
     await ctx.close();
   });
 
-  // 4. Secondary pages (no broken local assets, clean 404)
-  for (const route of ['/sparks/job-search', '/privacy', '/security']) {
+  // 4. Secondary pages (no broken local assets, zero pageerrors, clean 404)
+  for (const route of [
+    '/strategic-playbook',
+    '/cover-letter',
+    '/gemini-spark',
+    '/job-prep',
+    '/parents',
+    '/sparks/job-search',
+    '/sparks/weekly-cloud-radar',
+    '/privacy',
+    '/security',
+    '/offline',
+  ]) {
     await runCheck(`Subpage ${route} (200, 0 local 404s, 0 pageerrors)`, async () => {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
@@ -138,6 +149,18 @@ try {
       assert(resp && resp.status() === 200, `Expected 200, got ${resp?.status()}`);
       assert(badRes.length === 0, `Same-origin HTTP errors: ${badRes.join(', ')}`);
       assert(errs.length === 0, `Page errors: ${errs.join(' | ')}`);
+      await ctx.close();
+    });
+  }
+
+  for (const route of ['/strategic-playbook', '/job-prep']) {
+    await runCheck(`Subpage mobile 390x844 ${route} (no overflow)`, async () => {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await ctx.newPage();
+      await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(200);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      assert(!overflow, `Horizontal overflow detected on ${route} at 390x844`);
       await ctx.close();
     });
   }

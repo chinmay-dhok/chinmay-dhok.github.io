@@ -180,9 +180,7 @@ img { display: block; max-width: 100%; }
     z-index: 900;
     border-bottom: 1px solid transparent;
     padding: 0.8rem 0;
-    background: rgba(19, 19, 20, 0.82);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: transparent;
     transition: border-color var(--t-med) var(--ease), padding var(--t-med) var(--ease);
 }
 
@@ -402,7 +400,7 @@ img { display: block; max-width: 100%; }
    Page Hero & Shared Surface Components
    ========================================================================== */
 .page-hero {
-    padding: 3.25rem 0 2.25rem;
+    padding: 2.3rem 0 1.4rem;
 }
 
 .page-hero-centered {
@@ -454,7 +452,7 @@ img { display: block; max-width: 100%; }
 .back-link .material-symbols-rounded { font-size: 18px; }
 
 .section-block {
-    padding: 1.5rem 0 2.75rem;
+    padding: 1.15rem 0 2rem;
 }
 
 .section-heading {
@@ -1155,4 +1153,252 @@ footer::before {
 
 @media (max-width: 640px) {
     .navbar .navbar-inner { width: calc(100% - 20px); min-height: 54px; padding: 0.35rem 0.5rem 0.35rem 0.8rem; }
+}
+
+/* ==========================================================================
+   v3.3 Subpage Parity, 120Hz Smooth Scroll, Compact Directories & Expanders
+   ========================================================================== */
+html.is-scrolling .surface-card-hover,
+html.is-scrolling .spark-row,
+html.is-scrolling .compact-dir-row {
+    transition: none !important;
+}
+
+@media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Alias & utility classes used across 404, offline, analytics, cover-letter & sparks */
+.eyebrow {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.hero-lead {
+    margin: 0;
+    font-size: clamp(1rem, 1.8vw, 1.12rem);
+    color: var(--text-secondary);
+    max-width: 66ch;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.35rem;
+}
+
+.site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding: 2rem 0 1.65rem;
+}
+
+.inline-note {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--primary);
+}
+
+.copy-label {
+    display: inline;
+}
+
+.dash-breakdown-card {
+    overflow: hidden;
+}
+
+/* Compact 2-Column Directory Rows (matches index.html #projects & #documents) */
+.compact-dir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.compact-dir-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.compact-dir-row:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-variant);
+    transform: translateY(-2px);
+}
+
+.compact-dir-main {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+}
+
+.compact-dir-copy {
+    min-width: 0;
+}
+
+.compact-dir-copy h3 {
+    margin: 0 0 0.14rem;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.compact-dir-copy p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.38;
+}
+
+.compact-dir-arrow {
+    color: var(--primary);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* 2-Column Gemini Tasks Blueprint Grid */
+.spark-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+/* Click-to-Expand Subpage Accordion (mirrors index.html .clean-expander) */
+.subpage-expander {
+    margin-top: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color var(--t-fast) var(--ease);
+}
+
+.subpage-expander:hover {
+    border-color: var(--border-strong);
+}
+
+.subpage-expander > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--primary);
+    user-select: none;
+}
+
+.subpage-expander > summary::-webkit-details-marker {
+    display: none;
+}
+
+.subpage-expander > summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.subpage-expander[open] > summary::after {
+    content: '−';
+}
+
+.subpage-expander-body {
+    padding: 0 1rem 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.subpage-expander-body .table-wrap {
+    margin-top: 0.85rem;
+}
+
+.subpage-expander-body .compact-dir-grid {
+    margin-top: 0.85rem;
+}
+
+/* Official Inline Employer Vector Badges (Osmos & MAQ Software) */
+.company-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.55rem;
+}
+
+.company-inline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-variant);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.company-inline-pill svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.osmos-logo-fill {
+    fill: #a5b4fc;
+}
+
+[data-theme="light"] .osmos-logo-fill {
+    fill: #4f46e5;
+}
+
+.maq-mark-fill {
+    fill: #f87171;
+}
+
+[data-theme="light"] .maq-mark-fill {
+    fill: #dc2626;
+}
+
+.maq-word-fill {
+    fill: #e5e7eb;
+}
+
+[data-theme="light"] .maq-word-fill {
+    fill: #1f2937;
+}
+
+@media (max-width: 860px) {
+    .compact-dir-grid,
+    .spark-grid-2 {
+        grid-template-columns: 1fr;
+    }
 }

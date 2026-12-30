@@ -1,0 +1,1217 @@
+/* ==========================================================================
+   SecBot v4.0 — Animated Character Buddy ("Aegis") & Portfolio Chat Concierge
+   Strict CSP safe · Full Dark & Light mode parity · Zero gimmicks
+   ========================================================================== */
+
+:root {
+    --sb-bg: #12151b;
+    --sb-surface: #181c24;
+    --sb-surface-hover: #1f242f;
+    --sb-border: rgba(255, 255, 255, 0.10);
+    --sb-border-strong: rgba(138, 180, 248, 0.48);
+    --sb-text: #f2f3f5;
+    --sb-text-2: #a8b0bc;
+    --sb-muted: #7c8594;
+    --sb-primary: #60a5fa;
+    --sb-accent: #4285f4;
+    --sb-accent-hover: #5b97f6;
+    --sb-live: #34d399;
+    --sb-live-bg: rgba(52, 211, 153, 0.14);
+    --sb-eye: #38bdf8;
+    --sb-visor: #0b1018;
+    --sb-head-top: #2c3444;
+    --sb-head-bot: #171c26;
+    --sb-head-rim: rgba(255, 255, 255, 0.22);
+    --sb-shadow: 0 22px 58px rgba(0, 0, 0, 0.50);
+    --sb-spectrum: linear-gradient(90deg, #ea4335 0%, #d93b7a 32%, #8b3fe6 65%, #4285f4 100%);
+    --sb-font: 'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
+    --sb-mono: 'Google Sans Code', 'Roboto Mono', ui-monospace, monospace;
+}
+
+[data-theme="light"] {
+    --sb-bg: #ffffff;
+    --sb-surface: #f4f6f9;
+    --sb-surface-hover: #e9edf3;
+    --sb-border: rgba(15, 23, 42, 0.10);
+    --sb-border-strong: rgba(26, 115, 232, 0.45);
+    --sb-text: #181a1f;
+    --sb-text-2: #525866;
+    --sb-muted: #6e7582;
+    --sb-primary: #1a73e8;
+    --sb-accent: #1a73e8;
+    --sb-accent-hover: #1557b0;
+    --sb-live: #059669;
+    --sb-live-bg: rgba(5, 150, 105, 0.11);
+    --sb-eye: #38bdf8;
+    --sb-visor: #101622;
+    --sb-head-top: #ffffff;
+    --sb-head-bot: #e3e9f2;
+    --sb-head-rim: rgba(15, 23, 42, 0.16);
+    --sb-shadow: 0 20px 52px rgba(15, 23, 42, 0.16);
+}
+
+.secbot-root {
+    position: fixed;
+    right: 20px;
+    bottom: 18px;
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.7rem;
+    font-family: var(--sb-font);
+    pointer-events: none;
+    transition: bottom 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secbot-root.is-near-footer {
+    bottom: 92px;
+}
+
+.secbot-panel,
+.secbot-launcher-wrap {
+    pointer-events: auto;
+}
+
+/* ---------------- Floating Animated Character Launcher ---------------- */
+.secbot-launcher-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.secbot-launcher-hint {
+    padding: 0.36rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-bg);
+    color: var(--sb-text);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translateX(8px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secbot-launcher-wrap:hover .secbot-launcher-hint,
+.secbot-launcher-wrap:focus-within .secbot-launcher-hint {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.secbot-root.is-open .secbot-launcher-hint {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+.secbot-avatar-btn {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.secbot-avatar-btn:hover {
+    transform: scale(1.06);
+}
+
+.secbot-avatar-btn:focus-visible {
+    outline: 2px solid var(--sb-primary);
+    outline-offset: 4px;
+}
+
+.secbot-buddy-svg {
+    width: 68px;
+    height: 68px;
+    overflow: visible;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.28));
+}
+
+[data-theme="light"] .secbot-buddy-svg {
+    filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.18));
+}
+
+.secbot-body-float {
+    transform-origin: center;
+    animation: secbot-float 3.4s ease-in-out infinite;
+}
+
+@keyframes secbot-float {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-3.5px); }
+}
+
+.secbot-ground-shadow {
+    transform-origin: 36px 65px;
+    animation: secbot-shadow-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes secbot-shadow-pulse {
+    0%, 100% { transform: scaleX(1); opacity: 0.34; }
+    50%      { transform: scaleX(0.84); opacity: 0.2; }
+}
+
+.secbot-antenna-tip {
+    animation: secbot-online-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes secbot-online-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.52; }
+}
+
+/* Eye blink & happy state */
+.secbot-eyes-group {
+    transition: transform 80ms linear;
+}
+
+.secbot-eye-pill {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: secbot-blink 5.2s ease-in-out infinite;
+}
+
+.secbot-eye-happy {
+    opacity: 0;
+    transition: opacity 160ms ease;
+}
+
+.secbot-avatar-btn:hover .secbot-eye-pill,
+.secbot-root.is-happy .secbot-eye-pill {
+    opacity: 0;
+    animation: none;
+}
+
+.secbot-avatar-btn:hover .secbot-eye-happy,
+.secbot-root.is-happy .secbot-eye-happy {
+    opacity: 1;
+}
+
+@keyframes secbot-blink {
+    0%, 91%, 100% { transform: scaleY(1); }
+    94%           { transform: scaleY(0.12); }
+    97%           { transform: scaleY(1); }
+}
+
+/* Friendly waving hand */
+.secbot-hand {
+    transform-origin: 57px 46px;
+    transition: transform 200ms ease;
+}
+
+.secbot-avatar-btn:hover .secbot-hand,
+.secbot-root.is-happy .secbot-hand {
+    animation: secbot-wave 0.72s ease-in-out 2;
+}
+
+@keyframes secbot-wave {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-22deg); }
+    55%      { transform: rotate(16deg); }
+    80%      { transform: rotate(-14deg); }
+}
+
+.secbot-online-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 9px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--sb-live);
+    border: 2px solid var(--sb-bg);
+    box-shadow: 0 0 0 2px var(--sb-live-bg);
+}
+
+/* ---------------- Assistant Panel Window ---------------- */
+.secbot-panel {
+    width: min(392px, calc(100vw - 24px));
+    max-height: min(600px, calc(100vh - 106px));
+    border-radius: 22px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-bg);
+    color: var(--sb-text);
+    box-shadow: var(--sb-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    animation: secbot-pop-in 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secbot-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes secbot-pop-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.secbot-top-rule {
+    height: 2px;
+    width: 100%;
+    background: var(--sb-spectrum);
+    flex-shrink: 0;
+}
+
+.secbot-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    padding: 0.78rem 0.95rem 0.6rem;
+    flex-shrink: 0;
+}
+
+.secbot-head-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.58rem;
+    min-width: 0;
+}
+
+.secbot-head-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.secbot-head-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.06rem;
+    min-width: 0;
+}
+
+.secbot-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--sb-text);
+}
+
+.secbot-status-line {
+    font-family: var(--sb-mono);
+    font-size: 0.65rem;
+    color: var(--sb-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.secbot-icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--sb-border);
+    background: transparent;
+    color: var(--sb-text-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.secbot-icon-btn:hover {
+    background: var(--sb-surface);
+    color: var(--sb-text);
+    border-color: var(--sb-border-strong);
+}
+
+/* ---------------- 3-Tab Segmented Bar ---------------- */
+.secbot-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin: 0 0.95rem 0.72rem;
+    padding: 3px;
+    border-radius: 12px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    flex-shrink: 0;
+}
+
+.secbot-tab {
+    padding: 0.42rem 0.4rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--sb-text-2);
+    font-family: var(--sb-font);
+    font-size: 0.77rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34rem;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.secbot-tab:hover {
+    color: var(--sb-text);
+}
+
+.secbot-tab.active {
+    background: var(--sb-bg);
+    border-color: var(--sb-border);
+    color: var(--sb-text);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.secbot-tab-count {
+    font-family: var(--sb-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.06rem 0.34rem;
+    border-radius: 999px;
+    background: var(--sb-surface-hover);
+    color: var(--sb-muted);
+}
+
+.secbot-tab.active .secbot-tab-count {
+    background: color-mix(in srgb, var(--sb-primary) 16%, transparent);
+    color: var(--sb-primary);
+}
+
+/* ---------------- Isolated Tab Body ---------------- */
+.secbot-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---------------- Tab 1: Interactive Chat View ---------------- */
+.secbot-chat-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.secbot-chat-log {
+    flex: 1;
+    min-height: 190px;
+    max-height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.15rem 0.95rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.56rem;
+    scrollbar-width: thin;
+}
+
+.secbot-msg {
+    max-width: 92%;
+    padding: 0.62rem 0.78rem;
+    border-radius: 15px;
+    font-size: 0.81rem;
+    line-height: 1.46;
+}
+
+.secbot-msg-bot {
+    align-self: flex-start;
+    background: var(--sb-surface);
+    border: 1px solid var(--sb-border);
+    border-bottom-left-radius: 5px;
+    color: var(--sb-text);
+}
+
+.secbot-msg-user {
+    align-self: flex-end;
+    background: var(--sb-accent);
+    color: #ffffff;
+    border-bottom-right-radius: 5px;
+    font-weight: 500;
+}
+
+.secbot-msg p {
+    margin: 0;
+}
+
+.secbot-msg p + p {
+    margin-top: 0.35rem;
+}
+
+.secbot-msg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.52rem;
+}
+
+.secbot-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border-strong);
+    background: color-mix(in srgb, var(--sb-primary) 11%, transparent);
+    color: var(--sb-primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.secbot-action-link:hover {
+    background: color-mix(in srgb, var(--sb-primary) 20%, transparent);
+    transform: translateY(-1px);
+}
+
+.secbot-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.66rem 0.86rem;
+}
+
+.secbot-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sb-muted);
+    animation: secbot-dot-bounce 1s ease-in-out infinite;
+}
+
+.secbot-typing span:nth-child(2) { animation-delay: 0.14s; }
+.secbot-typing span:nth-child(3) { animation-delay: 0.28s; }
+
+@keyframes secbot-dot-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+.secbot-prompt-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.34rem;
+    padding: 0.58rem 0.95rem 0.62rem;
+    border-top: 1px solid var(--sb-border);
+    background: var(--sb-bg);
+}
+
+.secbot-prompt-chip {
+    padding: 0.28rem 0.58rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text-2);
+    font-family: var(--sb-font);
+    font-size: 0.71rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.secbot-prompt-chip:hover {
+    border-color: var(--sb-border-strong);
+    color: var(--sb-text);
+    background: var(--sb-surface-hover);
+}
+
+.secbot-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 0.95rem 0.85rem;
+    border-top: 1px solid var(--sb-border);
+    background: var(--sb-bg);
+}
+
+.secbot-chat-input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 0.82rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text);
+    font-family: var(--sb-font);
+    font-size: 0.8rem;
+    outline: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.secbot-chat-input::placeholder {
+    color: var(--sb-muted);
+}
+
+.secbot-chat-input:focus {
+    border-color: var(--sb-primary);
+    background: var(--sb-bg);
+}
+
+.secbot-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--sb-accent);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.secbot-send-btn:hover {
+    background: var(--sb-accent-hover);
+    transform: scale(1.04);
+}
+
+/* ---------------- Tab 2: Live Radar Feed ---------------- */
+.secbot-radar-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+    padding: 0 0.95rem 0.9rem;
+    min-height: 0;
+}
+
+.secbot-filter-pills {
+    display: inline-flex;
+    gap: 0.36rem;
+    align-self: flex-start;
+}
+
+.secbot-filter-pill {
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text-2);
+    font-family: var(--sb-font);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.secbot-filter-pill.active {
+    border-color: var(--sb-border-strong);
+    background: color-mix(in srgb, var(--sb-primary) 14%, transparent);
+    color: var(--sb-primary);
+    font-weight: 600;
+}
+
+.secbot-feed-list {
+    max-height: 318px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    padding-right: 3px;
+    scrollbar-width: thin;
+}
+
+.secbot-feed-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    padding: 0.68rem 0.78rem;
+    border-radius: 14px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.secbot-feed-item:hover {
+    border-color: var(--sb-border-strong);
+    background: var(--sb-surface-hover);
+}
+
+.secbot-feed-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.secbot-feed-tag {
+    font-family: var(--sb-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sb-primary);
+}
+
+.secbot-feed-arrow {
+    font-size: 0.74rem;
+    color: var(--sb-muted);
+}
+
+.secbot-feed-title {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--sb-text);
+}
+
+.secbot-feed-detail {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.44;
+    color: var(--sb-text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.secbot-source-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    padding-top: 0.52rem;
+    border-top: 1px solid var(--sb-border);
+}
+
+.secbot-source-chip {
+    padding: 0.22rem 0.54rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text-2);
+    font-family: var(--sb-mono);
+    font-size: 0.63rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.secbot-source-chip:hover {
+    border-color: var(--sb-border-strong);
+    color: var(--sb-text);
+}
+
+/* ---------------- Tab 3: Quiz View ---------------- */
+.secbot-quiz-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.66rem;
+    padding: 0 0.95rem 0.95rem;
+}
+
+.secbot-quiz-progress {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--sb-surface-hover);
+    overflow: hidden;
+}
+
+.secbot-quiz-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--sb-accent);
+    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secbot-quiz-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.secbot-quiz-qnum {
+    font-family: var(--sb-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sb-muted);
+}
+
+.secbot-quiz-score {
+    font-family: var(--sb-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: var(--sb-live-bg);
+    color: var(--sb-live);
+}
+
+.secbot-quiz-question {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--sb-text);
+}
+
+.secbot-quiz-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.secbot-quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 0.52rem 0.68rem;
+    border-radius: 12px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text);
+    font-family: var(--sb-font);
+    font-size: 0.79rem;
+    line-height: 1.32;
+    display: flex;
+    align-items: center;
+    gap: 0.56rem;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.secbot-quiz-opt:hover:not(:disabled) {
+    border-color: var(--sb-border-strong);
+    background: var(--sb-surface-hover);
+    transform: translateX(2px);
+}
+
+.secbot-quiz-letter {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-bg);
+    color: var(--sb-muted);
+    font-family: var(--sb-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.secbot-quiz-opt.is-correct {
+    border-color: #34d399;
+    background: rgba(52, 211, 153, 0.14);
+    color: #a7f3d0;
+}
+
+[data-theme="light"] .secbot-quiz-opt.is-correct {
+    border-color: #059669;
+    background: rgba(16, 185, 129, 0.12);
+    color: #065f46;
+}
+
+.secbot-quiz-opt.is-correct .secbot-quiz-letter {
+    border-color: #059669;
+    background: #059669;
+    color: #ffffff;
+}
+
+.secbot-quiz-opt.is-wrong {
+    border-color: #f87171;
+    background: rgba(248, 113, 113, 0.14);
+    color: #fecaca;
+}
+
+[data-theme="light"] .secbot-quiz-opt.is-wrong {
+    border-color: #dc2626;
+    background: rgba(239, 68, 68, 0.10);
+    color: #991b1b;
+}
+
+.secbot-quiz-opt.is-wrong .secbot-quiz-letter {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.secbot-quiz-exp {
+    margin: 0;
+    padding: 0.54rem 0.72rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    line-height: 1.44;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text-2);
+}
+
+.secbot-quiz-exp.is-correct {
+    border-color: rgba(52, 211, 153, 0.36);
+    background: var(--sb-live-bg);
+    color: var(--sb-live);
+}
+
+.secbot-quiz-exp.is-wrong {
+    border-color: rgba(248, 113, 113, 0.36);
+    background: rgba(248, 113, 113, 0.10);
+    color: #f87171;
+}
+
+[data-theme="light"] .secbot-quiz-exp.is-wrong {
+    color: #b91c1c;
+}
+
+.secbot-quiz-next {
+    width: 100%;
+    padding: 0.56rem 1rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--sb-accent);
+    color: #ffffff;
+    font-family: var(--sb-font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secbot-quiz-next:hover {
+    background: var(--sb-accent-hover);
+}
+
+.secbot-quiz-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.45rem;
+    padding: 1.2rem 0.6rem 0.5rem;
+}
+
+.secbot-quiz-final-score {
+    font-size: 2.3rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: var(--sb-text);
+}
+
+.secbot-quiz-final-sub {
+    margin: 0 0 0.55rem;
+    font-size: 0.82rem;
+    color: var(--sb-text-2);
+    max-width: 28ch;
+}
+
+.secbot-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    flex-shrink: 0;
+}
+
+.secbot-mode-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.secbot-mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.08rem 0.46rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-text-2);
+    font-family: var(--sb-mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.secbot-mode-pill.is-gemini {
+    border-color: rgba(52, 211, 153, 0.38);
+    background: var(--sb-live-bg);
+    color: var(--sb-live);
+}
+
+.secbot-mode-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+/* Thinking visor scan state */
+.secbot-root.is-thinking .secbot-eye-pill {
+    animation: secbot-scan 0.9s ease-in-out infinite;
+}
+
+@keyframes secbot-scan {
+    0%, 100% { transform: translateX(-1.6px); opacity: 0.85; }
+    50%      { transform: translateX(1.6px); opacity: 1; }
+}
+
+/* Proactive Whisper Pill beside launcher */
+.secbot-whisper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    max-width: min(260px, calc(100vw - 108px));
+    padding: 0.48rem 0.52rem 0.48rem 0.78rem;
+    border-radius: 16px 16px 4px 16px;
+    border: 1px solid var(--sb-border-strong);
+    background: var(--sb-bg);
+    color: var(--sb-text);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    font-size: 0.75rem;
+    line-height: 1.32;
+    animation: secbot-whisper-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.secbot-whisper[hidden],
+.secbot-root.is-open .secbot-whisper {
+    display: none !important;
+}
+
+@keyframes secbot-whisper-in {
+    from { opacity: 0; transform: translate3d(8px, 6px, 0) scale(0.96); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.secbot-whisper-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+}
+
+.secbot-whisper-btn:hover {
+    color: var(--sb-primary);
+}
+
+.secbot-whisper-close {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-surface);
+    color: var(--sb-muted);
+    font-size: 0.8rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.secbot-whisper-close:hover {
+    color: var(--sb-text);
+    border-color: var(--sb-border-strong);
+}
+
+/* Rich safe-DOM formatting inside bot messages */
+.secbot-msg strong {
+    font-weight: 650;
+    color: var(--sb-text);
+}
+
+.secbot-msg code {
+    font-family: var(--sb-mono);
+    font-size: 0.73rem;
+    padding: 0.06rem 0.32rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--sb-primary) 12%, transparent);
+    color: var(--sb-primary);
+}
+
+.secbot-msg-list {
+    margin: 0.3rem 0 0;
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.secbot-msg-list li {
+    font-size: 0.79rem;
+    line-height: 1.42;
+}
+
+button.secbot-action-link {
+    font-family: var(--sb-font);
+    cursor: pointer;
+}
+
+.secbot-followups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.45rem;
+}
+
+.secbot-followup-chip {
+    padding: 0.22rem 0.54rem;
+    border-radius: 999px;
+    border: 1px dashed var(--sb-border-strong);
+    background: transparent;
+    color: var(--sb-text-2);
+    font-family: var(--sb-font);
+    font-size: 0.69rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.secbot-followup-chip:hover {
+    color: var(--sb-primary);
+    background: color-mix(in srgb, var(--sb-primary) 10%, transparent);
+}
+
+/* Ask tab utility bar + Role/JD Fit composer */
+.secbot-jd-toggle {
+    padding: 0.28rem 0.58rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border-strong);
+    background: color-mix(in srgb, var(--sb-primary) 12%, transparent);
+    color: var(--sb-primary);
+    font-family: var(--sb-font);
+    font-size: 0.71rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.secbot-jd-toggle:hover,
+.secbot-jd-toggle[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--sb-primary) 22%, transparent);
+}
+
+.secbot-jd-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0 0.95rem 0.55rem;
+    padding: 0.62rem 0.72rem;
+    border-radius: 14px;
+    border: 1px solid var(--sb-border-strong);
+    background: var(--sb-surface);
+}
+
+.secbot-jd-box[hidden] {
+    display: none !important;
+}
+
+.secbot-jd-label {
+    font-family: var(--sb-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sb-primary);
+}
+
+.secbot-jd-input {
+    width: 100%;
+    min-height: 58px;
+    max-height: 92px;
+    resize: none;
+    padding: 0.44rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--sb-border);
+    background: var(--sb-bg);
+    color: var(--sb-text);
+    font-family: var(--sb-font);
+    font-size: 0.78rem;
+    line-height: 1.38;
+    outline: none;
+}
+
+.secbot-jd-input:focus {
+    border-color: var(--sb-primary);
+}
+
+.secbot-jd-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+.secbot-jd-submit {
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--sb-accent);
+    color: #ffffff;
+    font-family: var(--sb-font);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secbot-jd-submit:hover {
+    background: var(--sb-accent-hover);
+}
+
+.secbot-jd-cancel {
+    padding: 0.34rem 0.66rem;
+    border-radius: 999px;
+    border: 1px solid var(--sb-border);
+    background: transparent;
+    color: var(--sb-text-2);
+    font-family: var(--sb-font);
+    font-size: 0.73rem;
+    cursor: pointer;
+}
+
+/* ---------------- Mobile & Reduced Motion ---------------- */
+@media (max-width: 560px) {
+    .secbot-root { right: 12px; bottom: 12px; }
+    .secbot-root.is-near-footer { bottom: 82px; }
+    .secbot-launcher-hint { display: none; }
+    .secbot-whisper { max-width: calc(100vw - 88px); font-size: 0.72rem; }
+    .secbot-avatar-btn,
+    .secbot-buddy-svg { width: 58px; height: 58px; }
+    .secbot-panel { width: calc(100vw - 24px); max-height: min(560px, calc(100vh - 90px)); }
+    .secbot-chat-input,
+    .secbot-jd-input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .secbot-body-float,
+    .secbot-ground-shadow,
+    .secbot-antenna-tip,
+    .secbot-eye-pill,
+    .secbot-hand,
+    .secbot-panel,
+    .secbot-typing span {
+        animation: none !important;
+    }
+}

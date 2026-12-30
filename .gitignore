@@ -5,3 +5,7 @@ Thumbs.db
 
 __pycache__/
 *.pyc
+.env
+.env.*
+.dev.vars
+.wrangler/

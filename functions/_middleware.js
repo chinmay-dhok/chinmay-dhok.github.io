@@ -5,18 +5,24 @@
  */
 
 const PRIMARY_ORIGIN = "https://chinmaydhok.com";
-const BLOCKED_PREFIXES = ["/scripts/", "/.github/", "/.git/", "/functions/", "/.wrangler/"];
+const BLOCKED_PREFIXES = ["/scripts/", "/.github/", "/.git/", "/functions/", "/.wrangler/", "/workers/", "/tests/", "/.vscode/", "/.idea/"];
 const BLOCKED_EXACT = new Set([
   "/server.js",
   "/package.json",
   "/package-lock.json",
   "/dockerfile",
   "/.dockerignore",
+  "/.gcloudignore",
   "/_headers",
   "/_redirects",
   "/.env",
+  "/.env.local",
+  "/.env.production",
   "/wrangler.toml",
   "/readme.md",
+  "/security.md",
+  "/contributing.md",
+  "/code_of_conduct.md",
   "/license",
   "/.gitignore",
   "/.nojekyll",
@@ -50,10 +56,11 @@ export async function onRequest(context) {
   }
 
   if (url.hostname.endsWith(".pages.dev") || url.hostname === "www.chinmaydhok.com") {
+    const safePath = url.pathname.replace(/^\/+/, "/");
     return new Response(null, {
       status: 301,
       headers: {
-        Location: `${PRIMARY_ORIGIN}${url.pathname}${url.search}`,
+        Location: `${PRIMARY_ORIGIN}${safePath}${url.search}`,
         "Cache-Control": "public, max-age=3600",
       },
     });

@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Security &amp; Responsible Disclosure — Chinmay Dhok</title>
     <meta name="description" content="Security architecture, responsible disclosure policy, and safe harbor guidelines for chinmaydhok.com.">
-    <meta name="theme-color" content="#0a0b0d">
+    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <link rel="canonical" href="https://chinmaydhok.com/security">
     <meta property="og:title" content="Security & Responsible Disclosure — Chinmay Dhok">
     <meta property="og:description" content="Zero-Trust security headers, disclosure scope, safe harbor, and RFC 9116 security.txt.">
@@ -22,8 +23,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./shared-page.css?v=19">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared-page.css?v=20">
+    <link rel="stylesheet" href="/secbot.css?v=3">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -31,7 +33,7 @@
     <nav class="navbar" aria-label="Primary navigation">
         <div class="navbar-inner">
             <a class="nav-brand" href="./">
-                <img class="nav-brand-avatar" src="./main_profile.jpg" alt="Chinmay Dhok" width="32" height="32">
+                <img class="nav-brand-avatar" src="./main_profile.jpg?v=2" alt="Chinmay Dhok" width="32" height="32">
                 <span>Chinmay Dhok</span>
             </a>
             <div class="nav-desktop">
@@ -99,8 +101,9 @@
                         <ul>
                             <li>Cloudflare TLS <strong>Full (strict)</strong>, <strong>CAA</strong> &amp; <strong>DMARC</strong> (<code>p=quarantine</code> + <code>rua=</code>)</li>
                             <li>HSTS preload, <code>X-Frame-Options: DENY</code>, <code>nosniff</code></li>
-                            <li>Strict CSP — zero inline <code>&lt;script&gt;</code> tags or handlers</li>
-                            <li>Automated CI: Trivy, Gitleaks &amp; CSP hygiene checks</li>
+                            <li>Strict CSP — <code>img-src 'self' data:</code>, zero inline <code>&lt;script&gt;</code> tags, zero external image CDNs</li>
+                            <li>Keyless <code>/api/secbot</code> guardrails: Secret Manager, Origin/Fetch-Metadata checks, per-IP limits &amp; strict action allowlist</li>
+                            <li>Automated CI: Trivy, Gitleaks, Playwright smoke tests &amp; CSP hygiene checks</li>
                         </ul>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
@@ -129,6 +132,7 @@
         </div>
     </footer>
 
-    <script src="./shared-page.js?v=17" defer></script>
+    <script src="./shared-page.js?v=18" defer></script>
+    <script src="/secbot.js?v=16" defer></script>
 </body>
 </html>

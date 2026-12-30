@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Privacy, Cookies &amp; Security Policy — Chinmay Dhok</title>
     <meta name="description" content="Privacy, security logging, and responsible disclosure policy for chinmaydhok.com.">
-    <meta name="theme-color" content="#0a0b0d">
+    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <link rel="canonical" href="https://chinmaydhok.com/privacy">
     <meta property="og:title" content="Privacy, Cookies & Security Policy — Chinmay Dhok">
     <meta property="og:description" content="Zero tracking cookies, no ads, 30-day retained security/analytics logs, and RFC 9116 disclosure.">
@@ -22,8 +23,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./shared-page.css?v=19">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared-page.css?v=20">
+    <link rel="stylesheet" href="/secbot.css?v=3">
 </head>
 <body data-theme="dark">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -31,7 +33,7 @@
     <nav class="navbar" aria-label="Primary navigation">
         <div class="navbar-inner">
             <a class="nav-brand" href="./">
-                <img class="nav-brand-avatar" src="./main_profile.jpg" alt="Chinmay Dhok" width="32" height="32">
+                <img class="nav-brand-avatar" src="./main_profile.jpg?v=2" alt="Chinmay Dhok" width="32" height="32">
                 <span>Chinmay Dhok</span>
             </a>
             <div class="nav-desktop">
@@ -87,19 +89,19 @@
                 <div class="card-grid-2">
                     <div class="surface-card surface-card-hover reveal">
                         <h2>1. Zero Tracking Cookies &amp; Browser Storage</h2>
-                        <p>This site does <strong>not</strong> set advertising, marketing, or cross-site tracking cookies, and never sells data. Client-side storage is strictly functional: <code>localStorage</code> saves your optional <code>dark</code>/<code>light</code> theme and <code>job-prep</code> study progress, <code>sessionStorage</code> holds an ephemeral admin token only if you sign in on <code>/analytics</code>, and Cache Storage (<code>chinmay-portfolio-v46</code>) caches public app-shell assets for offline speed.</p>
+                        <p>This site does <strong>not</strong> set advertising, marketing, or cross-site tracking cookies, and never sells data. Client-side storage is strictly functional: <code>localStorage</code> saves your optional <code>dark</code>/<code>light</code> theme and <code>job-prep</code> study progress, <code>sessionStorage</code> holds ephemeral keys (<code>aegis_whispers_off</code>, <code>cd_utm_*</code>, <code>cd_pwa_launch_sent</code>, and an admin token only if you sign in on <code>/analytics</code>), and Cache Storage (<code>chinmay-portfolio-v*</code>) caches public app-shell assets for offline speed.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
                         <h2>2. First-Party Telemetry &amp; Hashed Visitor IPs</h2>
                         <p>First-party logs in Cloudflare D1 record event type, page path, referrer domain, device category, <strong>daily-salted SHA-256 hashed IP (<code>h:…</code>)</strong> — zero raw plaintext IPs stored — approximate city/region/country, timezone, ASN/network org, edge colo, TLS/HTTP protocol, and browser User-Agent strictly for security monitoring and site analytics. Access is restricted to the site owner and rows are automatically purged after <strong>30 days</strong> via a daily <code>03:00 UTC</code> Cloudflare Cron Trigger.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
-                        <h2>3. Cloudflare Edge &amp; Web Analytics (RUM)</h2>
-                        <p>All traffic to <code>chinmaydhok.com</code>, <code>learning.chinmaydhok.com</code>, and <code>bootcamp.chinmaydhok.com</code> is served via Cloudflare with HTTPS (<strong>Full (strict)</strong>), HSTS preload, DNSSEC, CAA, DDoS protection, and strict Content Security Policy (CSP) headers. Cloudflare Web Analytics (cookieless RUM beacon) measures Core Web Vitals performance.</p>
+                        <h2>3. Cloudflare Edge, Aegis SecBot &amp; Web Analytics</h2>
+                        <p>All traffic to <code>chinmaydhok.com</code>, <code>learning.chinmaydhok.com</code>, and <code>bootcamp.chinmaydhok.com</code> is served via Cloudflare with HTTPS (<strong>Full (strict)</strong>), HSTS preload, DNSSEC, CAA, DDoS protection, and strict Content Security Policy (<code>img-src 'self' data:</code>, zero external image CDNs). <strong>Aegis SecBot</strong> (<code>/api/secbot</code>) processes optional user-submitted chat prompts statelessly with ephemeral per-IP rate limiting, a daily IST budget guard, and zero persistent prompt database. Cloudflare Web Analytics (cookieless RUM beacon) measures Core Web Vitals performance.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
                         <h2>4. Third-Party Resources &amp; External Links</h2>
-                        <p>Typography loads from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>), which receives the standard HTTP request needed to deliver font files. Pages also link to GitHub, LinkedIn, CERT-In, CISA KEV, The Hacker News, Hacker News, and advisories, governed by their own privacy policies.</p>
+                        <p>Typography loads from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>). The opt-in DNS lookup button on <code>/job-prep</code> queries <code>dns.google</code> only when you click it. Pages also link to GitHub, LinkedIn, CERT-In, CISA KEV, The Hacker News, Hacker News, and advisories, governed by their own privacy policies.</p>
                     </div>
                     <div class="surface-card surface-card-hover reveal">
                         <h2>5. Your Rights (DPDP Act 2023, GDPR &amp; CCPA)</h2>
@@ -127,6 +129,7 @@
         </div>
     </footer>
 
-    <script src="./shared-page.js?v=17" defer></script>
+    <script src="./shared-page.js?v=18" defer></script>
+    <script src="/secbot.js?v=16" defer></script>
 </body>
 </html>

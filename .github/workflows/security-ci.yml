@@ -32,13 +32,13 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          for f in *.js functions/*.js functions/*/*.js workers/*/*.js scripts/*.js; do
+          for f in *.js functions/*.js functions/*/*.js workers/*/*.js scripts/*.js tests/*/*.mjs; do
             [ -f "$f" ] || continue
             echo "Checking $f"
             node --check "$f"
           done
 
-      - name: Verify strict CSP & external link hygiene
+      - name: Verify strict CSP, zero external images & infra-ID hygiene
         run: |
           python3 - <<'EOF'
           import pathlib, re, sys
@@ -58,16 +58,38 @@ jobs:
                   tag = m.group(0)
                   if not re.search(r"rel=[\"'][^\"']*noopener[^\"']*[\"']", tag, re.I):
                       errors.append(f"{p}: target=_blank missing rel=noopener: {tag[:80]}")
+              for m in re.finditer(r"<img\b[^>]*\bsrc=[\"'](https?://[^\"']+)[\"'][^>]*>", text, re.I):
+                  errors.append(f"{p}: external <img> CDN load forbidden by img-src 'self' data: -> {m.group(1)}")
+
+          forbidden_ids = [
+              r"\b9b0574f116fd58476060965d6121516a\b",
+              r"\b7f5707ce47fef51ff63ffb6562200c5c\b",
+              r"\b584616430300\b",
+              r"\b305834741555\b",
+              r"\bchinmay-ai-studio\b",
+              r"\bchinmaydhok-prod\b",
+          ]
+          for p in sorted(pathlib.Path(".").rglob("*")):
+              if not p.is_file() or ".git" in p.parts or "archived" in p.parts:
+                  continue
+              if p.as_posix() == ".github/workflows/security-ci.yml":
+                  continue
+              if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".pdf", ".ico", ".pyc", ".woff", ".woff2"}:
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              for pat in forbidden_ids:
+                  if re.search(pat, txt, re.I):
+                      errors.append(f"{p}: hardcoded cloud/account identifier matched {pat}")
 
           if errors:
               print("Hygiene check failed:")
               for e in errors:
                   print(" -", e)
               sys.exit(1)
-          print(f"OK: {len(html_files)} HTML files passed strict CSP & link hygiene checks.")
+          print(f"OK: {len(html_files)} HTML files passed strict CSP, zero-external-img, link & infra-ID hygiene checks.")
           EOF
 
-      - name: Smoke test Cloud Run server & security headers
+      - name: Smoke test Cloud Run server, VAPT controls & security headers
         run: |
           node server.js &
           SERVER_PID=$!
@@ -82,15 +104,28 @@ jobs:
 
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/healthz)" = "200"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)" = "200"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/server.js)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.git/HEAD)" = "404"
+          for blocked in /server.js /.git/HEAD /.gcloudignore /SECURITY.md /scripts/deploy-secbot-cloudrun.sh /workers/analytics/worker.js /tests/e2e/smoke.mjs; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080${blocked}")"
+            test "$code" = "404" || { echo "Expected 404 for ${blocked}, got ${code}"; exit 1; }
+          done
+
+          SECBOT_GET="$(curl -fsS http://127.0.0.1:8080/api/secbot)"
+          echo "$SECBOT_GET" | grep -q '"service":"aegis-secbot"'
+          echo "$SECBOT_GET" | grep -qv '"secretRef"'
+          echo "$SECBOT_GET" | grep -qv '"secretSource"'
+
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://evil.example' -H 'Content-Type: application/json' -d '{"message":"hi"}' http://127.0.0.1:8080/api/secbot)" = "403"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Sec-Fetch-Site: cross-site' -H 'Content-Type: application/json' -d '{"message":"hi"}' http://127.0.0.1:8080/api/secbot)" = "403"
+          BIG_PAYLOAD="$(python3 -c 'print("{\"message\":\"" + "a"*5000 + "\"}")')"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: http://127.0.0.1:8080' -H 'Content-Type: application/json' -d "$BIG_PAYLOAD" http://127.0.0.1:8080/api/secbot)" = "413"
 
           HEADERS=$(curl -sI http://127.0.0.1:8080/)
-          echo "$HEADERS" | grep -iq '^content-security-policy:'
+          echo "$HEADERS" | grep -iq "^content-security-policy:.*img-src 'self' data:;"
+          echo "$HEADERS" | grep -iq '^cross-origin-resource-policy: same-origin'
           echo "$HEADERS" | grep -iq '^x-frame-options: DENY'
           echo "$HEADERS" | grep -iq '^x-content-type-options: nosniff'
           echo "$HEADERS" | grep -iq '^strict-transport-security:'
-          echo "OK: server.js routes, blocked files, and security headers verified."
+          echo "OK: server.js routes, blocked files, /api/secbot VAPT controls, and security headers verified."
 
   trivy-scan:
     name: Trivy Security Scan (Vuln, Secret, Misconfig)
