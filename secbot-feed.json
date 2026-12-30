@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-30T06:34:15Z",
+  "updated_at": "2026-12-30T19:36:07Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-      "detail": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL…",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8…",
+      "detail": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability,…",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "detail": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in…",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "detail": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick…",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
       "cta": "Read Report"
     },
     {
@@ -23,17 +23,17 @@
       "cta": "Open CERT-In"
     },
     {
-      "tag": "LIVE · CISA KEV · 2026-12-29",
-      "title": "CVE-2026-161211 — Validator Nu.Validator",
-      "detail": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to…",
+      "tag": "LIVE · CISA KEV · 2026-12-30",
+      "title": "CVE-2026-107105 — Trellix Trellix HX Console",
+      "detail": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with…",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "cta": "Check CISA KEV"
     },
     {
       "tag": "LIVE · SANS ISC",
-      "title": "ISC Stormcast For Tuesday, December 29th, 2026…",
-      "detail": "Daily SOC threat diary and analyst observations from SANS Internet Storm Center.",
-      "url": "https://isc.sans.edu/diary/rss/33660",
+      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+      "detail": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!",
+      "url": "https://isc.sans.edu/diary/rss/33662",
       "cta": "Open Diary"
     },
     {
@@ -45,30 +45,30 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and…",
-      "detail": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation…",
-      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and…",
+      "detail": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive…",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "detail": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands…",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "detail": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in…",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
       "cta": "Read Report"
     },
     {
-      "tag": "LIVE · CISA KEV · 2026-12-29",
-      "title": "CVE-2026-52728 — pluginsGLPI GenericObject",
-      "detail": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user…",
+      "tag": "LIVE · CISA KEV · 2026-12-30",
+      "title": "CVE-2026-149566 — Broadcom VMware vCenter",
+      "detail": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with…",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
       "cta": "Check CISA KEV"
     },
     {
       "tag": "LIVE · SANS ISC",
-      "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
-      "detail": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
-      "url": "https://isc.sans.edu/diary/rss/33658",
+      "title": "ISC Stormcast For Tuesday, December 29th, 2026…",
+      "detail": "Daily SOC threat diary and analyst observations from SANS Internet Storm Center.",
+      "url": "https://isc.sans.edu/diary/rss/33660",
       "cta": "Open Diary"
     }
   ],
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
-      "detail": "Front-page engineering & AI discussion (495 pts · 124 comments on HN).",
-      "url": "https://github.com/simeronAI/marlin",
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "detail": "Front-page engineering & AI discussion (1268 pts · 538 comments on HN).",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
       "cta": "Open Story"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
-      "detail": "Front-page engineering & AI discussion (211 pts · 33 comments on HN).",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "title": "Show HN: Websites that closed for the holidays for security reasons",
+      "detail": "Front-page engineering & AI discussion (325 pts · 194 comments on HN).",
+      "url": "https://www.adriankrebs.ch/blog/holiday-shutdowns/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Troomi: “Military-grade security” for kids, zero-grade security in practice",
-      "detail": "Front-page engineering & AI discussion (156 pts · 56 comments on HN).",
-      "url": "https://pentester.ca/blog/troomi",
+      "title": "Shrooms.md – recreational drugs for your agent",
+      "detail": "Front-page engineering & AI discussion (145 pts · 49 comments on HN).",
+      "url": "https://github.com/xraymemory/shrooms.md",
       "cta": "Open Story"
     }
   ]
