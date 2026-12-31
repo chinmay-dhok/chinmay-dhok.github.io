@@ -518,6 +518,64 @@
     white-space: nowrap;
 }
 
+/* Visible Personalize & Optional Permission Card on Results Screen */
+.cs-personalize-box {
+    border-radius: 18px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    padding: 1.05rem 1.15rem;
+    display: grid;
+    gap: 0.7rem;
+}
+
+.cs-personalize-head {
+    display: grid;
+    gap: 0.18rem;
+}
+
+.cs-personalize-head strong {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.cs-personalize-head span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.cs-personalize-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.cs-personalize-row .cs-name-input {
+    flex: 1 1 220px;
+}
+
+.cs-personalize-row .btn {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+.cs-prepared-for {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.cs-quiet-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
 /* Card Navigation Row */
 .cs-card-nav {
     display: flex;
