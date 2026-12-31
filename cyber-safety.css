@@ -734,3 +734,34 @@
         padding: 1.2rem;
     }
 }
+
+.cs-name-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 14px 0 10px;
+}
+.cs-name-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.cs-name-opt {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+.cs-name-input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.28));
+    background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+}
+.cs-name-input:focus {
+    outline: 2px solid var(--accent-solid, #0b57d0);
+    outline-offset: 1px;
+}

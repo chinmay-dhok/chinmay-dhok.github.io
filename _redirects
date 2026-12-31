@@ -3,3 +3,6 @@
 /playbook/* /strategic-playbook 301
 /status https://status.chinmaydhok.com 302
 /status/ https://status.chinmaydhok.com 302
+/analytics https://app.chinmaydhok.com/apps/analytics/ 302
+/analytics/ https://app.chinmaydhok.com/apps/analytics/ 302
+/analytics.html https://app.chinmaydhok.com/apps/analytics/ 302

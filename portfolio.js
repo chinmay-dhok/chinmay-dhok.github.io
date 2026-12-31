@@ -1120,7 +1120,7 @@
     const cmdList = document.getElementById('cmd-list');
 
     const commands = [
-        { label: 'One-Stop Super-App', cat: 'Ecosystem', icon: 'apps', run: () => window.open('https://app.chinmaydhok.com/', '_blank', 'noopener,noreferrer') },
+        { label: 'Everyday Cyber Safety Check', cat: 'Community', icon: 'shield', run: () => { window.location.href = './cyber-safety'; } },
         { label: 'Open Chinmay Hub (Google SSO)', cat: 'Ecosystem', icon: 'cloud', run: () => window.open('https://hub.chinmaydhok.com/', '_blank', 'noopener,noreferrer') },
         { label: 'Open Live Ecosystem Status', cat: 'Ecosystem', icon: 'monitoring', run: () => window.open('https://status.chinmaydhok.com/', '_blank', 'noopener,noreferrer') },
         { label: 'Go to Impact & Metrics', cat: 'Section', icon: 'insights', run: () => document.getElementById('impact')?.scrollIntoView({ behavior: 'smooth' }) },
@@ -1550,7 +1550,6 @@
         const grid = document.createElement('div');
         grid.className = 'eco-menu-grid';
         [
-            { label: 'Chinmay OS', sub: 'Launcher', href: 'https://app.chinmaydhok.com/', icon: 'grid', current: false, ext: true },
             { label: 'Portfolio', sub: 'Current', href: '/', icon: 'globe', current: true, ext: false },
             { label: 'Chinmay Hub', sub: 'Google SSO', href: 'https://hub.chinmaydhok.com/', icon: 'cloud', current: false, ext: true },
             { label: 'Learning', sub: 'Invite SSO', href: 'https://learning.chinmaydhok.com/', icon: 'school', current: false, ext: true },
@@ -1694,34 +1693,7 @@
         if (a) a.removeAttribute('target');
     }, true);
 
-    const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandaloneApp && !document.getElementById('eco-dock')) {
-        document.body.classList.add('has-eco-dock');
-        const dock = document.createElement('nav');
-        dock.id = 'eco-dock';
-        dock.className = 'eco-dock';
-        dock.setAttribute('aria-label', 'Ecosystem navigation');
-        [
-            { label: 'App', href: 'https://app.chinmaydhok.com/', icon: 'grid', active: false, ext: true },
-            { label: 'Portfolio', href: '/', icon: 'globe', active: true, ext: false },
-            { label: 'Hub', href: 'https://hub.chinmaydhok.com/', icon: 'cloud', active: false, ext: true },
-            { label: 'Learning', href: 'https://learning.chinmaydhok.com/', icon: 'school', active: false, ext: true },
-            { label: 'Status', href: 'https://status.chinmaydhok.com/', icon: 'pulse', active: false, ext: true }
-        ].forEach((it) => {
-            const a = document.createElement('a');
-            a.className = `eco-dock-item${it.active ? ' is-active' : ''}`;
-            a.href = it.href;
-            if (it.active) a.setAttribute('aria-current', 'page');
-            if (it.ext) {
-                a.rel = 'noopener noreferrer';
-                const inApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || window.matchMedia('(max-width: 860px)').matches;
-                if (!inApp) a.target = '_blank';
-            }
-            const lbl = document.createElement('span');
-            lbl.textContent = it.label;
-            a.append(makeEcoIcon(it.icon, 18), lbl);
-            dock.appendChild(a);
-        });
-        document.body.appendChild(dock);
-    }
+    // Single-layer navigation: no duplicate floating bottom eco-dock on public pages.
+    document.getElementById('eco-dock')?.remove();
+    document.body.classList.remove('has-eco-dock');
 })();

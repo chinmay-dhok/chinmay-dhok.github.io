@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./shared-page.css?v=24">
-    <link rel="stylesheet" href="./cyber-safety.css?v=1">
+    <link rel="stylesheet" href="./cyber-safety.css?v=2">
     <link rel="stylesheet" href="/secbot.css?v=4">
 </head>
 <body data-theme="dark">
@@ -131,10 +131,19 @@
 
                     <div class="cs-pillar-bars" id="cs-pillar-bars"></div>
 
+                    <div class="cs-name-wrap">
+                        <label for="cs-participant-name" class="cs-name-label">Your name <span class="cs-name-opt">(optional — saved locally for your card)</span></label>
+                        <input id="cs-participant-name" class="cs-name-input" type="text" maxlength="60" placeholder="Add name to personalize or share" autocomplete="name" />
+                    </div>
+
                     <div class="cs-score-actions">
                         <button type="button" class="btn btn-primary cs-btn-block" id="cs-share-btn">
                             <span class="material-symbols-rounded" aria-hidden="true">share</span>
                             <span id="cs-share-label">Copy Family Safety Card</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary cs-btn-block" id="cs-print-btn">
+                            <span class="material-symbols-rounded" aria-hidden="true">print</span>
+                            <span>Save / Print Card</span>
                         </button>
                         <button type="button" class="btn btn-secondary cs-btn-block" id="cs-ask-aegis-btn">
                             <span class="material-symbols-rounded" aria-hidden="true">smart_toy</span>
@@ -243,7 +252,7 @@
     </footer>
 
     <script src="./shared-page.js?v=23" defer></script>
-    <script src="./cyber-safety.js?v=1" defer></script>
+    <script src="./cyber-safety.js?v=2" defer></script>
     <script src="/secbot.js?v=17" defer></script>
 </body>
 </html>
