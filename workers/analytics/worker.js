@@ -55,6 +55,7 @@ async function timingSafeEqualStr(a, b) {
 
 async function purgeExpiredEvents(env) {
   await env.DB.prepare("DELETE FROM events WHERE ts < datetime('now', '-30 days')").run();
+  await env.DB.prepare("DELETE FROM cyber_safety_submissions WHERE submitted_at < datetime('now', '-90 days')").run().catch(() => {});
 }
 
 export default {
@@ -150,6 +151,56 @@ export default {
       }
 
       return json({ ok: true }, 201, origin);
+    }
+
+    if (url.pathname === '/cyber-safety-save' && request.method === 'POST') {
+      if (!ALLOWED_ORIGINS.has(origin)) {
+        return json({ error: 'Forbidden origin' }, 403, '');
+      }
+      const ct = String(request.headers.get('Content-Type') || '').toLowerCase();
+      if (!ct.includes('application/json')) {
+        return json({ error: 'Unsupported Media Type' }, 415, origin);
+      }
+      const rawText = await request.text();
+      if (rawText.length > 1024) {
+        return json({ error: 'Payload too large' }, 413, origin);
+      }
+      let body;
+      try { body = JSON.parse(rawText); } catch { return json({ error: 'Invalid JSON' }, 400, origin); }
+      if (body?.consent !== true) {
+        return json({ error: 'Explicit opt-in consent is required.' }, 400, origin);
+      }
+      const score = Number(body?.score);
+      const answeredCount = Number(body?.answered_count);
+      if (!Number.isInteger(score) || score < 0 || score > 100) {
+        return json({ error: 'Invalid score.' }, 400, origin);
+      }
+      if (!Number.isInteger(answeredCount) || answeredCount < 1 || answeredCount > 12) {
+        return json({ error: 'Invalid answered_count.' }, 400, origin);
+      }
+      const rawName = typeof body?.display_name === 'string' ? body.display_name : '';
+      const displayName = rawName.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 60);
+      const tier = typeof body?.tier === 'string'
+        ? body.tier.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 32)
+        : '';
+      const pillars = {};
+      if (body?.pillar_scores && typeof body.pillar_scores === 'object' && !Array.isArray(body.pillar_scores)) {
+        for (const k of ['banking', 'social', 'accounts', 'scams']) {
+          const v = Number(body.pillar_scores[k]);
+          if (Number.isInteger(v) && v >= 0 && v <= 100) pillars[k] = v;
+        }
+      }
+
+      // Separate table, zero IP / User-Agent / email / cookie — auto-deleted after 90 days.
+      await env.DB.prepare(
+        'INSERT INTO cyber_safety_submissions (display_name, score, tier, answered_count, pillar_scores_json) VALUES (?, ?, ?, ?, ?)'
+      ).bind(displayName, score, tier, answeredCount, JSON.stringify(pillars)).run();
+
+      if (Math.random() < 0.05) {
+        await env.DB.prepare("DELETE FROM cyber_safety_submissions WHERE submitted_at < datetime('now', '-90 days')").run().catch(() => {});
+      }
+
+      return json({ ok: true, retention_days: 90 }, 201, origin);
     }
 
     if (url.pathname === '/stats' && request.method === 'GET') {
