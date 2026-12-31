@@ -200,20 +200,25 @@
     const loadState = () => {
         try {
             const raw = localStorage.getItem(STORAGE_SLOT);
-            if (!raw) return { lang: 'en', mode: 'guided', currentIdx: 0, name: '', answers: {}, fixed: {}, scamAnswers: {} };
+            if (!raw) return { lang: 'en', mode: 'guided', currentIdx: 0, cardIdx: 0, cardOrder: ALL_QUESTIONS.map((_, i) => i), mastered: {}, name: '', answers: {}, fixed: {}, scamAnswers: {} };
             const parsed = JSON.parse(raw);
             const idx = Number.isInteger(parsed?.currentIdx) ? Math.min(Math.max(parsed.currentIdx, 0), ALL_QUESTIONS.length - 1) : 0;
+            const cIdx = Number.isInteger(parsed?.cardIdx) ? Math.min(Math.max(parsed.cardIdx, 0), ALL_QUESTIONS.length - 1) : 0;
+            const validOrder = Array.isArray(parsed?.cardOrder) && parsed.cardOrder.length === ALL_QUESTIONS.length && parsed.cardOrder.every((n) => Number.isInteger(n) && n >= 0 && n < ALL_QUESTIONS.length);
             return {
                 lang: (parsed?.lang === 'mr' || parsed?.lang === 'hi') ? parsed.lang : 'en',
-                mode: parsed?.mode === 'list' ? 'list' : 'guided',
+                mode: (parsed?.mode === 'list' || parsed?.mode === 'cards') ? parsed.mode : 'guided',
                 currentIdx: idx,
+                cardIdx: cIdx,
+                cardOrder: validOrder ? parsed.cardOrder : ALL_QUESTIONS.map((_, i) => i),
+                mastered: isPlainObj(parsed?.mastered) ? parsed.mastered : {},
                 name: typeof parsed?.name === 'string' ? parsed.name.slice(0, 60) : '',
                 answers: isPlainObj(parsed?.answers) ? parsed.answers : {},
                 fixed: isPlainObj(parsed?.fixed) ? parsed.fixed : {},
                 scamAnswers: isPlainObj(parsed?.scamAnswers) ? parsed.scamAnswers : {}
             };
         } catch {
-            return { lang: 'en', mode: 'guided', currentIdx: 0, name: '', answers: {}, fixed: {}, scamAnswers: {} };
+            return { lang: 'en', mode: 'guided', currentIdx: 0, cardIdx: 0, cardOrder: ALL_QUESTIONS.map((_, i) => i), mastered: {}, name: '', answers: {}, fixed: {}, scamAnswers: {} };
         }
     };
 
@@ -227,6 +232,7 @@
     let displayedScore = null;
     let scoreRaf = null;
     let lastCompleteState = false;
+    let cardFlipped = false;
 
     const t = () => (state.lang !== 'en' && window.CS_I18N && window.CS_I18N[state.lang]) || null;
     const pText = (pillar) => {
@@ -290,8 +296,10 @@
 
     const guidedContainer = document.getElementById('cs-guided-container');
     const pillarsContainer = document.getElementById('cs-pillars-container');
+    const cardsContainer = document.getElementById('cs-cards-container');
     const modeGuidedBtn = document.getElementById('cs-mode-guided');
     const modeListBtn = document.getElementById('cs-mode-list');
+    const modeCardsBtn = document.getElementById('cs-mode-cards');
     const keyHintEl = document.getElementById('cs-key-hint');
     const scoreValueEl = document.getElementById('cs-score-value');
     const scoreSubEl = document.getElementById('cs-score-sub');
@@ -353,22 +361,219 @@
     };
 
     const setMode = (nextMode, shouldSave = true) => {
-        state.mode = nextMode === 'list' ? 'list' : 'guided';
+        state.mode = (nextMode === 'list' || nextMode === 'cards') ? nextMode : 'guided';
         if (shouldSave) saveState();
         const isGuided = state.mode === 'guided';
+        const isList = state.mode === 'list';
+        const isCards = state.mode === 'cards';
         if (modeGuidedBtn) {
             modeGuidedBtn.classList.toggle('is-active', isGuided);
             modeGuidedBtn.setAttribute('aria-selected', String(isGuided));
         }
         if (modeListBtn) {
-            modeListBtn.classList.toggle('is-active', !isGuided);
-            modeListBtn.setAttribute('aria-selected', String(!isGuided));
+            modeListBtn.classList.toggle('is-active', isList);
+            modeListBtn.setAttribute('aria-selected', String(isList));
+        }
+        if (modeCardsBtn) {
+            modeCardsBtn.classList.toggle('is-active', isCards);
+            modeCardsBtn.setAttribute('aria-selected', String(isCards));
         }
         if (guidedContainer) guidedContainer.hidden = !isGuided;
-        if (pillarsContainer) pillarsContainer.hidden = isGuided;
-        if (keyHintEl) keyHintEl.hidden = !isGuided;
+        if (pillarsContainer) pillarsContainer.hidden = !isList;
+        if (cardsContainer) cardsContainer.hidden = !isCards;
+        if (keyHintEl) {
+            const d = t();
+            keyHintEl.hidden = isList;
+            keyHintEl.textContent = isCards
+                ? (d ? d.fcKeyHint : 'Keys: Space flip · ←/→ move · G got it · R review')
+                : (d ? d.keyHint : 'Keys: 1–3 answer · ←/→ move');
+        }
         if (isGuided) renderGuided();
+        else if (isCards) renderFlashcards();
         else syncQuestionSelections();
+    };
+
+    const renderFlashcards = () => {
+        if (!cardsContainer) return;
+        const d = t();
+        if (!Array.isArray(state.cardOrder) || state.cardOrder.length !== ALL_QUESTIONS.length) {
+            state.cardOrder = ALL_QUESTIONS.map((_, i) => i);
+        }
+        const safePos = Math.min(Math.max(state.cardIdx || 0, 0), ALL_QUESTIONS.length - 1);
+        state.cardIdx = safePos;
+        const q = ALL_QUESTIONS[state.cardOrder[safePos]] || ALL_QUESTIONS[0];
+        const pillarObj = PILLARS.find((p) => p.id === q.pillarId) || PILLARS[0];
+        const pt = pText(pillarObj);
+        const qt = qText(q);
+        const cardStatus = state.mastered[q.id] || null;
+
+        let gotCount = 0;
+        let revCount = 0;
+        ALL_QUESTIONS.forEach((item) => {
+            if (state.mastered[item.id] === 'got') gotCount += 1;
+            else if (state.mastered[item.id] === 'review') revCount += 1;
+        });
+
+        const top = el('div', { class: 'cs-fc-top' });
+        const stats = el('div', { class: 'cs-fc-stats' });
+        stats.append(
+            el('strong', {}, d ? d.fcMastered(gotCount, ALL_QUESTIONS.length) : `${gotCount} / ${ALL_QUESTIONS.length} mastered`),
+            el('span', {}, `· ${d ? d.fcNeedReview(revCount) : `${revCount} to review`}`)
+        );
+
+        const utils = el('div', { class: 'cs-fc-utils' });
+        const shuffleBtn = el('button', { type: 'button', class: 'cs-fc-util-btn' });
+        shuffleBtn.append(
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'shuffle'),
+            el('span', {}, d ? d.fcShuffle : 'Shuffle')
+        );
+        shuffleBtn.addEventListener('click', () => {
+            const arr = state.cardOrder.slice();
+            const randBuf = new Uint32Array(1);
+            for (let i = arr.length - 1; i > 0; i -= 1) {
+                window.crypto.getRandomValues(randBuf);
+                const j = randBuf[0] % (i + 1);
+                const tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+            }
+            state.cardOrder = arr;
+            state.cardIdx = 0;
+            cardFlipped = false;
+            saveState();
+            renderFlashcards();
+        });
+
+        const resetDeckBtn = el('button', { type: 'button', class: 'cs-fc-util-btn' }, d ? d.fcResetDeck : 'Reset');
+        resetDeckBtn.addEventListener('click', () => {
+            state.cardOrder = ALL_QUESTIONS.map((_, i) => i);
+            state.cardIdx = 0;
+            state.mastered = {};
+            cardFlipped = false;
+            saveState();
+            renderFlashcards();
+        });
+        utils.append(shuffleBtn, resetDeckBtn);
+        top.append(stats, utils);
+
+        const stage = el('div', { class: `cs-fc-stage cs-pillar-${q.pillarId}` });
+        const cardBtn = el('button', {
+            type: 'button',
+            class: `cs-fc-card${cardFlipped ? ' is-flipped' : ''}`,
+            'aria-pressed': String(cardFlipped),
+            'aria-label': cardFlipped ? `${qt.fix} — tap to show question` : `${qt.title} — tap to flip for golden rule`
+        });
+
+        const front = el('div', { class: 'cs-fc-face cs-fc-front' });
+        const fHead = el('div', { class: 'cs-fc-face-head' });
+        fHead.append(
+            el('span', { class: 'cs-fc-kicker' }, `${pt.short} · ${d ? d.fcFrontKicker : 'Habit Check'}`),
+            el('span', { class: 'cs-fc-counter' }, `${safePos + 1} / ${ALL_QUESTIONS.length}`)
+        );
+        const fBody = el('div', { class: 'cs-fc-body' });
+        fBody.append(
+            el('h2', { class: 'cs-fc-title' }, qt.title),
+            el('p', { class: 'cs-fc-detail' }, qt.detail)
+        );
+        const fCue = el('span', { class: 'cs-fc-cue' });
+        fCue.append(
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'flip'),
+            el('span', {}, d ? d.fcTapToFlip : 'Tap or press Space to reveal fix')
+        );
+        front.append(fHead, fBody, fCue);
+
+        const back = el('div', { class: 'cs-fc-face cs-fc-back' });
+        const bHead = el('div', { class: 'cs-fc-face-head' });
+        bHead.append(
+            el('span', { class: 'cs-fc-kicker' }, d ? d.fcBackKicker : 'Golden Rule & 2-Min Fix'),
+            el('span', { class: 'cs-fc-counter' }, `${safePos + 1} / ${ALL_QUESTIONS.length}`)
+        );
+        const bBody = el('div', { class: 'cs-fc-body' });
+        bBody.append(
+            el('p', { class: 'cs-fc-detail' }, qt.fix),
+            el('span', { class: 'cs-fix-path' }, qt.path)
+        );
+        const bCue = el('span', { class: 'cs-fc-cue' });
+        bCue.append(
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'flip'),
+            el('span', {}, d ? d.fcTapToBack : 'Tap to flip back')
+        );
+        back.append(bHead, bBody, bCue);
+
+        cardBtn.append(front, back);
+        cardBtn.addEventListener('click', () => {
+            cardFlipped = !cardFlipped;
+            cardBtn.classList.toggle('is-flipped', cardFlipped);
+            cardBtn.setAttribute('aria-pressed', String(cardFlipped));
+        });
+        stage.appendChild(cardBtn);
+
+        const actions = el('div', { class: 'cs-fc-actions' });
+        const markRow = el('div', { class: 'cs-fc-mark-row' });
+        const gotBtn = el('button', {
+            type: 'button',
+            class: `cs-fc-mark-btn is-got${cardStatus === 'got' ? ' is-active' : ''}`
+        }, d ? d.fcGotIt : 'Got it ✓');
+        gotBtn.addEventListener('click', () => {
+            state.mastered[q.id] = 'got';
+            cardFlipped = false;
+            if (safePos < ALL_QUESTIONS.length - 1) state.cardIdx = safePos + 1;
+            saveState();
+            renderFlashcards();
+        });
+
+        const revBtn = el('button', {
+            type: 'button',
+            class: `cs-fc-mark-btn is-review${cardStatus === 'review' ? ' is-active' : ''}`
+        }, d ? d.fcReviewAgain : 'Review again');
+        revBtn.addEventListener('click', () => {
+            state.mastered[q.id] = 'review';
+            cardFlipped = false;
+            if (safePos < ALL_QUESTIONS.length - 1) state.cardIdx = safePos + 1;
+            saveState();
+            renderFlashcards();
+        });
+        markRow.append(gotBtn, revBtn);
+
+        const nav = el('div', { class: 'cs-fc-nav' });
+        const prevBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm', disabled: safePos === 0 }, d ? d.prevBtn : 'Prev');
+        prevBtn.addEventListener('click', () => {
+            if (safePos > 0) {
+                state.cardIdx = safePos - 1;
+                cardFlipped = false;
+                saveState();
+                renderFlashcards();
+            }
+        });
+        const nextBtn = el('button', { type: 'button', class: 'btn btn-primary btn-sm', disabled: safePos === ALL_QUESTIONS.length - 1 }, d ? d.nextBtn : 'Next');
+        nextBtn.addEventListener('click', () => {
+            if (safePos < ALL_QUESTIONS.length - 1) {
+                state.cardIdx = safePos + 1;
+                cardFlipped = false;
+                saveState();
+                renderFlashcards();
+            }
+        });
+        nav.append(prevBtn, nextBtn);
+        actions.append(markRow, nav);
+
+        const nodes = [top, stage, actions];
+        if (gotCount === ALL_QUESTIONS.length) {
+            const done = el('div', { class: 'cs-complete-banner' });
+            const copy = el('div', { class: 'cs-complete-copy' });
+            const txt = el('div');
+            txt.append(
+                el('h3', {}, d ? d.fcDoneTitle : 'All 12 flashcards mastered!'),
+                el('p', {}, d ? d.fcDoneSub : 'Ready to test yourself or download your Shield Card to share with family.')
+            );
+            copy.append(el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'verified_user'), txt);
+            const tryQuiz = el('button', { type: 'button', class: 'btn btn-primary btn-sm' }, d ? d.modeGuided : 'Guided Quiz');
+            tryQuiz.addEventListener('click', () => setMode('guided'));
+            done.append(copy, tryQuiz);
+            nodes.push(done);
+        }
+
+        cardsContainer.replaceChildren(...nodes);
     };
 
     const renderGuided = () => {
@@ -975,6 +1180,7 @@
         'cs-privacy-body': 'Answers are calculated inside your browser and saved only in your device’s localStorage so you can come back and tick off fixes.',
         'cs-mode-guided-label': 'Guided Quiz',
         'cs-mode-list-label': 'All 12 Checklist',
+        'cs-mode-cards-label': 'Flashcards',
         'cs-key-hint': 'Keys: 1–3 answer · ←/→ move',
         'cs-fix-kicker': 'Personalized Action Plan',
         'cs-fix-heading-start': 'Your 2-minute ',
@@ -1027,7 +1233,8 @@
             'cs-privacy-body': d.privacyBody,
             'cs-mode-guided-label': d.modeGuided,
             'cs-mode-list-label': d.modeList,
-            'cs-key-hint': d.keyHint,
+            'cs-mode-cards-label': d.modeCards,
+            'cs-key-hint': state.mode === 'cards' ? d.fcKeyHint : d.keyHint,
             'cs-fix-kicker': d.fixKicker,
             'cs-fix-heading-start': d.fixHeadingStart,
             'cs-fix-heading-accent': d.fixHeadingAccent,
@@ -1070,6 +1277,7 @@
             applyStaticLang();
             renderQuestions();
             if (state.mode === 'guided') renderGuided();
+            if (state.mode === 'cards') renderFlashcards();
             renderScoreAndFixes();
             renderScams();
         });
@@ -1077,6 +1285,7 @@
 
     if (modeGuidedBtn) modeGuidedBtn.addEventListener('click', () => setMode('guided'));
     if (modeListBtn) modeListBtn.addEventListener('click', () => setMode('list'));
+    if (modeCardsBtn) modeCardsBtn.addEventListener('click', () => setMode('cards'));
 
     document.querySelectorAll('[data-pillar-jump]').forEach((chip) => {
         chip.addEventListener('click', (e) => {
@@ -1091,15 +1300,59 @@
                     renderGuided();
                     if (guidedContainer) guidedContainer.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'center' });
                 }
+            } else if (state.mode === 'cards') {
+                e.preventDefault();
+                const firstPos = state.cardOrder.findIndex((qIdx) => ALL_QUESTIONS[qIdx] && ALL_QUESTIONS[qIdx].pillarId === pId);
+                if (firstPos >= 0) {
+                    state.cardIdx = firstPos;
+                    cardFlipped = false;
+                    saveState();
+                    renderFlashcards();
+                    if (cardsContainer) cardsContainer.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'center' });
+                }
             }
         });
     });
 
     document.addEventListener('keydown', (e) => {
-        if (state.mode !== 'guided') return;
         const target = e.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (state.mode === 'cards') {
+            const curQ = ALL_QUESTIONS[state.cardOrder[state.cardIdx]];
+            if (!curQ) return;
+            if (e.key === ' ' && target.tagName !== 'BUTTON') {
+                e.preventDefault();
+                cardFlipped = !cardFlipped;
+                renderFlashcards();
+            } else if (e.key === 'ArrowLeft' && state.cardIdx > 0) {
+                state.cardIdx -= 1;
+                cardFlipped = false;
+                saveState();
+                renderFlashcards();
+            } else if (e.key === 'ArrowRight' && state.cardIdx < ALL_QUESTIONS.length - 1) {
+                state.cardIdx += 1;
+                cardFlipped = false;
+                saveState();
+                renderFlashcards();
+            } else if (e.key === 'g' || e.key === 'G') {
+                state.mastered[curQ.id] = 'got';
+                cardFlipped = false;
+                if (state.cardIdx < ALL_QUESTIONS.length - 1) state.cardIdx += 1;
+                saveState();
+                renderFlashcards();
+            } else if (e.key === 'r' || e.key === 'R') {
+                state.mastered[curQ.id] = 'review';
+                cardFlipped = false;
+                if (state.cardIdx < ALL_QUESTIONS.length - 1) state.cardIdx += 1;
+                saveState();
+                renderFlashcards();
+            }
+            return;
+        }
+
+        if (state.mode !== 'guided') return;
         const q = ALL_QUESTIONS[state.currentIdx];
         if (!q) return;
         if (e.key === '1') selectAnswer(q.id, 'safe');
@@ -1230,7 +1483,8 @@
 
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-            state = { lang: state.lang || 'en', mode: state.mode || 'guided', currentIdx: 0, name: '', answers: {}, fixed: {}, scamAnswers: {} };
+            state = { lang: state.lang || 'en', mode: state.mode || 'guided', currentIdx: 0, cardIdx: 0, cardOrder: ALL_QUESTIONS.map((_, i) => i), mastered: {}, name: '', answers: {}, fixed: {}, scamAnswers: {} };
+            cardFlipped = false;
             lastCompleteState = false;
             if (nameInput) nameInput.value = '';
             if (optinCheck) optinCheck.checked = false;
@@ -1245,6 +1499,7 @@
             saveState();
             syncQuestionSelections();
             if (state.mode === 'guided') renderGuided();
+            if (state.mode === 'cards') renderFlashcards();
             renderScoreAndFixes();
             renderScams();
         });

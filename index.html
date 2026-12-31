@@ -42,7 +42,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 
-    <link rel="stylesheet" href="portfolio.css?v=49">
+    <link rel="stylesheet" href="portfolio.css?v=50">
     <link rel="stylesheet" href="secbot.css?v=5">
 </head>
 <body data-theme="dark">
@@ -690,14 +690,14 @@
         </section>
 
         <!-- ==============================================================
-             FILTERABLE PROJECT SHOWCASE WITH BESPOKE SVG PREVIEWS
+             SELECTED WORK — EDITORIAL SPOTLIGHT + HAIRLINE INDEX (11 BUILDS)
              ============================================================== -->
         <section id="projects" class="section">
             <div class="container">
                 <header class="section-header section-header-row reveal">
                     <div class="section-head-left">
                         <p class="section-kicker">Selected Work</p>
-                        <h2 class="section-title">Platforms, toolkits &amp; <span class="aaa-ring-text">live apps</span></h2>
+                        <h2 class="section-title">Platforms, toolkits &amp; live apps</h2>
                     </div>
                     <div class="projects-toolbar">
                         <div class="filter-group" role="group" aria-label="Filter projects by category">
@@ -706,403 +706,169 @@
                             <button class="filter-btn" type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
                             <button class="filter-btn" type="button" data-filter="ai-data" aria-pressed="false">AI &amp; Data</button>
                         </div>
-                        <span class="projects-count" id="projects-count">10 builds</span>
+                        <span class="projects-count" id="projects-count">11 builds</span>
                     </div>
                 </header>
 
-                <div class="projects-directory-grid reveal" id="projects-split-dir">
-                    <!-- Left Column: Live Interactive Platforms & Playbooks (Click to Expand) -->
-                    <div class="toolkits-directory projects-dir-col" id="live-apps-col">
-                        <div class="toolkits-bar">
-                            <div class="toolkits-bar-title">
-                                <span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>
-                                <span>Live Interactive Platforms</span>
-                                <span class="toolkits-subcount" id="live-apps-subcount">5</span>
+                <!-- Flagship 3-Column Spotlight (Direct 1-Click Links, Zero Icon Boxes) -->
+                <div class="sw-spotlight-grid reveal" id="sw-spotlight-grid">
+                    <article class="sw-card project-item" data-categories="live architecture">
+                        <div class="sw-preview" aria-hidden="true">
+                            <div class="sw-preview-head">
+                                <span>CYBERSKILLS</span>
+                                <span>2026</span>
+                            </div>
+                            <div class="sw-preview-bars">
+                                <span class="sw-bar sw-bar-lg"></span>
+                                <span class="sw-bar sw-bar-md"></span>
+                            </div>
+                            <div class="sw-preview-cells">
+                                <span>Cloud IAM</span>
+                                <span>OWASP</span>
+                                <span>SOC 2</span>
                             </div>
                         </div>
-
-                        <div class="toolkits-list" id="live-apps-list">
-                            <!-- Live #1: CyberSkills Academy -->
-                            <article class="toolkit-item project-item spotlight" data-categories="live architecture">
-                                <button class="toolkit-trigger toolkit-trigger-slim toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="la-cyber" style="--tile-accent: var(--c-code);">
-                                    <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">school</span></span>
-                                    <span class="tk-main">
-                                        <span class="tk-title-row"><span class="tk-title">CyberSkills Academy</span><span class="tk-mini-pill is-live">LIVE</span></span>
-                                        <span class="tk-gist">113 hrs · Cloud IAM, OWASP, Terraform &amp; SOC 2 labs</span>
-                                    </span>
-                                    <span class="tk-right-cue"><span class="tk-cue-label">Details</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                                </button>
-                                <div class="toolkit-panel" id="la-cyber">
-                                    <div class="toolkit-panel-inner">
-                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
-                                            <p>Free interactive 12-week + 4-course lab platform covering Cloud IAM, OWASP, Terraform, YARA-L, and NIST / SOC 2.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">Cloud IAM</span>
-                                                <span class="project-tag">OWASP</span>
-                                                <span class="project-tag">NIST / SOC 2</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open Academy <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Live #2: Risk & Claims Medallion Platform -->
-                            <article class="toolkit-item project-item spotlight" data-categories="live ai-data">
-                                <button class="toolkit-trigger toolkit-trigger-slim toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="la-medallion" style="--tile-accent: var(--c-cloud);">
-                                    <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">database</span></span>
-                                    <span class="tk-main">
-                                        <span class="tk-title-row"><span class="tk-title">Risk &amp; Claims Medallion Platform</span><span class="tk-mini-pill is-live">LIVE</span></span>
-                                        <span class="tk-gist">PySpark, DuckDB, SQL &amp; FastAPI lakehouse</span>
-                                    </span>
-                                    <span class="tk-right-cue"><span class="tk-cue-label">Details</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                                </button>
-                                <div class="toolkit-panel" id="la-medallion">
-                                    <div class="toolkit-panel-inner">
-                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
-                                            <p>Bronze → Silver → Gold risk lakehouse powered by PySpark, DuckDB, SQL &amp; FastAPI, paired with a 10-module visual academy.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">PySpark</span>
-                                                <span class="project-tag">FastAPI</span>
-                                                <span class="project-tag">SQL</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch Platform <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/marsh-de-interview-bootcamp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Live #3: ISC2 9-Cert Study Studio -->
-                            <article class="toolkit-item project-item spotlight" data-categories="live architecture">
-                                <button class="toolkit-trigger toolkit-trigger-slim toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="la-isc2" style="--tile-accent: var(--c-code);">
-                                    <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">verified_user</span></span>
-                                    <span class="tk-main">
-                                        <span class="tk-title-row"><span class="tk-title">ISC2 9-Cert Study Studio</span><span class="tk-mini-pill is-live">LIVE</span></span>
-                                        <span class="tk-gist">56 domains · 137 Qs · 134 cards · 5 labs</span>
-                                    </span>
-                                    <span class="tk-right-cue"><span class="tk-cue-label">Details</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                                </button>
-                                <div class="toolkit-panel" id="la-isc2">
-                                    <div class="toolkit-panel-inner">
-                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
-                                            <p>Study studio for all 9 ISC2 exam outlines with timed mock exams, flashcards &amp; 5 hands-on labs.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">CISSP / CCSP</span>
-                                                <span class="project-tag">CC / CGRC</span>
-                                                <span class="project-tag">5 Labs</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open Studio <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Live #4: Gemini Tasks -->
-                            <article class="toolkit-item project-item spotlight" data-categories="live ai-data">
-                                <button class="toolkit-trigger toolkit-trigger-slim toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="la-gemini" style="--tile-accent: var(--c-ai);">
-                                    <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">auto_awesome</span></span>
-                                    <span class="tk-main">
-                                        <span class="tk-title-row"><span class="tk-title">Gemini Tasks (8 Blueprints)</span><span class="tk-mini-pill is-live">LIVE</span></span>
-                                        <span class="tk-gist">On-site scheduled AI agent library</span>
-                                    </span>
-                                    <span class="tk-right-cue"><span class="tk-cue-label">Details</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                                </button>
-                                <div class="toolkit-panel" id="la-gemini">
-                                    <div class="toolkit-panel-inner">
-                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
-                                            <p>Autonomous workflow blueprints for cloud radar, video coaching, inbox triage &amp; job search.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">Gemini</span>
-                                                <span class="project-tag">Scheduled Agents</span>
-                                                <span class="project-tag">Vision AI</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="gemini-spark">Open Library <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Live #5: AI Strategy & 4-Pillar Playbook -->
-                            <article class="toolkit-item project-item spotlight" data-categories="live architecture ai-data">
-                                <button class="toolkit-trigger toolkit-trigger-slim toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="la-playbook" style="--tile-accent: var(--c-grc);">
-                                    <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">menu_book</span></span>
-                                    <span class="tk-main">
-                                        <span class="tk-title-row"><span class="tk-title">AI Strategy &amp; 4-Pillar Playbook</span><span class="tk-mini-pill is-live">LIVE</span></span>
-                                        <span class="tk-gist">Executive 30/60/90-day security roadmap</span>
-                                    </span>
-                                    <span class="tk-right-cue"><span class="tk-cue-label">Details</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                                </button>
-                                <div class="toolkit-panel" id="la-playbook">
-                                    <div class="toolkit-panel-inner">
-                                        <div class="toolkit-panel-body toolkit-panel-body-compact">
-                                            <p>Executive operating model uniting Zero-Trust, AppSec, CodeSec, DPDPA &amp; AI governance.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">AI Governance</span>
-                                                <span class="project-tag">4 Pillars</span>
-                                                <span class="project-tag">30/60/90d</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="strategic-playbook">Read Playbook <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
+                        <div class="sw-card-meta">
+                            <span>Live Platform</span>
+                            <span class="sw-tabular">113 hrs · 4 courses</span>
                         </div>
-                    </div>
-
-                    <!-- Right Column: Public Open-Source Toolkits & Personal Builds (Click to Expand) -->
-                    <div class="toolkits-directory projects-dir-col" id="toolkits-directory">
-                    <div class="toolkits-bar">
-                        <div class="toolkits-bar-title">
-                            <span class="material-symbols-rounded" aria-hidden="true">inventory_2</span>
-                            <span>Public Open-Source Toolkits &amp; Personal Builds</span>
-                            <span class="toolkits-subcount" id="toolkits-subcount">5</span>
+                        <h3 class="sw-card-title">CyberSkills Academy</h3>
+                        <p class="sw-card-desc">Free interactive 12-week lab platform covering Cloud IAM, OWASP, Terraform, YARA-L, and NIST / SOC 2.</p>
+                        <div class="sw-card-foot">
+                            <a class="sw-link-primary" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open Academy ↗</a>
+                            <a class="sw-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
-                        <button type="button" class="toolkits-toggle-all" id="toolkits-toggle-all" aria-expanded="false">
-                            <span class="material-symbols-rounded" id="toolkits-toggle-icon" aria-hidden="true">unfold_more</span>
-                            <span id="toolkits-toggle-label">Expand all</span>
-                        </button>
-                    </div>
+                    </article>
 
-                    <div class="toolkits-list">
-                        <!-- Public #1: Internal VAPT AI Workflow (Collapsed by default) -->
-                        <article class="toolkit-item project-item spotlight" data-categories="architecture ai-data">
-                            <button class="toolkit-trigger toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="tk-vapt" style="--tile-accent: var(--c-app);">
-                                <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">bug_report</span></span>
-                                <span class="tk-main">
-                                    <span class="tk-title-row"><span class="tk-title">Internal VAPT AI Workflow</span><span class="tk-mini-pill">APPSEC</span></span>
-                                    <span class="tk-gist">Contextual CVSS re-rater + Web/API/SDK/CMP testing checklist</span>
-                                </span>
-                                <span class="tk-right-cue"><span class="tk-cue-label">Inspect</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                            </button>
-                            <div class="toolkit-panel" id="tk-vapt">
-                                <div class="toolkit-panel-inner">
-                                    <div class="toolkit-panel-body">
-                                        <div class="toolkit-detail">
-                                            <p>Runnable CVSS contextual re-rater CLI, OWASP Web/API/Mobile-SDK/CMP testing checklist, and stakeholder-ready HTML report template for source-assisted VAPT.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">AppSec</span>
-                                                <span class="project-tag">Python CLI</span>
-                                                <span class="project-tag">CVSS v3.1</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">
-                                                    View Toolkit <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="toolkit-diagram" aria-hidden="true">
-                                            <svg viewBox="0 0 380 80" fill="none">
-                                                <rect x="10" y="22" width="78" height="36" rx="10" fill="rgba(244,114,182,0.16)" stroke="#f472b6" stroke-width="1.2"/>
-                                                <text x="49" y="43" fill="#f9a8d4" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">Recon/PoC</text>
-                                                <path d="M90 40 H112" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                                <rect x="114" y="22" width="78" height="36" rx="10" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="1.2"/>
-                                                <text x="153" y="43" fill="#c4b5fd" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">AI Replay</text>
-                                                <path d="M194 40 H214" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                                <rect x="216" y="22" width="76" height="36" rx="10" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-width="1.2"/>
-                                                <text x="254" y="43" fill="#fcd34d" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">CVSS Rate</text>
-                                                <path d="M294 40 H310" stroke="#34d399" stroke-width="1.5"/>
-                                                <rect x="312" y="22" width="58" height="36" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.2"/>
-                                                <text x="341" y="43" fill="#6ee7b7" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">Fix ✔</text>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
+                    <article class="sw-card project-item" data-categories="live architecture">
+                        <div class="sw-preview" aria-hidden="true">
+                            <div class="sw-preview-head">
+                                <span>ISC2 STUDIO</span>
+                                <span>2026</span>
                             </div>
-                        </article>
+                            <div class="sw-preview-bars">
+                                <span class="sw-bar sw-bar-lg"></span>
+                                <span class="sw-bar sw-bar-sm"></span>
+                            </div>
+                            <div class="sw-preview-cells sw-preview-cells-2">
+                                <span>56 Domains</span>
+                                <span>137 Mock Qs</span>
+                            </div>
+                        </div>
+                        <div class="sw-card-meta">
+                            <span>Live Platform</span>
+                            <span class="sw-tabular">9 certs · 5 labs</span>
+                        </div>
+                        <h3 class="sw-card-title">ISC2 9-Cert Study Studio</h3>
+                        <p class="sw-card-desc">Timed mock exams, spaced-repetition flashcards, and hands-on labs aligned to all 9 ISC2 exam outlines.</p>
+                        <div class="sw-card-foot">
+                            <a class="sw-link-primary" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open Studio ↗</a>
+                            <a class="sw-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Source</a>
+                        </div>
+                    </article>
 
-                        <!-- Public #2: Automated Compliance Auditor -->
-                        <article class="toolkit-item project-item spotlight" data-categories="architecture ai-data">
-                            <button class="toolkit-trigger toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="tk-auditor" style="--tile-accent: var(--c-grc);">
-                                <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">fact_check</span></span>
-                                <span class="tk-main">
-                                    <span class="tk-title-row"><span class="tk-title">Automated Compliance Auditor</span><span class="tk-mini-pill">GRC</span></span>
-                                    <span class="tk-gist">Policy SLA drift checker &amp; browser-extension risk classifier</span>
-                                </span>
-                                <span class="tk-right-cue"><span class="tk-cue-label">Inspect</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                            </button>
-                            <div class="toolkit-panel" id="tk-auditor">
-                                <div class="toolkit-panel-inner">
-                                    <div class="toolkit-panel-body">
-                                        <div class="toolkit-detail">
-                                            <p>Python policy-drift auditor validating ISMS documents against canonical control values, Chrome extension OAuth risk classifier, and RAG TPRM automation templates.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">GRC</span>
-                                                <span class="project-tag">Python</span>
-                                                <span class="project-tag">ISO / SOC 2</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">
-                                                    View Toolkit <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="toolkit-diagram" aria-hidden="true">
-                                            <svg viewBox="0 0 380 80" fill="none">
-                                                <rect x="10" y="16" width="82" height="48" rx="10" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="1.2"/>
-                                                <text x="51" y="36" fill="#fcd34d" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">ISO / SOC2</text>
-                                                <text x="51" y="51" fill="#cbd5e1" font-family="Google Sans, Roboto, sans-serif" font-size="9" text-anchor="middle">Controls</text>
-                                                <path d="M94 40 H128" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="3 3"/>
-                                                <rect x="130" y="16" width="110" height="48" rx="10" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" stroke-width="1.2"/>
-                                                <text x="185" y="36" fill="#c4b5fd" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">RAG + Drift</text>
-                                                <text x="185" y="51" fill="#cbd5e1" font-family="Google Sans, Roboto, sans-serif" font-size="9" text-anchor="middle">ISMS Policies</text>
-                                                <path d="M242 40 H276" stroke="#34d399" stroke-width="1.6"/>
-                                                <rect x="278" y="16" width="92" height="48" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.2"/>
-                                                <text x="324" y="36" fill="#6ee7b7" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">TPRM / Ext</text>
-                                                <text x="324" y="51" fill="#cbd5e1" font-family="Google Sans, Roboto, sans-serif" font-size="9" text-anchor="middle">Auto-Audit</text>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
+                    <article class="sw-card project-item" data-categories="live ai-data">
+                        <div class="sw-preview" aria-hidden="true">
+                            <div class="sw-preview-head">
+                                <span>LAKEHOUSE</span>
+                                <span>2026</span>
                             </div>
-                        </article>
-
-                        <!-- Public #3: Ambilight Macro Engine & Court Notes v5.0 AI -->
-                        <article class="toolkit-item project-item spotlight" data-categories="ai-data">
-                            <button class="toolkit-trigger toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="tk-builds" style="--tile-accent: var(--c-ai);">
-                                <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">tips_and_updates</span></span>
-                                <span class="tk-main">
-                                    <span class="tk-title-row"><span class="tk-title">Ambilight Macro Engine &amp; Court Notes v5.0 AI Coach</span><span class="tk-mini-pill">IOT + AI</span></span>
-                                    <span class="tk-gist">Android TV + Cloud Run Tuya IoT &amp; multi-rate vision coach</span>
-                                </span>
-                                <span class="tk-right-cue"><span class="tk-cue-label">Inspect</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                            </button>
-                            <div class="toolkit-panel" id="tk-builds">
-                                <div class="toolkit-panel-inner">
-                                    <div class="toolkit-panel-body">
-                                        <div class="toolkit-detail">
-                                            <p>Personal engineering builds: a low-latency Kotlin Android TV + Cloud Run Tuya v2 ambient lighting engine (Widevine DRM pastel fallback) and a multimodal badminton video coaching analyzer.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">Kotlin</span>
-                                                <span class="project-tag">FastAPI</span>
-                                                <span class="project-tag">Cloud Run</span>
-                                                <span class="project-tag">Multimodal AI</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">
-                                                    Ambilight Repo <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                                </a>
-                                                <a class="project-link project-link-secondary" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">Court Notes AI</a>
-                                            </div>
-                                        </div>
-                                        <div class="toolkit-diagram" aria-hidden="true">
-                                            <svg viewBox="0 0 380 80" fill="none">
-                                                <rect x="10" y="18" width="166" height="44" rx="10" fill="rgba(244,114,182,0.16)" stroke="#f472b6" stroke-width="1.2"/>
-                                                <text x="93" y="37" fill="#f9a8d4" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">AMBILIGHT ENGINE</text>
-                                                <text x="93" y="51" fill="#cbd5e1" font-family="Google Sans, Roboto, sans-serif" font-size="9" text-anchor="middle">Android TV + Cloud Run</text>
-                                                <path d="M178 40 H202" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                                <rect x="204" y="18" width="166" height="44" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.2"/>
-                                                <text x="287" y="37" fill="#6ee7b7" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">COURT NOTES v5.0</text>
-                                                <text x="287" y="51" fill="#cbd5e1" font-family="Google Sans, Roboto, sans-serif" font-size="9" text-anchor="middle">Multimodal Vision AI</text>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="sw-preview-bars">
+                                <span class="sw-bar sw-bar-md"></span>
+                                <span class="sw-bar sw-bar-lg"></span>
                             </div>
-                        </article>
-
-                        <!-- Public #4: DevFlowBot (AI PR Agent) -->
-                        <article class="toolkit-item project-item spotlight" data-categories="ai-data">
-                            <button class="toolkit-trigger toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="tk-devflow" style="--tile-accent: var(--c-code);">
-                                <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">smart_toy</span></span>
-                                <span class="tk-main">
-                                    <span class="tk-title-row"><span class="tk-title">DevFlowBot (Autonomous AI PR Agent)</span><span class="tk-mini-pill">GENAI</span></span>
-                                    <span class="tk-gist">IMAP email → Gemini codegen → QA gate → GitHub PR</span>
-                                </span>
-                                <span class="tk-right-cue"><span class="tk-cue-label">Inspect</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                            </button>
-                            <div class="toolkit-panel" id="tk-devflow">
-                                <div class="toolkit-panel-inner">
-                                    <div class="toolkit-panel-body">
-                                        <div class="toolkit-detail">
-                                            <p>Autonomous agent listening to IMAP email requests, generating code via Google Gemini, running automated QA checks, and opening GitHub Pull Requests with human-in-the-loop approval.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">Python</span>
-                                                <span class="project-tag">Google GenAI</span>
-                                                <span class="project-tag">Human-in-the-Loop</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">
-                                                    View Source <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="toolkit-diagram" aria-hidden="true">
-                                            <svg viewBox="0 0 380 80" fill="none">
-                                                <rect x="10" y="20" width="76" height="40" rx="10" fill="rgba(96,165,250,0.16)" stroke="#60a5fa" stroke-width="1.2"/>
-                                                <text x="48" y="43" fill="#93c5fd" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">IMAP Mail</text>
-                                                <path d="M88 40 H108" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                                <rect x="110" y="20" width="76" height="40" rx="10" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" stroke-width="1.2"/>
-                                                <text x="148" y="43" fill="#c4b5fd" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">Gemini AI</text>
-                                                <path d="M188 40 H208" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                                <rect x="210" y="20" width="72" height="40" rx="10" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-width="1.2"/>
-                                                <text x="246" y="43" fill="#fcd34d" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">QA Gate</text>
-                                                <path d="M284 40 H304" stroke="#34d399" stroke-width="1.5"/>
-                                                <rect x="306" y="20" width="64" height="40" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.2"/>
-                                                <text x="338" y="43" fill="#6ee7b7" font-family="Roboto Mono, monospace" font-size="9" text-anchor="middle">GH PR</text>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="sw-preview-cells">
+                                <span>Bronze</span>
+                                <span>Silver</span>
+                                <span>Gold</span>
                             </div>
-                        </article>
-
-                        <!-- Public #5: M3 Portfolio Design System v3.0 -->
-                        <article class="toolkit-item project-item spotlight" data-categories="architecture">
-                            <button class="toolkit-trigger toolkit-trigger-icon" type="button" aria-expanded="false" aria-controls="tk-design" style="--tile-accent: var(--c-cloud);">
-                                <span class="tk-icon-tile" aria-hidden="true"><span class="material-symbols-rounded">palette</span></span>
-                                <span class="tk-main">
-                                    <span class="tk-title-row"><span class="tk-title">Agentic M3 Design System v3.0</span><span class="tk-mini-pill">DESIGN</span></span>
-                                    <span class="tk-gist">Google Sans Flex / Code tokens, capsule nav, strict-CSP &amp; telemetry UI</span>
-                                </span>
-                                <span class="tk-right-cue"><span class="tk-cue-label">Inspect</span><span class="material-symbols-rounded tk-chevron" aria-hidden="true">expand_more</span></span>
-                            </button>
-                            <div class="toolkit-panel" id="tk-design">
-                                <div class="toolkit-panel-inner">
-                                    <div class="toolkit-panel-body">
-                                        <div class="toolkit-detail">
-                                            <p>Reusable Material 3 design tokens, 4-pillar semantic palette, self-hosted inline SVG icons, accessible tooltips, telemetry dashboard blueprints, and strict-CSP rules powering chinmaydhok.com.</p>
-                                            <div class="project-tags">
-                                                <span class="project-tag">Material 3</span>
-                                                <span class="project-tag">Design Tokens</span>
-                                                <span class="project-tag">Strict CSP</span>
-                                            </div>
-                                            <div class="project-links">
-                                                <a class="project-link" href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">
-                                                    View Design System <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="toolkit-diagram" aria-hidden="true">
-                                            <svg viewBox="0 0 380 80" fill="none">
-                                                <rect x="10" y="20" width="108" height="40" rx="10" fill="rgba(96,165,250,0.16)" stroke="#60a5fa" stroke-width="1.2"/>
-                                                <text x="64" y="43" fill="#93c5fd" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">M3 Tokens</text>
-                                                <path d="M120 40 H142" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3 3"/>
-                                                <rect x="144" y="20" width="104" height="40" rx="10" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="1.2"/>
-                                                <text x="196" y="43" fill="#c4b5fd" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">4-Pillar UI</text>
-                                                <path d="M250 40 H272" stroke="#34d399" stroke-width="1.5"/>
-                                                <rect x="274" y="20" width="96" height="40" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.2"/>
-                                                <text x="322" y="43" fill="#6ee7b7" font-family="Roboto Mono, monospace" font-size="8.5" text-anchor="middle">Web + PDF</text>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+                        </div>
+                        <div class="sw-card-meta">
+                            <span>Live Platform</span>
+                            <span>PySpark · DuckDB</span>
+                        </div>
+                        <h3 class="sw-card-title">Risk &amp; Claims Medallion Platform</h3>
+                        <p class="sw-card-desc">End-to-end risk lakehouse powered by PySpark, DuckDB, SQL, and FastAPI, paired with a 10-module visual guide.</p>
+                        <div class="sw-card-foot">
+                            <a class="sw-link-primary" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch Platform ↗</a>
+                            <a class="sw-link-secondary" href="https://github.com/chinmay-dhok/marsh-de-interview-bootcamp" target="_blank" rel="noopener noreferrer">Source</a>
+                        </div>
+                    </article>
                 </div>
+
+                <!-- Flat Hairline Architectural Index (Zero Boxes, Zero Ellipses, 1-Click Direct Links) -->
+                <div class="sw-index-wrap reveal" id="sw-index-wrap">
+                    <div class="sw-index-head" aria-hidden="true">
+                        <span>No.</span>
+                        <span>Project</span>
+                        <span>Scope &amp; Outcome</span>
+                        <span>Discipline</span>
+                        <span class="sw-align-right">Link</span>
+                    </div>
+
+                    <article class="sw-row project-item" data-categories="live ai-data">
+                        <span class="sw-num">04</span>
+                        <h3 class="sw-row-title"><a href="gemini-spark">Gemini Tasks (8 Blueprints)</a></h3>
+                        <p class="sw-row-desc">Reusable scheduled agent blueprints for weekly cloud radar, video coaching, inbox triage, and job search.</p>
+                        <span class="sw-row-cat">AI Library</span>
+                        <a class="sw-row-link" href="gemini-spark">Open →</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="live architecture ai-data">
+                        <span class="sw-num">05</span>
+                        <h3 class="sw-row-title"><a href="strategic-playbook">AI Strategy &amp; 4-Pillar Playbook</a></h3>
+                        <p class="sw-row-desc">Executive 30/60/90-day operating model uniting Zero-Trust, AppSec, CodeSec, DPDPA, and AI governance.</p>
+                        <span class="sw-row-cat">Playbook</span>
+                        <a class="sw-row-link" href="strategic-playbook">Read →</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="architecture ai-data">
+                        <span class="sw-num">06</span>
+                        <h3 class="sw-row-title"><a href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">Internal VAPT AI Workflow</a></h3>
+                        <p class="sw-row-desc">Contextual CVSS v3.1 re-rater CLI, OWASP Web/API/SDK/CMP testing checklist, and stakeholder HTML report template.</p>
+                        <span class="sw-row-cat">AppSec Toolkit</span>
+                        <a class="sw-row-link" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="architecture ai-data">
+                        <span class="sw-num">07</span>
+                        <h3 class="sw-row-title"><a href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">Automated Compliance Auditor</a></h3>
+                        <p class="sw-row-desc">Python policy SLA drift auditor for ISMS controls, Chrome extension OAuth risk classifier, and RAG TPRM templates.</p>
+                        <span class="sw-row-cat">GRC Automation</span>
+                        <a class="sw-row-link" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="ai-data">
+                        <span class="sw-num">08</span>
+                        <h3 class="sw-row-title"><a href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">Ambilight Macro Engine</a></h3>
+                        <p class="sw-row-desc">Low-latency Kotlin Android TV + Cloud Run Tuya v2 ambient lighting engine with Widevine DRM pastel fallback.</p>
+                        <span class="sw-row-cat">IoT Build</span>
+                        <a class="sw-row-link" href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="ai-data">
+                        <span class="sw-num">09</span>
+                        <h3 class="sw-row-title"><a href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">Court Notes v5.0 AI Coach</a></h3>
+                        <p class="sw-row-desc">Multi-rate multimodal badminton video coaching analyzer covering footwork, shot selection, and rally reviews.</p>
+                        <span class="sw-row-cat">Vision AI</span>
+                        <a class="sw-row-link" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="ai-data">
+                        <span class="sw-num">10</span>
+                        <h3 class="sw-row-title"><a href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">DevFlowBot PR Agent</a></h3>
+                        <p class="sw-row-desc">Autonomous workflow listening to IMAP email specs, generating code via Gemini, running QA gates, and opening PRs.</p>
+                        <span class="sw-row-cat">GenAI Agent</span>
+                        <a class="sw-row-link" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </article>
+
+                    <article class="sw-row project-item" data-categories="architecture">
+                        <span class="sw-num">11</span>
+                        <h3 class="sw-row-title"><a href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">Agentic M3 Design System v3.1</a></h3>
+                        <p class="sw-row-desc">Canonical dark/light tokens, 4-pillar semantic palette, accessible switcher, and strict-CSP blueprints across 5 apps.</p>
+                        <span class="sw-row-cat">Design System</span>
+                        <a class="sw-row-link" href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1683,7 +1449,7 @@
         </div>
     </footer>
 
-    <script src="portfolio.js?v=36" defer></script>
+    <script src="portfolio.js?v=37" defer></script>
     <script src="secbot.js?v=17" defer></script>
 </body>
 </html>

@@ -486,8 +486,225 @@
 
 /* Guided Quiz (1-at-a-time) Card */
 .cs-guided-container[hidden],
-.cs-pillars-container[hidden] {
+.cs-pillars-container[hidden],
+.cs-cards-container[hidden] {
     display: none;
+}
+
+/* Interactive Flip Flashcards Deck */
+.cs-cards-container {
+    display: grid;
+    gap: 1rem;
+}
+
+.cs-fc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+.cs-fc-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+.cs-fc-stats strong {
+    color: var(--c-code);
+}
+
+.cs-fc-utils {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cs-fc-util-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.cs-fc-util-btn:hover {
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+.cs-fc-util-btn .material-symbols-rounded {
+    font-size: 16px;
+}
+
+.cs-fc-stage {
+    perspective: 1200px;
+}
+
+.cs-fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 480ms cubic-bezier(0.2, 0, 0, 1);
+    display: grid;
+}
+
+.cs-fc-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.cs-fc-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.cs-fc-back {
+    transform: rotateY(180deg);
+    border-color: color-mix(in srgb, var(--cs-accent, var(--primary)) 45%, var(--border));
+    background: var(--bg-elevated);
+}
+
+.cs-fc-face-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.cs-fc-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-accent, var(--primary));
+}
+
+.cs-fc-counter {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+.cs-fc-body {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.cs-fc-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 2.2vw, 1.54rem);
+    font-weight: 650;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.cs-fc-detail {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.56;
+    color: var(--text-secondary);
+    max-width: 62ch;
+}
+
+.cs-fc-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.cs-fc-cue .material-symbols-rounded {
+    font-size: 16px;
+}
+
+.cs-fc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.cs-fc-mark-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.cs-fc-mark-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.cs-fc-mark-btn.is-got:hover,
+.cs-fc-mark-btn.is-got.is-active {
+    border-color: var(--c-code);
+    background: color-mix(in srgb, var(--c-code) 16%, transparent);
+    color: var(--c-code);
+}
+
+.cs-fc-mark-btn.is-review:hover,
+.cs-fc-mark-btn.is-review.is-active {
+    border-color: var(--c-grc);
+    background: color-mix(in srgb, var(--c-grc) 16%, transparent);
+    color: var(--c-grc);
+}
+
+.cs-fc-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cs-fc-nav .btn {
+    min-height: 40px;
 }
 
 .cs-guided-card {
@@ -1424,6 +1641,23 @@
         flex: 1 1 0;
         justify-content: center;
         min-height: 40px;
+        font-size: 0.78rem;
+        padding: 0 8px;
+    }
+    .cs-fc-card {
+        min-height: 280px;
+    }
+    .cs-fc-face {
+        padding: 1.2rem;
+    }
+    .cs-fc-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .cs-fc-mark-row,
+    .cs-fc-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .cs-opt-row {
         padding-left: 0;
@@ -1472,7 +1706,8 @@
     .cs-gauge-fill,
     .cs-bar-fill,
     .cs-guided-fill,
-    .cs-tier-pulse {
+    .cs-tier-pulse,
+    .cs-fc-card {
         transition: none;
         animation: none;
     }

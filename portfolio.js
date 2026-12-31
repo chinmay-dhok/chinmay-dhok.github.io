@@ -778,15 +778,12 @@
     });
 
     // ----------------------------------------------------------------------
-    // 12. Filterable 2-Column Click-to-Expand Projects Directory (5 + 5)
+    // 12. Filterable Selected Work — Spotlight Cards + Hairline Index
     // ----------------------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectItems = document.querySelectorAll('.project-item');
-    const projectsSplitDir = document.getElementById('projects-split-dir');
-    const liveAppsCol = document.getElementById('live-apps-col');
-    const liveAppsSubcount = document.getElementById('live-apps-subcount');
-    const toolkitsDirectory = document.getElementById('toolkits-directory');
-    const toolkitsSubcount = document.getElementById('toolkits-subcount');
+    const swSpotlightGrid = document.getElementById('sw-spotlight-grid');
+    const swIndexWrap = document.getElementById('sw-index-wrap');
     const projectsCount = document.getElementById('projects-count');
 
     const updateProjectCount = (visible) => {
@@ -803,8 +800,8 @@
             });
 
             let visible = 0;
-            let visibleLive = 0;
-            let visibleToolkits = 0;
+            let visibleSpotlight = 0;
+            let visibleIndex = 0;
             projectItems.forEach((item) => {
                 const cats = (item.dataset.categories || '').split(/\s+/);
                 const matches = filter === 'all' || cats.includes(filter);
@@ -817,71 +814,19 @@
                         item.classList.add('is-entering');
                     }
                     visible += 1;
-                    if (liveAppsCol && liveAppsCol.contains(item)) visibleLive += 1;
-                    if (toolkitsDirectory && toolkitsDirectory.contains(item)) visibleToolkits += 1;
+                    if (swSpotlightGrid && swSpotlightGrid.contains(item)) visibleSpotlight += 1;
+                    if (swIndexWrap && swIndexWrap.contains(item)) visibleIndex += 1;
                 }
             });
-            if (liveAppsCol) liveAppsCol.hidden = visibleLive === 0;
-            if (toolkitsDirectory) toolkitsDirectory.hidden = visibleToolkits === 0;
-            if (liveAppsSubcount) liveAppsSubcount.textContent = String(visibleLive);
-            if (toolkitsSubcount) toolkitsSubcount.textContent = String(visibleToolkits);
-            if (projectsSplitDir) {
-                const shownCols = (visibleLive > 0 ? 1 : 0) + (visibleToolkits > 0 ? 1 : 0);
-                projectsSplitDir.classList.toggle('is-single-col', shownCols === 1);
-            }
+            if (swSpotlightGrid) swSpotlightGrid.hidden = visibleSpotlight === 0;
+            if (swIndexWrap) swIndexWrap.hidden = visibleIndex === 0;
             updateProjectCount(visible);
             scheduleMeasure();
         });
     });
     updateProjectCount(projectItems.length);
 
-    // Toolkit Accordion + Expand/Collapse All (scoped to right column)
-    const toolkitItems = Array.from(document.querySelectorAll('.toolkit-item'));
-    const rightToolkitItems = toolkitsDirectory ? Array.from(toolkitsDirectory.querySelectorAll('.toolkit-item')) : toolkitItems;
-    const toggleAllBtn = document.getElementById('toolkits-toggle-all');
-    const toggleAllLabel = document.getElementById('toolkits-toggle-label');
-    const toggleAllIcon = document.getElementById('toolkits-toggle-icon');
-
-    const syncToggleAllState = () => {
-        if (!toggleAllBtn) return;
-        const visibleRows = rightToolkitItems.filter((el) => !el.classList.contains('is-hidden'));
-        const allOpen = visibleRows.length > 0 && visibleRows.every((el) => el.classList.contains('open'));
-        toggleAllBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
-        if (toggleAllLabel) toggleAllLabel.textContent = allOpen ? 'Collapse all' : 'Expand all';
-        if (toggleAllIcon) toggleAllIcon.textContent = allOpen ? 'unfold_less' : 'unfold_more';
-    };
-
-    toolkitItems.forEach((item) => {
-        const trigger = item.querySelector('.toolkit-trigger');
-        const panel = item.querySelector('.toolkit-panel');
-        if (!trigger) return;
-        if (panel) panel.inert = !item.classList.contains('open');
-        trigger.addEventListener('click', () => {
-            const willOpen = !item.classList.contains('open');
-            item.classList.toggle('open', willOpen);
-            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-            if (panel) panel.inert = !willOpen;
-            syncToggleAllState();
-            scheduleMeasure();
-        });
-    });
-
-    if (toggleAllBtn) {
-        toggleAllBtn.addEventListener('click', () => {
-            const visibleRows = rightToolkitItems.filter((el) => !el.classList.contains('is-hidden'));
-            const shouldOpen = !visibleRows.every((el) => el.classList.contains('open'));
-            visibleRows.forEach((item) => {
-                item.classList.toggle('open', shouldOpen);
-                item.querySelector('.toolkit-trigger')?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-                const panel = item.querySelector('.toolkit-panel');
-                if (panel) panel.inert = !shouldOpen;
-            });
-            syncToggleAllState();
-            scheduleMeasure();
-        });
-    }
-
-    // Project cards rely on smooth CSS :hover translateY(-3px) instead of mid-scroll JS 3D tilt
+    // Project cards rely on smooth CSS :hover translateY(-2px) instead of mid-scroll JS 3D tilt
 
     // ----------------------------------------------------------------------
     // 13. Certifications Accordion + Interactive Donut Domain Navigation
