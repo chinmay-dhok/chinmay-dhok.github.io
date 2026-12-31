@@ -429,8 +429,10 @@
         );
         shuffleBtn.addEventListener('click', () => {
             const arr = state.cardOrder.slice();
+            const randBuf = new Uint32Array(1);
             for (let i = arr.length - 1; i > 0; i -= 1) {
-                const j = Math.floor(Math.random() * (i + 1));
+                window.crypto.getRandomValues(randBuf);
+                const j = randBuf[0] % (i + 1);
                 const tmp = arr[i];
                 arr[i] = arr[j];
                 arr[j] = tmp;

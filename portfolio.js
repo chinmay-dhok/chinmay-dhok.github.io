@@ -826,53 +826,7 @@
     });
     updateProjectCount(projectItems.length);
 
-    // Toolkit Accordion + Expand/Collapse All (scoped to right column)
-    const toolkitItems = Array.from(document.querySelectorAll('.toolkit-item'));
-    const rightToolkitItems = toolkitsDirectory ? Array.from(toolkitsDirectory.querySelectorAll('.toolkit-item')) : toolkitItems;
-    const toggleAllBtn = document.getElementById('toolkits-toggle-all');
-    const toggleAllLabel = document.getElementById('toolkits-toggle-label');
-    const toggleAllIcon = document.getElementById('toolkits-toggle-icon');
-
-    const syncToggleAllState = () => {
-        if (!toggleAllBtn) return;
-        const visibleRows = rightToolkitItems.filter((el) => !el.classList.contains('is-hidden'));
-        const allOpen = visibleRows.length > 0 && visibleRows.every((el) => el.classList.contains('open'));
-        toggleAllBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
-        if (toggleAllLabel) toggleAllLabel.textContent = allOpen ? 'Collapse all' : 'Expand all';
-        if (toggleAllIcon) toggleAllIcon.textContent = allOpen ? 'unfold_less' : 'unfold_more';
-    };
-
-    toolkitItems.forEach((item) => {
-        const trigger = item.querySelector('.toolkit-trigger');
-        const panel = item.querySelector('.toolkit-panel');
-        if (!trigger) return;
-        if (panel) panel.inert = !item.classList.contains('open');
-        trigger.addEventListener('click', () => {
-            const willOpen = !item.classList.contains('open');
-            item.classList.toggle('open', willOpen);
-            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-            if (panel) panel.inert = !willOpen;
-            syncToggleAllState();
-            scheduleMeasure();
-        });
-    });
-
-    if (toggleAllBtn) {
-        toggleAllBtn.addEventListener('click', () => {
-            const visibleRows = rightToolkitItems.filter((el) => !el.classList.contains('is-hidden'));
-            const shouldOpen = !visibleRows.every((el) => el.classList.contains('open'));
-            visibleRows.forEach((item) => {
-                item.classList.toggle('open', shouldOpen);
-                item.querySelector('.toolkit-trigger')?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-                const panel = item.querySelector('.toolkit-panel');
-                if (panel) panel.inert = !shouldOpen;
-            });
-            syncToggleAllState();
-            scheduleMeasure();
-        });
-    }
-
-    // Project cards rely on smooth CSS :hover translateY(-3px) instead of mid-scroll JS 3D tilt
+    // Project cards rely on smooth CSS :hover translateY(-2px) instead of mid-scroll JS 3D tilt
 
     // ----------------------------------------------------------------------
     // 13. Certifications Accordion + Interactive Donut Domain Navigation
