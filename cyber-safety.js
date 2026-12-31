@@ -7,7 +7,7 @@
 (() => {
     'use strict';
 
-    const STORAGE_SLOT = 'cd_cyber_safety_v2';
+    const STORAGE_SLOT = 'cd_cyber_safety_v3';
     const CIRCUMFERENCE = 2 * Math.PI * 60; // 376.99
     const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -329,8 +329,9 @@
         pos: 0,
         answers: {},     // latest choice per card id: 'safe' | 'partial' | 'risk'
         fixed: {},       // habit/scenario ids user marked fixed on results
-        requeued: {},    // scenario ids already added once to end for retry
-        retriedWon: {},  // scenario ids mastered on retry
+        requeued: {},    // ids saved for Retry Missed from results screen
+        retriedWon: {},  // ids mastered on retry
+        isRetryRun: false,
         name: ''
     });
 
@@ -340,7 +341,7 @@
             if (!raw) return freshState('en');
             const p = JSON.parse(raw);
             const validIds = new Set(CARDS.map((c) => c.id));
-            const q = Array.isArray(p?.queue) && p.queue.length >= CARDS.length && p.queue.every((id) => validIds.has(id))
+            const q = Array.isArray(p?.queue) && p.queue.length >= 1 && p.queue.length <= CARDS.length && p.queue.every((id) => validIds.has(id))
                 ? p.queue
                 : defaultQueue();
             const pos = Number.isInteger(p?.pos) ? Math.min(Math.max(p.pos, 0), q.length) : 0;
@@ -352,6 +353,7 @@
                 fixed: isPlainObj(p?.fixed) ? p.fixed : {},
                 requeued: isPlainObj(p?.requeued) ? p.requeued : {},
                 retriedWon: isPlainObj(p?.retriedWon) ? p.retriedWon : {},
+                isRetryRun: Boolean(p?.isRetryRun),
                 name: typeof p?.name === 'string' ? p.name.slice(0, 60) : ''
             };
         } catch {
@@ -621,18 +623,17 @@
     const renderDeck = () => {
         const dict = d();
         const totalInQueue = state.queue.length;
-        const retriesTotal = totalInQueue - CARDS.length;
-        const isRetrySlot = state.pos >= CARDS.length;
+        const isRetrySlot = Boolean(state.isRetryRun);
         const cardId = state.queue[state.pos];
         const card = findCard(cardId);
         const ct = cText(card);
         const meta = PILLAR_META[card.pillar];
 
         if (stepText) {
-            const base = dict ? dict.cardOf(Math.min(state.pos + 1, totalInQueue), totalInQueue) : `Card ${Math.min(state.pos + 1, totalInQueue)} of ${totalInQueue}`;
-            stepText.textContent = retriesTotal > 0 && state.pos < CARDS.length
-                ? `${base} · ${dict ? dict.retryLeft(retriesTotal) : `+${retriesTotal} retry`}`
-                : base;
+            const curNum = Math.min(state.pos + 1, totalInQueue);
+            stepText.textContent = isRetrySlot
+                ? `${dict ? dict.kindRetry : 'Retry'} ${curNum} / ${totalInQueue}`
+                : (dict ? dict.cardOf(curNum, totalInQueue) : `Card ${curNum} of ${totalInQueue}`);
         }
         if (progressFill) {
             const pct = Math.round(((state.pos + (currentPicked ? 1 : 0)) / totalInQueue) * 100);
@@ -750,11 +751,11 @@
                 );
                 fb.append(wrongBlk, fixBlk);
 
-                if (card.kind === 'scenario' && !isRetrySlot && state.requeued[card.id]) {
+                if (!isSafe && !isRetrySlot) {
                     const rq = el('span', { class: 'cs-requeue-note' });
                     rq.append(
                         el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'replay'),
-                        el('span', {}, dict ? dict.requeuedNote : 'Added to the end so you can retry it once.')
+                        el('span', {}, dict ? dict.requeuedNote : 'You can retry this card right after seeing your score.')
                     );
                     fb.appendChild(rq);
                 }
@@ -815,9 +816,9 @@
         if (val === 'safe') {
             if (isRetrySlot) state.retriedWon[card.id] = true;
             delete state.fixed[card.id];
-        } else if (card.kind === 'scenario' && !isRetrySlot && !state.requeued[card.id]) {
+            delete state.requeued[card.id];
+        } else if (!isRetrySlot) {
             state.requeued[card.id] = true;
-            state.queue.push(card.id);
         }
         saveState();
         render();
@@ -946,10 +947,30 @@
                 shLabel.textContent = 'chinmaydhok.com/cyber-safety';
             }
         });
+        if (unfixed.length) {
+            const retryBtn = el('button', { type: 'button', class: 'btn btn-primary' });
+            retryBtn.append(
+                el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'replay'),
+                el('span', {}, dict ? dict.retryMissedBtn(unfixed.length) : `Retry Missed (${unfixed.length})`)
+            );
+            retryBtn.addEventListener('click', () => {
+                state.queue = unfixed.map((c) => c.id);
+                state.pos = 0;
+                state.isRetryRun = true;
+                listOpen = false;
+                hintOpen = false;
+                currentPicked = null;
+                saveState();
+                render();
+                const sec = document.getElementById('cs-test-section');
+                if (sec) sec.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+            });
+            primary.appendChild(retryBtn);
+        }
         const retakeBtn = el('button', { type: 'button', class: 'btn btn-secondary' });
         retakeBtn.append(
-            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'replay'),
-            el('span', {}, dict ? dict.retakeBtn : 'Retake Test')
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'restart_alt'),
+            el('span', {}, dict ? dict.retakeBtn : 'Retake All 12')
         );
         retakeBtn.addEventListener('click', () => {
             const keepLang = state.lang;
@@ -1201,7 +1222,7 @@
         const ct = cText(card);
         if (!currentPicked && ['1', '2', '3'].includes(e.key)) {
             const opt = ct.options[Number(e.key) - 1];
-            if (opt) handlePick(card, opt.val, state.pos >= CARDS.length);
+            if (opt) handlePick(card, opt.val, Boolean(state.isRetryRun));
         } else if (currentPicked && (e.key === 'ArrowRight' || (e.key === 'Enter' && target.tagName !== 'BUTTON'))) {
             advanceCard();
         }
@@ -1210,7 +1231,7 @@
     // Restore pick if returning to a card mid-session
     if (state.pos < state.queue.length) {
         const curId = state.queue[state.pos];
-        currentPicked = (state.pos < CARDS.length && state.answers[curId]) ? state.answers[curId] : null;
+        currentPicked = (!state.isRetryRun && state.answers[curId]) ? state.answers[curId] : null;
     }
 
     applyStaticLang();
