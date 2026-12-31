@@ -22,24 +22,27 @@
             questions: [
                 {
                     id: 'upi-pin',
-                    title: 'Never enter your UPI PIN to "receive" money',
-                    detail: 'Real refunds, prizes, or buyer payments NEVER ask you to approve a collect request, scan a QR code, or type your UPI PIN.',
-                    fix: 'Always remember the golden rule: PIN = Money Leaving Your Account. Decline unknown collect requests and block the sender.',
+                    title: 'If someone says "enter your UPI PIN to receive money," do you refuse?',
+                    example: 'An OLX buyer sends a ₹5,000 collect request saying "Type your PIN to get paid." Entering your PIN actually sends ₹5,000 OUT of your bank account.',
+                    detail: 'Real refunds, prizes, or payments NEVER ask you to scan a QR code or type your UPI PIN.',
+                    fix: 'Remember: PIN = Money Leaving Your Account. Decline unknown collect requests and block the sender.',
                     path: 'PhonePe / GPay / Paytm → Decline Collect Request → Report Scam'
                 },
                 {
                     id: 'card-limits',
-                    title: 'Card spending limits & instant alerts are ON',
-                    detail: 'Capping daily online/tap-to-pay spend and disabling unused international usage drastically limits damage from a leaked card.',
-                    fix: 'Open your banking app, turn ON SMS/push transaction alerts, switch off international payments unless travelling, and set a sensible daily limit.',
+                    title: 'Do your cards have spending limits and instant SMS/app alerts turned ON?',
+                    example: 'If a card number leaks online, someone can drain ₹80,000 overnight. A ₹5,000 daily cap plus instant alerts stops big damage fast.',
+                    detail: 'Turning off international usage when you are not travelling also blocks foreign fraud attempts.',
+                    fix: 'Open your bank app, turn ON SMS/push alerts, disable unused international payments, and set a daily limit.',
                     path: 'Bank App → Cards → Manage Controls / Limits → Save'
                 },
                 {
                     id: 'kyc-calls',
-                    title: 'Zero OTPs or screen-sharing for "bank support"',
-                    detail: 'Scammers call claiming your account is blocked or KYC expired and push you to share an OTP or install AnyDesk/TeamViewer.',
-                    fix: 'Hang up immediately and call the official helpline printed on the back of your card. Never share an OTP or install remote-access apps.',
-                    path: 'Rule: No bank employee ever needs your OTP or screen share'
+                    title: 'If a caller claims "your bank KYC expired," do you hang up without sharing an OTP?',
+                    example: 'A scammer posing as your bank manager says your account will freeze in 10 minutes unless you read back an OTP or install AnyDesk.',
+                    detail: 'No real bank employee ever asks for your OTP or remote access to your phone screen.',
+                    fix: 'Hang up and call the official helpline printed on the back of your card yourself.',
+                    path: 'Rule: Never share an OTP or screen share on a phone call'
                 }
             ]
         },
@@ -54,23 +57,26 @@
             questions: [
                 {
                     id: 'wa-pin',
-                    title: 'WhatsApp Two-Step Verification PIN is enabled',
-                    detail: 'Without a 6-digit PIN, anyone who tricks you into sharing a 6-digit SMS code can lock you out and message your family for money.',
-                    fix: 'Turn on WhatsApp Two-Step Verification with a memorable 6-digit PIN (different from your ATM PIN) plus your recovery email.',
+                    title: 'Have you turned ON WhatsApp\'s 6-digit Two-Step Verification PIN?',
+                    example: 'A stranger messages "I sent my OTP to your number by mistake — please forward it." With your own 6-digit PIN enabled, they still cannot hijack your WhatsApp.',
+                    detail: 'Once scammers hijack WhatsApp, they impersonate you and ask your family for urgent money.',
+                    fix: 'Turn on Two-Step Verification with a memorable 6-digit PIN (different from your ATM PIN) plus your recovery email.',
                     path: 'WhatsApp → Settings → Account → Two-step verification'
                 },
                 {
                     id: 'friend-links',
-                    title: 'Verify weird links from friends before clicking',
-                    detail: '"Is that you in this video?", "Vote for my child", or "Free voucher" links often hijack your account when you type your login or OTP.',
-                    fix: 'Pause and call or text the friend on a separate channel before opening unexpected links or typing any code.',
+                    title: 'When a friend sends a weird link, do you call them before tapping it?',
+                    example: 'A hacked friend sends "Is that you in this video?" or "Vote for my child." Tapping the link and entering your code hands your account over immediately.',
+                    detail: 'Scam links often look like they came from someone you trust because their account was taken over first.',
+                    fix: 'Pause and call or text your friend on a separate channel before opening unexpected links or typing any code.',
                     path: 'Habit: Never log in from a link sent inside a chat message'
                 },
                 {
                     id: 'social-privacy',
-                    title: 'Profile privacy & stranger group limits are locked',
-                    detail: 'Public phone numbers, birthdates, and open group-add settings make targeting you with investment or phishing scams easy.',
-                    fix: 'Restrict WhatsApp "Groups" and "Last seen / About" to My Contacts, and review privacy & login activity on Instagram/Facebook.',
+                    title: 'Are strangers blocked from adding you to random WhatsApp groups?',
+                    example: 'One morning you wake up added to a "Double Return Stock Tips" group full of fake profit screenshots designed to pressure people into sending cash.',
+                    detail: 'Open profile and group settings make it easy for scammers to target you with investment or phishing chats.',
+                    fix: 'Restrict WhatsApp "Groups" and "Last seen / About" to My Contacts, and review privacy on Instagram/Facebook.',
                     path: 'WhatsApp → Settings → Privacy → Groups → My Contacts'
                 }
             ]
@@ -86,23 +92,26 @@
             questions: [
                 {
                     id: 'email-2fa',
-                    title: 'Primary email has 2-Step Verification (App or Passkey)',
-                    detail: 'Your Gmail, Outlook, or Apple ID can reset almost every other password you own — it is the master key to your digital life.',
+                    title: 'Is your main email protected with 2-Step Verification (App or Passkey)?',
+                    example: 'If someone guesses your Gmail password, they can hit "Forgot Password" to take over your shopping, social media, and banking logins.',
+                    detail: 'Your primary email (Gmail, Outlook, Apple ID) is the master key to almost every other account you own.',
                     fix: 'Enable 2-Step Verification using a Passkey or authenticator app (stronger than SMS) and save backup codes offline.',
                     path: 'Google Account → Security → 2-Step Verification / Passkeys'
                 },
                 {
                     id: 'unique-pw',
-                    title: 'Unique passwords via a built-in password manager',
-                    detail: 'Reusing one password across shopping, email, and banking means one leaked website exposes everything else.',
-                    fix: 'Use Apple Passwords, Google Password Manager, or Bitwarden to generate unique 12+ character passwords — start with email and banking.',
+                    title: 'Do your email and bank use a different password than shopping apps?',
+                    example: 'Using the same password on a small shopping site and your main Gmail means one data breach unlocks everything else automatically.',
+                    detail: 'You do not need to memorize dozens of passwords — your phone\'s built-in password manager remembers them for free.',
+                    fix: 'Use Apple Passwords, Google Password Manager, or Bitwarden to generate unique 12+ character passwords.',
                     path: 'Browser / Phone Settings → Passwords → Change reused logins'
                 },
                 {
                     id: 'device-lock',
-                    title: 'Strong screen lock, auto-updates & Find My Device ON',
-                    detail: 'Automatic updates patch real-world attacks, and Find My Device lets you remotely lock or erase a lost/stolen phone.',
-                    fix: 'Use a 6+ digit PIN or biometric lock, turn on automatic OS/app updates, and confirm Find My Device / Find My iPhone is active.',
+                    title: 'Are a 6+ digit screen lock, auto-updates, and Find My Device ON?',
+                    example: 'If your phone slips out in a cab or market, Find My Device lets you lock it or erase sensitive bank apps remotely from another device.',
+                    detail: 'Automatic OS and app updates silently patch newly discovered security bugs.',
+                    fix: 'Use a 6+ digit PIN or biometric lock, turn on auto-updates, and verify Find My Device / Find My iPhone is active.',
                     path: 'Phone Settings → Security & Privacy → Updates & Find My Device'
                 }
             ]
@@ -118,23 +127,26 @@
             questions: [
                 {
                     id: 'digital-arrest',
-                    title: 'Know that "Digital Arrest" calls are 100% fake',
-                    detail: 'Scammers pretend to be police, CBI, customs, or courier agents on video calls demanding money to "clear your name".',
-                    fix: 'Real law enforcement never conducts arrests over WhatsApp/Skype or demands "verification transfers". Disconnect and tell a trusted family member.',
+                    title: 'If a "police / CBI" video caller says you are under Digital Arrest, would you hang up?',
+                    example: 'Scammers wear uniforms on Skype/WhatsApp claiming an illegal parcel was linked to your Aadhaar and keep you scared until you transfer ₹50,000+.',
+                    detail: 'Real police, CBI, or customs never conduct arrests over video calls or ask for "verification deposits."',
+                    fix: 'Disconnect immediately, call a trusted family member, and report the number to 1930 / official police.',
                     path: 'Golden rule: Disconnect immediately · Call 1930 / official police'
                 },
                 {
                     id: 'ai-voice',
-                    title: 'Family callback rule for urgent AI voice/video calls',
-                    detail: 'AI can clone a relative\'s voice from short social clips to fake an emergency asking for instant cash transfers.',
-                    fix: 'Hang up, call the person back on their saved number, and agree on a simple family safe word for real emergencies.',
+                    title: 'If a panicked "relative" calls begging for cash, do you hang up and call back?',
+                    example: '"Mom, I had an accident, send ₹20,000 right now!" — AI can clone a voice from a 10-second Instagram reel to fake an emergency call.',
+                    detail: 'Urgent emotional calls make it hard to think straight — a quick callback stops AI voice scams instantly.',
+                    fix: 'Hang up, call the person back on their saved number, and agree on a simple 2-word family safe phrase.',
                     path: 'Family step: Share a 2-word code phrase at dinner tonight'
                 },
                 {
                     id: 'apk-wifi',
-                    title: 'Never install chat-sent .apk files or bank on open Wi-Fi',
-                    detail: 'Fake "wedding invite", "traffic challan", or "bank update" .apk files secretly steal OTPs and take over your phone.',
-                    fix: 'Install apps strictly from Google Play Store or Apple App Store, keep Google Play Protect ON, and use mobile data for banking outside home.',
+                    title: 'Do you delete WhatsApp ".apk" files like "Wedding_Invite.apk" without opening them?',
+                    example: 'An unknown message says "Open this card to see the wedding venue." Installing that .apk file silently hides malware that steals bank OTPs.',
+                    detail: 'Also avoid logging into banking apps over open, password-free public Wi-Fi.',
+                    fix: 'Install apps only from Google Play Store or Apple App Store, keep Play Protect ON, and use mobile data for banking.',
                     path: 'Play Store → Profile → Play Protect → Turn ON scanning'
                 }
             ]
@@ -241,7 +253,7 @@
     };
     const qText = (q) => {
         const dict = t();
-        return (dict && dict.questions && dict.questions[q.id]) || { title: q.title, detail: q.detail, fix: q.fix, path: q.path };
+        return (dict && dict.questions && dict.questions[q.id]) || { title: q.title, example: q.example, detail: q.detail, fix: q.fix, path: q.path };
     };
     const getScams = () => {
         const dict = t();
@@ -471,10 +483,17 @@
             el('span', { class: 'cs-fc-counter' }, `${safePos + 1} / ${ALL_QUESTIONS.length}`)
         );
         const fBody = el('div', { class: 'cs-fc-body' });
-        fBody.append(
-            el('h2', { class: 'cs-fc-title' }, qt.title),
-            el('p', { class: 'cs-fc-detail' }, qt.detail)
-        );
+        fBody.append(el('h2', { class: 'cs-fc-title' }, qt.title));
+        if (qt.example) {
+            const exBox = el('div', { class: 'cs-example-box' });
+            exBox.append(
+                el('span', { class: 'cs-example-label' }, d ? d.exampleLabel : 'Real-life example'),
+                el('p', { class: 'cs-example-text' }, qt.example)
+            );
+            fBody.appendChild(exBox);
+        } else {
+            fBody.appendChild(el('p', { class: 'cs-fc-detail' }, qt.detail));
+        }
         const fCue = el('span', { class: 'cs-fc-cue' });
         fCue.append(
             el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'flip'),
@@ -627,16 +646,22 @@
         progressWrap.append(meta, bar, dots);
 
         const body = el('div', { class: 'cs-guided-body' });
-        body.append(
-            el('h2', { class: 'cs-guided-title' }, qt.title),
-            el('p', { class: 'cs-guided-detail' }, qt.detail)
-        );
+        body.append(el('h2', { class: 'cs-guided-title' }, qt.title));
+        if (qt.example) {
+            const exBox = el('div', { class: 'cs-example-box' });
+            exBox.append(
+                el('span', { class: 'cs-example-label' }, d ? d.exampleLabel : 'Real-life example'),
+                el('p', { class: 'cs-example-text' }, qt.example)
+            );
+            body.appendChild(exBox);
+        }
+        body.appendChild(el('p', { class: 'cs-guided-detail' }, qt.detail));
 
         const opts = el('div', { class: 'cs-guided-opts', role: 'group', 'aria-label': qt.title });
         [
-            { val: 'safe', key: '1', label: d ? d.optSafe : '✅ Protected' },
-            { val: 'partial', key: '2', label: d ? d.optPartial : '⚠️ Not sure / Partly' },
-            { val: 'risk', key: '3', label: d ? d.optRisk : '🔴 Needs a fix' }
+            { val: 'safe', key: '1', label: d ? d.optSafe : '✅ Yes, I do this' },
+            { val: 'partial', key: '2', label: d ? d.optPartial : '⚠️ Sometimes / Not sure' },
+            { val: 'risk', key: '3', label: d ? d.optRisk : '🔴 Not yet' }
         ].forEach((opt) => {
             const selected = curVal === opt.val;
             const btn = el('button', {
@@ -741,6 +766,8 @@
         const d = t();
 
         if (progressPillEl) progressPillEl.textContent = `${answeredCount} / ${ALL_QUESTIONS.length} ${d ? d.checkedWord : 'checked'}`;
+        const miniScoreEl = document.getElementById('cs-mini-score');
+        if (miniScoreEl) miniScoreEl.textContent = `${answeredCount} / ${ALL_QUESTIONS.length} · ${overall !== null ? `${overall}/100` : '—'}`;
         if (tierLabelEl) {
             tierLabelEl.textContent = tier.label;
             tierLabelEl.style.color = answeredCount ? tier.color : '';
@@ -877,15 +904,22 @@
                 const item = el('div', { class: 'cs-q-item' });
                 const qHead = el('div', { class: 'cs-q-head' });
                 const copy = el('div', { class: 'cs-q-copy' });
-                copy.append(el('h3', {}, qt.title), el('p', {}, qt.detail));
+                copy.append(el('h3', {}, qt.title));
+                if (qt.example) {
+                    const exP = el('p', { class: 'cs-example-inline' });
+                    exP.append(el('strong', {}, `${d ? d.exampleLabel : 'Real example:'} `), document.createTextNode(qt.example));
+                    copy.appendChild(exP);
+                } else {
+                    copy.appendChild(el('p', {}, qt.detail));
+                }
                 qHead.append(el('span', { class: 'cs-q-num' }, String(qCounter).padStart(2, '0')), copy);
 
                 const curVal = effectiveValue(q.id);
                 const opts = el('div', { class: 'cs-opt-row', role: 'group', 'aria-label': qt.title });
                 [
-                    { val: 'safe', label: d ? d.optSafe : '✅ Protected' },
-                    { val: 'partial', label: d ? d.optPartial : '⚠️ Not sure / Partly' },
-                    { val: 'risk', label: d ? d.optRisk : '🔴 Needs a fix' }
+                    { val: 'safe', label: d ? d.optSafe : '✅ Yes, I do this' },
+                    { val: 'partial', label: d ? d.optPartial : '⚠️ Sometimes / Not sure' },
+                    { val: 'risk', label: d ? d.optRisk : '🔴 Not yet' }
                 ].forEach((opt) => {
                     const selected = curVal === opt.val;
                     const btn = el(
