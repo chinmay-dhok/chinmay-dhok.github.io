@@ -1585,3 +1585,10 @@ body.has-eco-dock .secbot-fab {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Inline brand SVG logos */
+.brand-svg {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+}

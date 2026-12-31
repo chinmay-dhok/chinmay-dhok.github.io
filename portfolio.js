@@ -778,17 +778,54 @@
     });
 
     // ----------------------------------------------------------------------
-    // 12. Filterable Selected Work — Spotlight Cards + Hairline Index
+    // 12. Filterable Selected Work — Compact Scannable Flashcards
     // ----------------------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectItems = document.querySelectorAll('.project-item');
-    const swSpotlightGrid = document.getElementById('sw-spotlight-grid');
-    const swIndexWrap = document.getElementById('sw-index-wrap');
     const projectsCount = document.getElementById('projects-count');
 
     const updateProjectCount = (visible) => {
         if (projectsCount) projectsCount.textContent = `${visible} of ${projectItems.length} builds`;
     };
+
+    const setFlashcardFlipped = (card, flipped) => {
+        card.classList.toggle('is-flipped', flipped);
+        const front = card.querySelector('.fc-front');
+        const back = card.querySelector('.fc-back');
+        if (front) {
+            front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+            front.inert = flipped;
+        }
+        if (back) {
+            back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+            back.inert = !flipped;
+        }
+        const frontBtn = front ? front.querySelector('.fc-flip-btn') : null;
+        if (frontBtn) frontBtn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    };
+
+    document.querySelectorAll('.fc-card').forEach((card) => {
+        const back = card.querySelector('.fc-back');
+        if (back) back.inert = true;
+
+        card.querySelectorAll('.fc-flip-btn').forEach((flipBtn) => {
+            flipBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const nextFlipped = !card.classList.contains('is-flipped');
+                setFlashcardFlipped(card, nextFlipped);
+                const targetBtn = card.querySelector(nextFlipped ? '.fc-back .fc-flip-btn' : '.fc-front .fc-flip-btn');
+                if (targetBtn) targetBtn.focus();
+            });
+        });
+
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && card.classList.contains('is-flipped')) {
+                setFlashcardFlipped(card, false);
+                const frontBtn = card.querySelector('.fc-front .fc-flip-btn');
+                if (frontBtn) frontBtn.focus();
+            }
+        });
+    });
 
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -800,13 +837,14 @@
             });
 
             let visible = 0;
-            let visibleSpotlight = 0;
-            let visibleIndex = 0;
             projectItems.forEach((item) => {
                 const cats = (item.dataset.categories || '').split(/\s+/);
                 const matches = filter === 'all' || cats.includes(filter);
                 item.classList.toggle('is-hidden', !matches);
                 item.classList.remove('is-entering');
+                if (!matches && item.classList.contains('is-flipped')) {
+                    setFlashcardFlipped(item, false);
+                }
                 if (matches) {
                     if (!prefersReducedMotion) {
                         item.style.animationDelay = `${visible * 24}ms`;
@@ -814,12 +852,8 @@
                         item.classList.add('is-entering');
                     }
                     visible += 1;
-                    if (swSpotlightGrid && swSpotlightGrid.contains(item)) visibleSpotlight += 1;
-                    if (swIndexWrap && swIndexWrap.contains(item)) visibleIndex += 1;
                 }
             });
-            if (swSpotlightGrid) swSpotlightGrid.hidden = visibleSpotlight === 0;
-            if (swIndexWrap) swIndexWrap.hidden = visibleIndex === 0;
             updateProjectCount(visible);
             scheduleMeasure();
         });

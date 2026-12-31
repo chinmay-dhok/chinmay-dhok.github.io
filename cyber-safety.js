@@ -12,11 +12,34 @@
     const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const PILLAR_META = {
-        banking: { label: 'Banking & UPI', icon: 'account_balance_wallet', color: 'var(--c-code)', hex: '#81c995' },
-        social: { label: 'WhatsApp & Social', icon: 'chat', color: 'var(--c-cloud)', hex: '#8ab4f8' },
+        banking: { label: 'Banking & UPI', icon: 'account_balance_wallet', brand: 'upi', color: 'var(--c-code)', hex: '#81c995' },
+        social: { label: 'WhatsApp & Social', icon: 'chat', brand: 'whatsapp', color: 'var(--c-cloud)', hex: '#8ab4f8' },
         accounts: { label: 'Passwords & 2FA', icon: 'passkey', color: 'var(--c-ai)', hex: '#c58af9' },
         scams: { label: 'Scam & AI Shield', icon: 'shield_lock', color: 'var(--c-app)', hex: '#f28b82' }
     };
+
+    function brandSvg(key, size = 16) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'brand-svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const addPath = (fill, d) => {
+            const p = document.createElementNS(NS, 'path');
+            p.setAttribute('fill', fill);
+            p.setAttribute('d', d);
+            svg.appendChild(p);
+        };
+        if (key === 'upi') {
+            addPath('#F47920', 'M10.4 3.5 16 12l-5.6 8.5H6.8L12.4 12 6.8 3.5h3.6Z');
+            addPath('#097939', 'M15.4 3.5 21 12l-5.6 8.5h-3.6L17.4 12l-5.6-8.5h3.6Z');
+        } else if (key === 'whatsapp') {
+            addPath('#25D366', 'M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 4.9-1.3A9.9 9.9 0 1 0 12.04 2Zm5.8 14c-.25.7-1.45 1.35-2 1.43-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.3-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.48.78-2.21 1.05-2.51.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.13.07.73-.18 1.43Z');
+        }
+        return svg;
+    }
 
     // Verified official advisories & reports (PIB/MHA I4C, RBI, FBI IC3 2024, CISA)
     const OFFICIAL_INCIDENTS = {
@@ -679,7 +702,9 @@
         const badges = el('div', { class: 'cs-card-badges' });
         const pPill = el('span', { class: 'cs-pillar-pill' });
         pPill.append(
-            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, meta.icon),
+            meta.brand
+                ? brandSvg(meta.brand, 15)
+                : el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, meta.icon),
             el('span', {}, pLabel(card.pillar))
         );
         const kindTxt = isRetrySlot
@@ -968,7 +993,7 @@
 
         const shBtn = el('button', { type: 'button', class: 'btn btn-secondary' });
         const shLabel = el('span', {}, dict ? dict.shareBtn : 'Copy for WhatsApp');
-        shBtn.append(el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'share'), shLabel);
+        shBtn.append(brandSvg('whatsapp', 16), shLabel);
         shBtn.addEventListener('click', async () => {
             const cleanName = (state.name || '').trim();
             const headLine = cleanName ? `${cleanName} — Cyber Safety Score: ${overall}/100 (${tier.label})` : `Everyday Cyber Safety Score: ${overall}/100 (${tier.label})`;
