@@ -455,6 +455,69 @@
     font-size: 16px;
 }
 
+/* Official Source Advisory Line inside Feedback Drawer */
+.cs-source-note {
+    margin-top: 0.15rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    line-height: 1.48;
+    color: var(--text-secondary);
+}
+
+.cs-source-note strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.cs-source-note a {
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cs-source-note a:hover {
+    text-decoration: underline;
+}
+
+/* Calm Next-Step Academy Funnel Card on Results Screen */
+.cs-academy-cta {
+    border-radius: 18px;
+    border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
+    background: color-mix(in srgb, var(--primary) 8%, var(--bg-elevated));
+    padding: 1.05rem 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+}
+
+.cs-academy-copy {
+    display: grid;
+    gap: 0.24rem;
+    max-width: 46ch;
+}
+
+.cs-academy-copy strong {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.cs-academy-copy span {
+    font-size: 0.82rem;
+    line-height: 1.46;
+    color: var(--text-secondary);
+}
+
+.cs-academy-cta .btn {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
 /* Card Navigation Row */
 .cs-card-nav {
     display: flex;
