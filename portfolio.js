@@ -778,15 +778,17 @@
     });
 
     // ----------------------------------------------------------------------
-    // 12. Filterable Selected Work — Compact Scannable Flashcards
+    // 12. Filterable Selected Work — Ultra-Compact 4-Col Mini Flashcards
     // ----------------------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectItems = document.querySelectorAll('.project-item');
+    const projectItems = Array.from(document.querySelectorAll('.project-item'));
+    const projectsGrid = document.getElementById('fc-projects-grid');
     const projectsCount = document.getElementById('projects-count');
-
-    const updateProjectCount = (visible) => {
-        if (projectsCount) projectsCount.textContent = `${visible} of ${projectItems.length} builds`;
-    };
+    const moreRow = document.getElementById('fc-more-row');
+    const moreBtn = document.getElementById('fc-more-btn');
+    const DEFAULT_VISIBLE = 4;
+    let currentFilter = 'all';
+    let isExpanded = false;
 
     const setFlashcardFlipped = (card, flipped) => {
         card.classList.toggle('is-flipped', flipped);
@@ -804,7 +806,56 @@
         if (frontBtn) frontBtn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
     };
 
-    document.querySelectorAll('.fc-card').forEach((card) => {
+    const renderProjects = (animate = false) => {
+        const matching = [];
+        projectItems.forEach((item) => {
+            const cats = (item.dataset.categories || '').split(/\s+/);
+            const matches = currentFilter === 'all' || cats.includes(currentFilter);
+            item.classList.toggle('is-hidden', !matches);
+            item.classList.remove('is-entering');
+            if (matches) {
+                matching.push(item);
+            } else if (item.classList.contains('is-flipped')) {
+                setFlashcardFlipped(item, false);
+            }
+        });
+
+        const showAll = isExpanded || currentFilter !== 'all';
+        let visibleNow = 0;
+        matching.forEach((item, idx) => {
+            const collapsed = !showAll && idx >= DEFAULT_VISIBLE;
+            item.classList.toggle('is-collapsed', collapsed);
+            if (collapsed && item.classList.contains('is-flipped')) {
+                setFlashcardFlipped(item, false);
+            }
+            if (!collapsed) {
+                if (animate && !prefersReducedMotion) {
+                    item.style.animationDelay = `${visibleNow * 22}ms`;
+                    void item.offsetWidth;
+                    item.classList.add('is-entering');
+                }
+                visibleNow += 1;
+            }
+        });
+
+        if (projectsGrid) projectsGrid.dataset.expanded = showAll ? 'true' : 'false';
+        if (projectsCount) {
+            projectsCount.textContent = currentFilter === 'all'
+                ? `${visibleNow} of ${projectItems.length} builds`
+                : `${visibleNow} of ${projectItems.length} builds`;
+        }
+        if (moreRow && moreBtn) {
+            const canToggle = currentFilter === 'all' && matching.length > DEFAULT_VISIBLE;
+            moreRow.hidden = !canToggle;
+            moreBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+            moreBtn.textContent = isExpanded
+                ? 'Show fewer ↑'
+                : `Show all ${matching.length} builds ↓`;
+        }
+        scheduleMeasure();
+    };
+
+    projectItems.forEach((card) => {
         const back = card.querySelector('.fc-back');
         if (back) back.inert = true;
 
@@ -827,38 +878,25 @@
         });
     });
 
+    if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+            isExpanded = !isExpanded;
+            renderProjects(true);
+        });
+    }
+
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
+            currentFilter = btn.dataset.filter || 'all';
             filterButtons.forEach((b) => {
                 const active = b === btn;
                 b.classList.toggle('active', active);
                 b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-
-            let visible = 0;
-            projectItems.forEach((item) => {
-                const cats = (item.dataset.categories || '').split(/\s+/);
-                const matches = filter === 'all' || cats.includes(filter);
-                item.classList.toggle('is-hidden', !matches);
-                item.classList.remove('is-entering');
-                if (!matches && item.classList.contains('is-flipped')) {
-                    setFlashcardFlipped(item, false);
-                }
-                if (matches) {
-                    if (!prefersReducedMotion) {
-                        item.style.animationDelay = `${visible * 24}ms`;
-                        void item.offsetWidth;
-                        item.classList.add('is-entering');
-                    }
-                    visible += 1;
-                }
-            });
-            updateProjectCount(visible);
-            scheduleMeasure();
+            renderProjects(true);
         });
     });
-    updateProjectCount(projectItems.length);
+    renderProjects(false);
 
     // Project cards rely on smooth CSS :hover translateY(-2px) instead of mid-scroll JS 3D tilt
 

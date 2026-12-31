@@ -710,41 +710,32 @@
                     </div>
                 </header>
 
-                <!-- Compact Scannable Flashcards (3-Col Grid · 1-Line Hook · Optional Flip for Details) -->
-                <div class="fc-grid reveal" id="fc-projects-grid">
+                <!-- Ultra-Compact 4-Column Flashcards (4 shown by default · Expand to all 11) -->
+                <div class="fc-grid reveal" id="fc-projects-grid" data-expanded="false">
                     <!-- 01: CyberSkills Academy -->
                     <article class="fc-card project-item" data-categories="live architecture" data-pillar="cloud" data-live="true">
                         <div class="fc-inner">
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker"><span class="fc-dot" aria-hidden="true"></span>Live App</span>
-                                    <span class="fc-stat">113 hrs · 4 courses</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip CyberSkills Academy for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
                                 <h3 class="fc-title">CyberSkills Academy</h3>
-                                <p class="fc-hook">Free 12-week interactive security lab platform.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Cloud IAM</span>
-                                    <span>OWASP</span>
-                                    <span>SOC 2</span>
-                                </div>
+                                <p class="fc-hook">12-week interactive security labs.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open ↗</a>
-                                        <a class="fc-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Source</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for CyberSkills Academy" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">113h · 4 courses</span>
+                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">2026</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip CyberSkills Academy back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">CyberSkills Academy</h3>
-                                <p class="fc-back-desc">Hands-on 12-week lab platform covering Cloud IAM, OWASP, Terraform, YARA-L, and NIST / SOC 2 workflows.</p>
+                                <p class="fc-back-desc">Free hands-on labs for Cloud IAM, OWASP, Terraform, YARA-L, and NIST / SOC 2.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open Academy ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for CyberSkills Academy">Back ↺</button>
+                                    <a class="fc-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Source</a>
+                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">Open ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -756,33 +747,24 @@
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker"><span class="fc-dot" aria-hidden="true"></span>Live App</span>
-                                    <span class="fc-stat">9 certs · 137 Qs</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip ISC2 9-Cert Studio for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">ISC2 9-Cert Study Studio</h3>
-                                <p class="fc-hook">Timed mocks, flashcards &amp; labs for all 9 ISC2 exams.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>56 Domains</span>
-                                    <span>Mocks</span>
-                                    <span>5 Labs</span>
-                                </div>
+                                <h3 class="fc-title">ISC2 9-Cert Studio</h3>
+                                <p class="fc-hook">Timed mocks &amp; labs for 9 exams.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open ↗</a>
-                                        <a class="fc-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Source</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for ISC2 9-Cert Study Studio" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">9 certs · 137 Qs</span>
+                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">2026</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip ISC2 9-Cert Studio back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">ISC2 9-Cert Study Studio</h3>
-                                <p class="fc-back-desc">Timed mock exams, spaced-repetition flashcards, and hands-on labs aligned to all 9 official ISC2 exam outlines.</p>
+                                <p class="fc-back-desc">Spaced-repetition flashcards, timed exams &amp; 5 labs across 56 ISC2 domains.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open Studio ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for ISC2 9-Cert Study Studio">Back ↺</button>
+                                    <a class="fc-link-secondary" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">Source</a>
+                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/isc2/" target="_blank" rel="noopener noreferrer">Open ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -794,107 +776,82 @@
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker"><span class="fc-dot" aria-hidden="true"></span>Live App</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Risk &amp; Claims Lakehouse for details" aria-pressed="false" title="Details">↻</button>
+                                </div>
+                                <h3 class="fc-title">Risk &amp; Claims Lakehouse</h3>
+                                <p class="fc-hook">PySpark &amp; DuckDB medallion guide.</p>
+                                <div class="fc-foot">
                                     <span class="fc-stat">10 modules</span>
-                                </div>
-                                <h3 class="fc-title">Risk &amp; Claims Lakehouse</h3>
-                                <p class="fc-hook">Bronze–Silver–Gold risk lakehouse &amp; visual guide.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>PySpark</span>
-                                    <span>DuckDB</span>
-                                    <span>FastAPI</span>
-                                </div>
-                                <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
-                                        <a class="fc-link-secondary" href="https://github.com/chinmay-dhok/marsh-de-interview-bootcamp" target="_blank" rel="noopener noreferrer">Source</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Risk &amp; Claims Lakehouse" aria-pressed="false">Details ↻</button>
+                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">Medallion</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Risk &amp; Claims Lakehouse back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">Risk &amp; Claims Lakehouse</h3>
-                                <p class="fc-back-desc">End-to-end risk lakehouse powered by PySpark, DuckDB, SQL, and FastAPI, paired with a 10-module visual guide.</p>
+                                <p class="fc-back-desc">Bronze–Silver–Gold risk lakehouse built with PySpark, DuckDB, SQL &amp; FastAPI.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch Platform ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Risk &amp; Claims Lakehouse">Back ↺</button>
+                                    <a class="fc-link-secondary" href="https://github.com/chinmay-dhok/marsh-de-interview-bootcamp" target="_blank" rel="noopener noreferrer">Source</a>
+                                    <a class="fc-link-primary" href="https://learning.chinmaydhok.com/data-engineering/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
                                 </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 04: Gemini Tasks (8 Blueprints) -->
-                    <article class="fc-card project-item" data-categories="live ai-data" data-pillar="cloud" data-live="true">
-                        <div class="fc-inner">
-                            <div class="fc-face fc-front">
-                                <div class="fc-top">
-                                    <span class="fc-kicker"><span class="fc-dot" aria-hidden="true"></span>AI Library</span>
-                                    <span class="fc-stat">8 blueprints</span>
-                                </div>
-                                <h3 class="fc-title">Gemini Tasks</h3>
-                                <p class="fc-hook">Reusable scheduled AI agent automation blueprints.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Cloud Radar</span>
-                                    <span>Triage</span>
-                                    <span>Coaching</span>
-                                </div>
-                                <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="gemini-spark">Open →</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Gemini Tasks" aria-pressed="false">Details ↻</button>
-                                </div>
-                            </div>
-                            <div class="fc-face fc-back" aria-hidden="true">
-                                <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">8 blueprints</span>
-                                </div>
-                                <h3 class="fc-title">Gemini Tasks (8 Blueprints)</h3>
-                                <p class="fc-back-desc">Reusable scheduled agent blueprints for weekly cloud radar, video coaching, inbox triage, and job search.</p>
-                                <div class="fc-foot">
-                                    <a class="fc-link-primary" href="gemini-spark">Open Library →</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Gemini Tasks">Back ↺</button>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 05: AI Strategy & 4-Pillar Playbook -->
+                    <!-- 04: AI Strategy & 4-Pillar Playbook -->
                     <article class="fc-card project-item" data-categories="live architecture ai-data" data-pillar="grc" data-live="true">
                         <div class="fc-inner">
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker"><span class="fc-dot" aria-hidden="true"></span>Playbook</span>
-                                    <span class="fc-stat">30/60/90-day</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip 4-Pillar Playbook for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">4-Pillar Security Playbook</h3>
-                                <p class="fc-hook">Executive model for security &amp; AI governance.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Zero-Trust</span>
-                                    <span>DPDPA</span>
-                                    <span>AI Gov</span>
-                                </div>
+                                <h3 class="fc-title">4-Pillar Playbook</h3>
+                                <p class="fc-hook">30/60/90-day security &amp; AI model.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="strategic-playbook">Read →</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for 4-Pillar Security Playbook" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">Zero-Trust · DPDPA</span>
+                                    <a class="fc-link-primary" href="strategic-playbook">Read →</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">Executive</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip 4-Pillar Playbook back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">AI Strategy &amp; 4-Pillar Playbook</h3>
-                                <p class="fc-back-desc">Executive 30/60/90-day operating model uniting Zero-Trust, AppSec, CodeSec, DPDPA, and AI governance.</p>
+                                <p class="fc-back-desc">Executive model uniting Zero-Trust, AppSec, CodeSec, DPDPA &amp; AI governance.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="strategic-playbook">Read Playbook →</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for 4-Pillar Security Playbook">Back ↺</button>
+                                    <span class="fc-stat">Executive</span>
+                                    <a class="fc-link-primary" href="strategic-playbook">Read →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 05: Gemini Tasks (8 Blueprints) -->
+                    <article class="fc-card project-item" data-categories="live ai-data" data-pillar="cloud" data-live="true">
+                        <div class="fc-inner">
+                            <div class="fc-face fc-front">
+                                <div class="fc-top">
+                                    <span class="fc-kicker"><span class="fc-dot" aria-hidden="true"></span>AI Library</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Gemini Tasks for details" aria-pressed="false" title="Details">↻</button>
+                                </div>
+                                <h3 class="fc-title">Gemini Tasks</h3>
+                                <p class="fc-hook">Scheduled AI agent blueprints.</p>
+                                <div class="fc-foot">
+                                    <span class="fc-stat">8 blueprints</span>
+                                    <a class="fc-link-primary" href="gemini-spark">Open →</a>
+                                </div>
+                            </div>
+                            <div class="fc-face fc-back" aria-hidden="true">
+                                <div class="fc-top">
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Gemini Tasks back" title="Back">↺</button>
+                                </div>
+                                <p class="fc-back-desc">Reusable agent prompts for weekly cloud radar, coaching, triage &amp; job search.</p>
+                                <div class="fc-foot">
+                                    <span class="fc-stat">8 blueprints</span>
+                                    <a class="fc-link-primary" href="gemini-spark">Open →</a>
                                 </div>
                             </div>
                         </div>
@@ -905,33 +862,25 @@
                         <div class="fc-inner">
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">AppSec Toolkit</span>
-                                    <span class="fc-stat">CVSS v3.1</span>
+                                    <span class="fc-kicker">AppSec</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Internal VAPT AI Workflow for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">Internal VAPT AI Workflow</h3>
-                                <p class="fc-hook">Contextual CVSS re-rater CLI &amp; OWASP checklist.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>OWASP</span>
-                                    <span>CLI</span>
-                                    <span>Reports</span>
-                                </div>
+                                <h3 class="fc-title">VAPT AI Workflow</h3>
+                                <p class="fc-hook">CVSS re-rater CLI &amp; OWASP kit.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Internal VAPT AI Workflow" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">CVSS v3.1</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">AppSec</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Internal VAPT AI Workflow back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">Internal VAPT AI Workflow</h3>
-                                <p class="fc-back-desc">Contextual CVSS v3.1 re-rater CLI, OWASP Web/API/SDK/CMP testing checklist, and stakeholder HTML report template.</p>
+                                <p class="fc-back-desc">Contextual CVSS v3.1 CLI, OWASP Web/API/SDK checklist &amp; HTML report template.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Internal VAPT AI Workflow">Back ↺</button>
+                                    <span class="fc-stat">Toolkit</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/vapt-ai-workflow" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -942,33 +891,25 @@
                         <div class="fc-inner">
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">GRC Automation</span>
-                                    <span class="fc-stat">ISMS · TPRM</span>
+                                    <span class="fc-kicker">GRC</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Compliance Drift Auditor for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">Compliance Drift Auditor</h3>
-                                <p class="fc-hook">Automated policy SLA drift &amp; OAuth risk checks.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Python</span>
-                                    <span>OAuth</span>
-                                    <span>RAG</span>
-                                </div>
+                                <h3 class="fc-title">Compliance Auditor</h3>
+                                <p class="fc-hook">Policy SLA drift &amp; OAuth checks.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Compliance Drift Auditor" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">ISMS · TPRM</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">GRC</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Compliance Drift Auditor back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">Automated Compliance Auditor</h3>
-                                <p class="fc-back-desc">Python policy SLA drift auditor for ISMS controls, Chrome extension OAuth risk classifier, and RAG TPRM templates.</p>
+                                <p class="fc-back-desc">Python ISMS policy SLA drift auditor, OAuth risk classifier &amp; RAG TPRM kit.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Compliance Drift Auditor">Back ↺</button>
+                                    <span class="fc-stat">Python · RAG</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/Automated-Compliance-Auditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -980,32 +921,24 @@
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker">IoT Build</span>
-                                    <span class="fc-stat">Android TV</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Ambilight Macro Engine for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">Ambilight Macro Engine</h3>
-                                <p class="fc-hook">Low-latency TV ambient lighting with DRM fallback.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Kotlin</span>
-                                    <span>Cloud Run</span>
-                                    <span>Tuya v2</span>
-                                </div>
+                                <h3 class="fc-title">Ambilight Engine</h3>
+                                <p class="fc-hook">Android TV lighting + DRM fallback.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Ambilight Macro Engine" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">Kotlin · Tuya</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">IoT</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Ambilight Macro Engine back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">Ambilight Macro Engine</h3>
-                                <p class="fc-back-desc">Low-latency Kotlin Android TV + Cloud Run Tuya v2 ambient lighting engine with Widevine DRM pastel fallback.</p>
+                                <p class="fc-back-desc">Low-latency Kotlin Android TV + Cloud Run Tuya v2 engine with DRM fallback.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Ambilight Macro Engine">Back ↺</button>
+                                    <span class="fc-stat">Cloud Run</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/ambilight-macro-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -1017,32 +950,24 @@
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker">Vision AI</span>
-                                    <span class="fc-stat">v5.0</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Court Notes AI Coach for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">Court Notes AI Coach</h3>
-                                <p class="fc-hook">Multimodal badminton video &amp; rally analyzer.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Vision AI</span>
-                                    <span>Footwork</span>
-                                    <span>Rallies</span>
-                                </div>
+                                <h3 class="fc-title">Court Notes Coach</h3>
+                                <p class="fc-hook">Badminton video &amp; rally analyzer.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Court Notes AI Coach" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">v5.0</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">v5.0</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Court Notes AI Coach back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">Court Notes v5.0 AI Coach</h3>
-                                <p class="fc-back-desc">Multi-rate multimodal badminton video coaching analyzer covering footwork, shot selection, and rally reviews.</p>
+                                <p class="fc-back-desc">Multi-rate multimodal badminton video coach for footwork, shots &amp; rallies.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Court Notes AI Coach">Back ↺</button>
+                                    <span class="fc-stat">Multimodal</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/court-notes-ai-coach" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -1054,32 +979,24 @@
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker">GenAI Agent</span>
-                                    <span class="fc-stat">Auto-PR</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip DevFlowBot PR Agent for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">DevFlowBot PR Agent</h3>
-                                <p class="fc-hook">Email spec → Gemini code → QA → GitHub PR.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>Gemini</span>
-                                    <span>IMAP</span>
-                                    <span>QA Gates</span>
-                                </div>
+                                <h3 class="fc-title">DevFlowBot Agent</h3>
+                                <p class="fc-hook">Email spec → code → GitHub PR.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for DevFlowBot PR Agent" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">Gemini · QA</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">Agent</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip DevFlowBot PR Agent back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">DevFlowBot PR Agent</h3>
-                                <p class="fc-back-desc">Autonomous workflow listening to IMAP email specs, generating code via Gemini, running QA gates, and opening PRs.</p>
+                                <p class="fc-back-desc">Autonomous agent reading IMAP specs, coding via Gemini, running QA &amp; PRs.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for DevFlowBot PR Agent">Back ↺</button>
+                                    <span class="fc-stat">Auto-PR</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/DevFlowBot-Gemini-3-Pro-GitHubPR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                         </div>
@@ -1091,36 +1008,32 @@
                             <div class="fc-face fc-front">
                                 <div class="fc-top">
                                     <span class="fc-kicker">Design System</span>
-                                    <span class="fc-stat">v3.1 · 5 apps</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Agentic M3 Design System for details" aria-pressed="false" title="Details">↻</button>
                                 </div>
-                                <h3 class="fc-title">Agentic M3 Design System</h3>
-                                <p class="fc-hook">Dark/light tokens &amp; strict-CSP UI across 5 apps.</p>
-                                <div class="fc-tags" aria-label="Key topics">
-                                    <span>WCAG AA</span>
-                                    <span>Strict CSP</span>
-                                    <span>Tokens</span>
-                                </div>
+                                <h3 class="fc-title">Agentic M3 v3.1</h3>
+                                <p class="fc-hook">Strict-CSP tokens across 5 apps.</p>
                                 <div class="fc-foot">
-                                    <div class="fc-links">
-                                        <a class="fc-link-primary" href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                    </div>
-                                    <button type="button" class="fc-flip-btn" aria-label="Show details for Agentic M3 Design System" aria-pressed="false">Details ↻</button>
+                                    <span class="fc-stat">WCAG AA</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                             <div class="fc-face fc-back" aria-hidden="true">
                                 <div class="fc-top">
-                                    <span class="fc-kicker">Scope &amp; Outcome</span>
-                                    <span class="fc-stat">v3.1</span>
+                                    <span class="fc-kicker">Details</span>
+                                    <button type="button" class="fc-flip-btn" aria-label="Flip Agentic M3 Design System back" title="Back">↺</button>
                                 </div>
-                                <h3 class="fc-title">Agentic M3 Design System v3.1</h3>
-                                <p class="fc-back-desc">Canonical dark/light tokens, 4-pillar semantic palette, accessible switcher, and strict-CSP blueprints across 5 apps.</p>
+                                <p class="fc-back-desc">Dark/light tokens, 4-pillar palette, 9-dot switcher &amp; strict-CSP blueprints.</p>
                                 <div class="fc-foot">
-                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
-                                    <button type="button" class="fc-flip-btn" aria-label="Back to front for Agentic M3 Design System">Back ↺</button>
+                                    <span class="fc-stat">5 apps</span>
+                                    <a class="fc-link-primary" href="https://github.com/chinmay-dhok/design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                                 </div>
                             </div>
                         </div>
                     </article>
+                </div>
+
+                <div class="fc-more-row" id="fc-more-row">
+                    <button type="button" class="fc-more-btn" id="fc-more-btn" aria-expanded="false" aria-controls="fc-projects-grid">Show all 11 builds ↓</button>
                 </div>
             </div>
         </section>
