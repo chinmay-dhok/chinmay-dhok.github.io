@@ -154,15 +154,16 @@
     const loadState = () => {
         try {
             const raw = localStorage.getItem(STORAGE_SLOT);
-            if (!raw) return { name: '', answers: {}, fixed: {} };
+            if (!raw) return { lang: 'en', name: '', answers: {}, fixed: {} };
             const parsed = JSON.parse(raw);
             return {
+                lang: (parsed?.lang === 'mr' || parsed?.lang === 'hi') ? parsed.lang : 'en',
                 name: typeof parsed?.name === 'string' ? parsed.name.slice(0, 60) : '',
                 answers: isPlainObj(parsed?.answers) ? parsed.answers : {},
                 fixed: isPlainObj(parsed?.fixed) ? parsed.fixed : {}
             };
         } catch {
-            return { name: '', answers: {}, fixed: {} };
+            return { lang: 'en', name: '', answers: {}, fixed: {} };
         }
     };
 
@@ -173,6 +174,16 @@
     };
 
     let state = loadState();
+
+    const t = () => (state.lang !== 'en' && window.CS_I18N && window.CS_I18N[state.lang]) || null;
+    const pText = (pillar) => {
+        const dict = t();
+        return (dict && dict.pillars && dict.pillars[pillar.id]) || { title: pillar.title, short: pillar.shortLabel, sub: pillar.sub };
+    };
+    const qText = (q) => {
+        const dict = t();
+        return (dict && dict.questions && dict.questions[q.id]) || { title: q.title, detail: q.detail, fix: q.fix, path: q.path };
+    };
 
     const effectiveValue = (qId) => {
         if (state.fixed[qId]) return 'safe';
@@ -198,7 +209,7 @@
             });
             return {
                 id: p.id,
-                label: p.shortLabel,
+                label: pText(p).short,
                 color: p.color,
                 answered: pCount,
                 total: p.questions.length,
@@ -210,12 +221,13 @@
     };
 
     const tierForScore = (score, count) => {
-        if (!count) return { label: 'Start checking', color: 'var(--primary)' };
-        if (count < ALL_QUESTIONS.length) return { label: `In progress (${count}/${ALL_QUESTIONS.length})`, color: 'var(--primary)' };
-        if (score >= 85) return { label: 'Cyber-Ready Guardian', color: 'var(--c-code)' };
-        if (score >= 65) return { label: 'Solid Foundation', color: 'var(--c-cloud)' };
-        if (score >= 40) return { label: 'Quick Wins Waiting', color: 'var(--c-grc)' };
-        return { label: 'Priority Tune-Up', color: 'var(--c-app)' };
+        const d = t();
+        if (!count) return { label: d ? d.startChecking : 'Start checking', color: 'var(--primary)' };
+        if (count < ALL_QUESTIONS.length) return { label: d ? d.inProgress(count, ALL_QUESTIONS.length) : `In progress (${count}/${ALL_QUESTIONS.length})`, color: 'var(--primary)' };
+        if (score >= 85) return { label: d ? d.tierGuardian : 'Cyber-Ready Guardian', color: 'var(--c-code)' };
+        if (score >= 65) return { label: d ? d.tierSolid : 'Solid Foundation', color: 'var(--c-cloud)' };
+        if (score >= 40) return { label: d ? d.tierQuick : 'Quick Wins Waiting', color: 'var(--c-grc)' };
+        return { label: d ? d.tierTuneUp : 'Priority Tune-Up', color: 'var(--c-app)' };
     };
 
     const pillarsContainer = document.getElementById('cs-pillars-container');
@@ -234,8 +246,6 @@
     const saveCloudBtn = document.getElementById('cs-save-cloud-btn');
     const saveCloudLabel = document.getElementById('cs-save-cloud-label');
     const saveStatus = document.getElementById('cs-save-status');
-    const translateSelect = document.getElementById('cs-translate-select');
-    const translateBtn = document.getElementById('cs-translate-btn');
     const shareLabel = document.getElementById('cs-share-label');
     const askAegisBtn = document.getElementById('cs-ask-aegis-btn');
     const resetBtn = document.getElementById('cs-reset-btn');
@@ -244,13 +254,14 @@
         const { answeredCount, overall, pillarStats } = computeSummary();
         const tier = tierForScore(overall || 0, answeredCount);
 
-        if (progressPillEl) progressPillEl.textContent = `${answeredCount} / ${ALL_QUESTIONS.length} checked`;
+        const d = t();
+        if (progressPillEl) progressPillEl.textContent = `${answeredCount} / ${ALL_QUESTIONS.length} ${d ? d.checkedWord : 'checked'}`;
         if (tierLabelEl) {
             tierLabelEl.textContent = tier.label;
             tierLabelEl.style.color = answeredCount ? tier.color : '';
         }
         if (scoreValueEl) scoreValueEl.textContent = overall !== null ? String(overall) : '—';
-        if (scoreSubEl) scoreSubEl.textContent = overall !== null ? (answeredCount < ALL_QUESTIONS.length ? 'score so far' : 'out of 100') : 'out of 100';
+        if (scoreSubEl) scoreSubEl.textContent = overall !== null ? (answeredCount < ALL_QUESTIONS.length ? (d ? d.scoreSoFar : 'score so far') : (d ? d.scoreOutOf : 'out of 100')) : (d ? d.scoreOutOf : 'out of 100');
         if (gaugeFillEl) {
             const pct = overall !== null ? overall / 100 : 0;
             gaugeFillEl.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
@@ -289,23 +300,23 @@
             const remaining = gaps.filter((q) => !state.fixed[q.id]).length;
 
             if (!answeredCount) {
-                fixCountEl.textContent = 'Answer questions above';
+                fixCountEl.textContent = d ? d.fixAnswerAbove : 'Answer questions above';
                 const empty = el('div', { class: 'cs-fix-empty' });
                 empty.append(
-                    el('span', { class: 'material-symbols-rounded', 'aria-hidden': 'true' }, 'checklist'),
-                    el('span', {}, 'Tap any answer above to build your personalized 2-minute fix checklist. Only items you want to strengthen will appear here.')
+                    el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'checklist'),
+                    el('span', {}, d ? d.fixEmptyPrompt : 'Tap any answer above to build your personalized 2-minute fix checklist. Only items you want to strengthen will appear here.')
                 );
                 fixListEl.replaceChildren(empty);
             } else if (!gaps.length) {
-                fixCountEl.textContent = '0 fixes needed';
+                fixCountEl.textContent = d ? d.fixNoneNeeded : '0 fixes needed';
                 const empty = el('div', { class: 'cs-fix-empty' });
                 empty.append(
-                    el('span', { class: 'material-symbols-rounded', 'aria-hidden': 'true' }, 'verified_user'),
-                    el('span', {}, 'Awesome work! You marked every checked habit as Protected. Share this check with a parent or friend to help protect them too.')
+                    el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'verified_user'),
+                    el('span', {}, d ? d.fixAllGood : 'Awesome work! You marked every checked habit as Protected. Share this check with a parent or friend to help protect them too.')
                 );
                 fixListEl.replaceChildren(empty);
             } else {
-                fixCountEl.textContent = remaining ? `${remaining} quick fix${remaining === 1 ? '' : 'es'} left` : 'All fixes completed!';
+                fixCountEl.textContent = remaining ? (d ? d.fixLeft(remaining) : `${remaining} quick fix${remaining === 1 ? '' : 'es'} left`) : (d ? d.fixAllDone : 'All fixes completed!');
                 // Sort unfixed risks first, then partials, then fixed items
                 const sorted = gaps.slice().sort((a, b) => {
                     const fa = state.fixed[a.id] ? 2 : (state.answers[a.id] === 'risk' ? 0 : 1);
@@ -317,19 +328,22 @@
                     ...sorted.map((q) => {
                         const isFixed = Boolean(state.fixed[q.id]);
                         const isRisk = state.answers[q.id] === 'risk';
+                        const qt = qText(q);
+                        const plObj = PILLARS.find((pp) => pp.id === q.pillarId);
+                        const pShort = plObj ? pText(plObj).short : q.pillarTitle;
                         const card = el('article', { class: `cs-fix-card${isFixed ? ' is-fixed' : ''}` });
                         const sev = el(
                             'span',
                             { class: `cs-fix-severity ${isFixed ? 'is-done' : isRisk ? 'is-risk' : 'is-partial'}` },
-                            isFixed ? 'Fixed ✓' : (isRisk ? 'High impact' : 'Quick win')
+                            isFixed ? (d ? d.sevFixed : 'Fixed ✓') : (isRisk ? (d ? d.sevHigh : 'High impact') : (d ? d.sevQuick : 'Quick win'))
                         );
                         const body = el('div', { class: 'cs-fix-body' });
                         body.append(
-                            el('h3', {}, `${q.pillarTitle}: ${q.title}`),
-                            el('p', {}, q.fix),
-                            el('span', { class: 'cs-fix-path' }, q.path)
+                            el('h3', {}, `${pShort}: ${qt.title}`),
+                            el('p', {}, qt.fix),
+                            el('span', { class: 'cs-fix-path' }, qt.path)
                         );
-                        const btn = el('button', { type: 'button', class: 'cs-fix-toggle' }, isFixed ? 'Undo' : 'Mark Fixed ✓');
+                        const btn = el('button', { type: 'button', class: 'cs-fix-toggle' }, isFixed ? (d ? d.btnUndo : 'Undo') : (d ? d.btnMarkFixed : 'Mark Fixed ✓'));
                         btn.addEventListener('click', () => {
                             if (state.fixed[q.id]) delete state.fixed[q.id];
                             else state.fixed[q.id] = true;
@@ -354,28 +368,31 @@
 
             const head = el('div', { class: 'cs-pillar-group-head' });
             const headLeft = el('div', { class: 'cs-pillar-head-left' });
+            const pt = pText(pillar);
             const tile = el('span', { class: 'cs-pillar-icon-tile', 'aria-hidden': 'true' });
-            tile.appendChild(el('span', { class: 'material-symbols-rounded', 'aria-hidden': 'true' }, pillar.icon));
+            tile.appendChild(el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, pillar.icon));
             const titles = el('div');
-            titles.append(el('h2', { class: 'cs-pillar-title' }, pillar.title), el('p', { class: 'cs-pillar-sub' }, pillar.sub));
+            titles.append(el('h2', { class: 'cs-pillar-title' }, pt.title), el('p', { class: 'cs-pillar-sub' }, pt.sub));
             headLeft.append(tile, titles);
             head.append(headLeft, el('span', { id: `cs-badge-${pillar.id}`, class: 'cs-pillar-badge' }, `0/${pillar.questions.length}`));
 
             const qList = el('div', { class: 'cs-q-list' });
+            const d = t();
             pillar.questions.forEach((q) => {
                 qCounter += 1;
+                const qt = qText(q);
                 const item = el('div', { class: 'cs-q-item' });
                 const qHead = el('div', { class: 'cs-q-head' });
                 const copy = el('div', { class: 'cs-q-copy' });
-                copy.append(el('h3', {}, q.title), el('p', {}, q.detail));
+                copy.append(el('h3', {}, qt.title), el('p', {}, qt.detail));
                 qHead.append(el('span', { class: 'cs-q-num' }, String(qCounter).padStart(2, '0')), copy);
 
                 const curVal = effectiveValue(q.id);
-                const opts = el('div', { class: 'cs-opt-row', role: 'group', 'aria-label': q.title });
+                const opts = el('div', { class: 'cs-opt-row', role: 'group', 'aria-label': qt.title });
                 [
-                    { val: 'safe', label: '✅ Protected' },
-                    { val: 'partial', label: '⚠️ Not sure / Partly' },
-                    { val: 'risk', label: '🔴 Needs a fix' }
+                    { val: 'safe', label: d ? d.optSafe : '✅ Protected' },
+                    { val: 'partial', label: d ? d.optPartial : '⚠️ Not sure / Partly' },
+                    { val: 'risk', label: d ? d.optRisk : '🔴 Needs a fix' }
                 ].forEach((opt) => {
                     const selected = curVal === opt.val;
                     const btn = el(
@@ -429,15 +446,110 @@
         });
     }
 
-    if (translateSelect && translateBtn) {
-        const updateTranslateHref = () => {
-            const tl = String(translateSelect.value || 'mr').replace(/[^a-zA-Z-]/g, '') || 'mr';
-            const targetUrl = encodeURIComponent('https://chinmaydhok.com/cyber-safety');
-            translateBtn.href = `https://translate.google.com/translate?sl=en&tl=${encodeURIComponent(tl)}&u=${targetUrl}`;
-        };
-        translateSelect.addEventListener('change', updateTranslateHref);
-        updateTranslateHref();
-    }
+    const EN_STATIC = {
+        'cs-back-label': 'Back to Portfolio',
+        'cs-eyebrow': 'FREE COMMUNITY TOOL · 100% PRIVATE IN YOUR BROWSER',
+        'cs-title-start': 'Everyday Cyber ',
+        'cs-title-accent': 'Safety Check',
+        'cs-subtitle': 'A simple 90-second self-check for parents, students, friends, and small business owners. No signup, no server tracking — your answers stay strictly on your device and turn into an easy 2-minute fix checklist.',
+        'cs-lang-hint': 'More languages: use your browser’s Translate menu.',
+        'cs-chip-banking': 'Banking & UPI',
+        'cs-chip-social': 'WhatsApp & Social',
+        'cs-chip-accounts': 'Passwords & 2FA',
+        'cs-chip-scams': 'Scam & AI Shield',
+        'cs-score-kicker': 'Your Shield Score',
+        'cs-name-label-text': 'Your name ',
+        'cs-name-opt': '(optional — not mandatory)',
+        'cs-optin-text': 'Opt in to save my score & optional name to Chinmay’s private Cyber Safety log (no IP/email/cookies · auto-deleted after 90 days).',
+        'cs-save-cloud-label': 'Save Result (Optional)',
+        'cs-share-label': 'Copy Family Safety Card',
+        'cs-print-label': 'Save / Print Card',
+        'cs-ask-label': 'Ask Aegis about a message',
+        'cs-reset-btn': 'Reset check',
+        'cs-privacy-strong': '100% private:',
+        'cs-privacy-body': 'Answers are calculated inside your browser and saved only in your device’s localStorage so you can come back and tick off fixes.',
+        'cs-fix-kicker': 'Personalized Action Plan',
+        'cs-fix-heading-start': 'Your 2-minute ',
+        'cs-fix-heading-accent': 'fix checklist',
+        'cs-em-kicker': 'If Something Already Happened',
+        'cs-emergency-heading': 'First 15 minutes after a scam',
+        'cs-em-badge': 'Act fast · Freeze money first',
+        'cs-em1-t': '1. Stop & disconnect',
+        'cs-em1-d': 'Hang up immediately. Turn on Airplane mode if you installed any unknown app (.apk, AnyDesk, TeamViewer).',
+        'cs-em2-t': '2. Freeze your bank / cards',
+        'cs-em2-d': 'Call your bank’s official number from the back of your card to block UPI, debit/credit cards, and netbanking.',
+        'cs-em3-t': '3. Report within the golden hour',
+        'cs-em3-d': 'Save screenshots of transactions, phone numbers, and chats — early reports dramatically improve recovery odds.',
+        'cs-em4-t': '4. Change passwords from a clean phone',
+        'cs-em4-d': 'Reset your primary email, WhatsApp PIN, and banking passwords on a trusted device, and turn on 2-Step Verification.',
+        'cs-hl-india': 'INDIA · HELPLINE 1930',
+        'cs-hl-india-sub': 'Call 1930 immediately for UPI / bank fraud'
+    };
+
+    const applyStaticLang = () => {
+        const d = t();
+        document.documentElement.lang = state.lang;
+        const map = d ? {
+            'cs-back-label': d.back,
+            'cs-eyebrow': d.eyebrow,
+            'cs-title-start': d.titleStart,
+            'cs-title-accent': d.titleAccent,
+            'cs-subtitle': d.subtitle,
+            'cs-lang-hint': d.langHint,
+            'cs-chip-banking': d.chipBanking,
+            'cs-chip-social': d.chipSocial,
+            'cs-chip-accounts': d.chipAccounts,
+            'cs-chip-scams': d.chipScams,
+            'cs-score-kicker': d.scoreKicker,
+            'cs-name-label-text': d.nameLabel,
+            'cs-name-opt': d.nameOpt,
+            'cs-optin-text': d.optinText,
+            'cs-save-cloud-label': d.saveBtn,
+            'cs-share-label': d.shareBtn,
+            'cs-print-label': d.printBtn,
+            'cs-ask-label': d.askBtn,
+            'cs-reset-btn': d.resetBtn,
+            'cs-privacy-strong': d.privacyStrong,
+            'cs-privacy-body': d.privacyBody,
+            'cs-fix-kicker': d.fixKicker,
+            'cs-fix-heading-start': d.fixHeadingStart,
+            'cs-fix-heading-accent': d.fixHeadingAccent,
+            'cs-em-kicker': d.emKicker,
+            'cs-emergency-heading': d.emHeading,
+            'cs-em-badge': d.emBadge,
+            'cs-em1-t': d.em1t,
+            'cs-em1-d': d.em1d,
+            'cs-em2-t': d.em2t,
+            'cs-em2-d': d.em2d,
+            'cs-em3-t': d.em3t,
+            'cs-em3-d': d.em3d,
+            'cs-em4-t': d.em4t,
+            'cs-em4-d': d.em4d,
+            'cs-hl-india': d.hlIndia,
+            'cs-hl-india-sub': d.hlIndiaSub
+        } : EN_STATIC;
+        Object.entries(map).forEach(([id, txt]) => {
+            const node = document.getElementById(id);
+            if (node && typeof txt === 'string') node.textContent = txt;
+        });
+        if (nameInput) nameInput.placeholder = d ? d.namePlaceholder : 'Add name to personalize or share';
+        document.querySelectorAll('.cs-lang-pill').forEach((btn) => {
+            const active = btn.dataset.lang === state.lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+    };
+
+    document.querySelectorAll('.cs-lang-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const lang = btn.dataset.lang;
+            state.lang = (lang === 'mr' || lang === 'hi') ? lang : 'en';
+            saveState();
+            applyStaticLang();
+            renderQuestions();
+            renderScoreAndFixes();
+        });
+    });
 
     if (printBtn) {
         printBtn.addEventListener('click', () => window.print());
@@ -446,25 +558,28 @@
     if (saveCloudBtn && saveStatus) {
         saveCloudBtn.addEventListener('click', async () => {
             if (!optinCheck || !optinCheck.checked) {
+                const d = t();
                 saveStatus.hidden = false;
-                saveStatus.textContent = 'Check the opt-in box above if you want to save your score (totally optional).';
+                saveStatus.textContent = d ? d.needConsentMsg : 'Check the opt-in box above if you want to save your score (totally optional).';
                 return;
             }
             const { answeredCount, overall, pillarStats } = computeSummary();
             if (answeredCount < 1 || overall === null) {
+                const d = t();
                 saveStatus.hidden = false;
-                saveStatus.textContent = 'Answer at least 1 habit check first, then click Save Result.';
+                saveStatus.textContent = d ? d.needAnswerMsg : 'Answer at least 1 habit check first, then click Save Result.';
                 return;
             }
+            const d = t();
             const tier = tierForScore(overall, answeredCount);
             const pillarScores = {};
             pillarStats.forEach((ps) => {
                 if (typeof ps.avg === 'number') pillarScores[ps.id] = Math.round(ps.avg);
             });
             saveCloudBtn.disabled = true;
-            if (saveCloudLabel) saveCloudLabel.textContent = 'Saving…';
+            if (saveCloudLabel) saveCloudLabel.textContent = d ? d.savingBtn : 'Saving…';
             saveStatus.hidden = false;
-            saveStatus.textContent = 'Saving opted-in result…';
+            saveStatus.textContent = d ? d.savingBtn : 'Saving opted-in result…';
             try {
                 const res = await fetch('https://analytics.chinmaydhok.com/cyber-safety-save', {
                     method: 'POST',
@@ -480,8 +595,8 @@
                 });
                 const body = await res.json().catch(() => ({}));
                 if (!res.ok || !body.ok) throw new Error(body.error || `HTTP ${res.status}`);
-                saveStatus.textContent = 'Saved! Stored in a separate table (zero IP/email/cookies) and auto-deleted after 90 days.';
-                if (saveCloudLabel) saveCloudLabel.textContent = 'Saved ✓';
+                saveStatus.textContent = d ? d.savedOkMsg : 'Saved! Stored in a separate table (zero IP/email/cookies) and auto-deleted after 90 days.';
+                if (saveCloudLabel) saveCloudLabel.textContent = d ? d.savedBtn : 'Saved ✓';
             } catch (err) {
                 saveStatus.textContent = `Could not save right now (${err.message || 'network error'}). Your score stays saved locally in this browser.`;
                 if (saveCloudLabel) saveCloudLabel.textContent = 'Save Result (Optional)';
@@ -533,7 +648,7 @@
 
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-            state = { name: '', answers: {}, fixed: {} };
+            state = { lang: state.lang || 'en', name: '', answers: {}, fixed: {} };
             if (nameInput) nameInput.value = '';
             saveState();
             syncQuestionSelections();
@@ -541,6 +656,7 @@
         });
     }
 
+    applyStaticLang();
     renderQuestions();
     renderScoreAndFixes();
 })();
