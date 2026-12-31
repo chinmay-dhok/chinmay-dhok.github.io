@@ -7,7 +7,7 @@
 (() => {
     'use strict';
 
-    const STORAGE_SLOT = 'cd_cyber_safety_v3';
+    const STORAGE_SLOT = 'cd_cyber_safety_v4';
     const CIRCUMFERENCE = 2 * Math.PI * 60; // 376.99
     const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -323,9 +323,36 @@
 
     const defaultQueue = () => CARDS.map((c) => c.id);
 
+    const cryptoShuffle = (arr) => {
+        const out = arr.slice();
+        const buf = new Uint32Array(1);
+        for (let i = out.length - 1; i > 0; i -= 1) {
+            window.crypto.getRandomValues(buf);
+            const j = buf[0] % (i + 1);
+            const tmp = out[i];
+            out[i] = out[j];
+            out[j] = tmp;
+        }
+        return out;
+    };
+
+    const buildOptionOrder = () => {
+        const order = {};
+        CARDS.forEach((c) => { order[c.id] = cryptoShuffle([0, 1, 2]); });
+        return order;
+    };
+
+    const getOrderedOptions = (card, options) => {
+        const seq = Array.isArray(state.optionOrder?.[card.id]) && state.optionOrder[card.id].length === options.length
+            ? state.optionOrder[card.id]
+            : options.map((_, i) => i);
+        return seq.map((idx) => options[idx]).filter(Boolean);
+    };
+
     const freshState = (lang = 'en') => ({
         lang,
         queue: defaultQueue(),
+        optionOrder: buildOptionOrder(),
         pos: 0,
         answers: {},     // latest choice per card id: 'safe' | 'partial' | 'risk'
         fixed: {},       // habit/scenario ids user marked fixed on results
@@ -345,9 +372,14 @@
                 ? p.queue
                 : defaultQueue();
             const pos = Number.isInteger(p?.pos) ? Math.min(Math.max(p.pos, 0), q.length) : 0;
+            const optOrd = isPlainObj(p?.optionOrder) ? p.optionOrder : buildOptionOrder();
+            CARDS.forEach((c) => {
+                if (!Array.isArray(optOrd[c.id]) || optOrd[c.id].length !== 3) optOrd[c.id] = cryptoShuffle([0, 1, 2]);
+            });
             return {
                 lang: (p?.lang === 'mr' || p?.lang === 'hi') ? p.lang : 'en',
                 queue: q,
+                optionOrder: optOrd,
                 pos,
                 answers: isPlainObj(p?.answers) ? p.answers : {},
                 fixed: isPlainObj(p?.fixed) ? p.fixed : {},
@@ -686,9 +718,9 @@
             if (hintOpen) promptWrap.appendChild(el('div', { class: 'cs-hint-box' }, ct.hint));
         }
 
-        // Clear choices inside the card
+        // Clear shuffled choices inside the card
         const choices = el('div', { class: 'cs-choices', role: 'group', 'aria-label': ct.prompt });
-        ct.options.forEach((opt, idx) => {
+        getOrderedOptions(card, ct.options).forEach((opt, idx) => {
             const isPicked = currentPicked === opt.val;
             const classes = ['cs-choice-btn'];
             if (currentPicked) {
@@ -888,9 +920,23 @@
         center.append(el('strong', {}, String(overall)), el('span', {}, '/ 100'));
         gauge.append(svg, center);
 
+        const preparedEl = el('p', { class: 'cs-prepared-for', hidden: !(state.name || '').trim() });
+        const syncPreparedText = () => {
+            const nm = (state.name || '').trim();
+            if (nm) {
+                preparedEl.hidden = false;
+                preparedEl.textContent = dict ? dict.preparedFor(nm) : `Customized for ${nm}`;
+            } else {
+                preparedEl.hidden = true;
+                preparedEl.textContent = '';
+            }
+        };
+        syncPreparedText();
+
         const sum = el('div', { class: 'cs-results-summary' });
         sum.append(
             el('p', { class: 'cs-kicker' }, dict ? dict.resultsKicker : 'Test Complete'),
+            preparedEl,
             el('h2', {}, tier.label),
             el('p', {}, unfixed.length
                 ? (dict ? dict.resultsSub(nailed.length, unfixed.length) : `You nailed ${nailed.length} out of ${CARDS.length}. Below are ${unfixed.length} easy 2-minute steps to protect the rest.`)
@@ -954,6 +1000,7 @@
                 el('span', {}, dict ? dict.retryMissedBtn(unfixed.length) : `Retry Missed (${unfixed.length})`)
             );
             retryBtn.addEventListener('click', () => {
+                unfixed.forEach((c) => { state.optionOrder[c.id] = cryptoShuffle([0, 1, 2]); });
                 state.queue = unfixed.map((c) => c.id);
                 state.pos = 0;
                 state.isRetryRun = true;
@@ -987,7 +1034,83 @@
         });
         primary.append(dlBtn, shBtn, retakeBtn);
 
-        inner.append(hero, bars, primary);
+        // Visible Personalize Shield Card + Optional Permission to Save (zero hidden details!)
+        const pBox = el('div', { class: 'cs-personalize-box' });
+        const pHead = el('div', { class: 'cs-personalize-head' });
+        pHead.append(
+            el('strong', {}, dict ? dict.personalizeTitle : 'Personalize your Shield Card (optional)'),
+            el('span', {}, dict ? dict.personalizeSub : 'Add your name to customize your result & downloadable PNG card instantly.')
+        );
+
+        const pRow = el('div', { class: 'cs-personalize-row' });
+        const nInput = el('input', {
+            id: 'cs-participant-name',
+            class: 'cs-name-input',
+            type: 'text',
+            maxlength: '60',
+            'aria-label': dict ? dict.nameLabel : 'Your name (optional)',
+            placeholder: dict ? dict.namePlaceholder : 'Enter your name for your Shield Card',
+            value: state.name || ''
+        });
+        nInput.addEventListener('input', () => {
+            state.name = nInput.value.trim().slice(0, 60);
+            syncPreparedText();
+            saveState();
+        });
+
+        const saveBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm' }, dict ? dict.saveBtn : 'Save Result');
+        pRow.append(nInput, saveBtn);
+
+        const optLbl = el('label', { class: 'cs-optin-row', for: 'cs-optin-save' });
+        const optCb = el('input', { id: 'cs-optin-save', type: 'checkbox', checked: optinChecked });
+        optCb.addEventListener('change', () => { optinChecked = optCb.checked; });
+        optLbl.append(
+            optCb,
+            el('span', {}, dict ? dict.optinText : 'Permission to save my name & score in Chinmay’s private Cyber Safety log (optional · zero IP/email/cookies · auto-deleted after 90 days).')
+        );
+
+        const statusEl = el('p', { class: 'cs-save-status', role: 'status', 'aria-live': 'polite', hidden: !saveFeedback }, saveFeedback);
+        saveBtn.addEventListener('click', async () => {
+            const cur = d();
+            if (!optCb.checked) {
+                saveFeedback = cur ? cur.needConsentMsg : 'Check the permission box above if you want to save (totally optional — you can still download your card without saving!).';
+                statusEl.hidden = false;
+                statusEl.textContent = saveFeedback;
+                return;
+            }
+            const pillarScores = {};
+            pillarStats.forEach((ps) => { pillarScores[ps.id] = ps.pct; });
+            saveBtn.disabled = true;
+            saveBtn.textContent = cur ? cur.savingBtn : 'Saving…';
+            try {
+                const res = await fetch('https://analytics.chinmaydhok.com/cyber-safety-save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        consent: true,
+                        display_name: (state.name || '').trim().slice(0, 60),
+                        score: overall,
+                        tier: tier.label,
+                        answered_count: answered,
+                        pillar_scores: pillarScores
+                    })
+                });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || !body.ok) throw new Error(body.error || `HTTP ${res.status}`);
+                saveFeedback = cur ? cur.savedOkMsg : 'Saved! Stored without IP/email/cookies and auto-deleted after 90 days.';
+                saveBtn.textContent = cur ? cur.savedBtn : 'Saved ✓';
+            } catch (err) {
+                saveFeedback = `Could not save right now (${err.message || 'network error'}). Your card stays saved on this device.`;
+                saveBtn.textContent = cur ? cur.saveBtn : 'Save Result';
+            } finally {
+                statusEl.hidden = false;
+                statusEl.textContent = saveFeedback;
+                saveBtn.disabled = false;
+            }
+        });
+
+        pBox.append(pHead, pRow, optLbl, statusEl);
+        inner.append(hero, bars, pBox, primary);
 
         // Fixes section (only missed/not-yet cards)
         if (gaps.length) {
@@ -1035,91 +1158,17 @@
             inner.appendChild(nBlk);
         }
 
-        // One calm collapsed disclosure for optional name, 90-day D1 save, print, Aegis
-        const details = el('details', { class: 'cs-more-details', open: moreOpen });
-        details.addEventListener('toggle', () => { moreOpen = details.open; });
-        details.appendChild(el('summary', {}, dict ? dict.moreOptions : 'More options: Save score, add name, print or ask Aegis ▾'));
-
-        const mBody = el('div', { class: 'cs-more-body' });
-        const nLbl = el('label', { class: 'cs-name-label', for: 'cs-participant-name' }, dict ? dict.nameLabel : 'Your name (optional)');
-        const nInput = el('input', {
-            id: 'cs-participant-name',
-            class: 'cs-name-input',
-            type: 'text',
-            maxlength: '60',
-            placeholder: dict ? dict.namePlaceholder : 'Add name to personalize card',
-            value: state.name || ''
-        });
-        nInput.addEventListener('input', () => {
-            state.name = nInput.value.trim().slice(0, 60);
-            saveState();
-        });
-
-        const optLbl = el('label', { class: 'cs-optin-row', for: 'cs-optin-save' });
-        const optCb = el('input', { id: 'cs-optin-save', type: 'checkbox', checked: optinChecked });
-        optCb.addEventListener('change', () => { optinChecked = optCb.checked; });
-        optLbl.append(
-            optCb,
-            el('span', {}, dict ? dict.optinText : 'Opt in to save my score & optional name to Chinmay’s private Cyber Safety log (no IP/email/cookies · auto-deleted after 90 days).')
-        );
-
-        const mActions = el('div', { class: 'cs-more-actions' });
-        const saveBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm' }, dict ? dict.saveBtn : 'Save Result');
-        const statusEl = el('p', { class: 'cs-save-status', role: 'status', 'aria-live': 'polite', hidden: !saveFeedback }, saveFeedback);
-
-        saveBtn.addEventListener('click', async () => {
-            const cur = d();
-            if (!optCb.checked) {
-                saveFeedback = cur ? cur.needConsentMsg : 'Check the opt-in box above first (totally optional).';
-                statusEl.hidden = false;
-                statusEl.textContent = saveFeedback;
-                return;
-            }
-            const pillarScores = {};
-            pillarStats.forEach((ps) => { pillarScores[ps.id] = ps.pct; });
-            saveBtn.disabled = true;
-            saveBtn.textContent = cur ? cur.savingBtn : 'Saving…';
-            try {
-                const res = await fetch('https://analytics.chinmaydhok.com/cyber-safety-save', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        consent: true,
-                        display_name: (state.name || '').trim().slice(0, 60),
-                        score: overall,
-                        tier: tier.label,
-                        answered_count: answered,
-                        pillar_scores: pillarScores
-                    })
-                });
-                const body = await res.json().catch(() => ({}));
-                if (!res.ok || !body.ok) throw new Error(body.error || `HTTP ${res.status}`);
-                saveFeedback = cur ? cur.savedOkMsg : 'Saved! Stored without IP/email/cookies and auto-deleted after 90 days.';
-                saveBtn.textContent = cur ? cur.savedBtn : 'Saved ✓';
-            } catch (err) {
-                saveFeedback = `Could not save right now (${err.message || 'network error'}). Your score stays saved on this device.`;
-                saveBtn.textContent = cur ? cur.saveBtn : 'Save Result';
-            } finally {
-                statusEl.hidden = false;
-                statusEl.textContent = saveFeedback;
-                saveBtn.disabled = false;
-            }
-        });
-
-        const printBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm' }, dict ? dict.printBtn : 'Print');
+        const quiet = el('div', { class: 'cs-quiet-links' });
+        const printBtn = el('button', { type: 'button', class: 'cs-text-btn' }, dict ? dict.printBtn : 'Print card');
         printBtn.addEventListener('click', () => window.print());
-
-        const aegisBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm' }, dict ? dict.askBtn : 'Ask Aegis');
+        const aegisBtn = el('button', { type: 'button', class: 'cs-text-btn' }, dict ? dict.askBtn : 'Ask Aegis about a message');
         aegisBtn.addEventListener('click', () => {
             window.dispatchEvent(new CustomEvent('secbot:open', {
                 detail: { tab: 'ask', prompt: 'How can I spot a UPI, WhatsApp, or Digital Arrest scam?' }
             }));
         });
-
-        mActions.append(saveBtn, printBtn, aegisBtn);
-        mBody.append(nLbl, nInput, optLbl, mActions, statusEl);
-        details.appendChild(mBody);
-        inner.appendChild(details);
+        quiet.append(printBtn, aegisBtn);
+        inner.appendChild(quiet);
 
         // Funnel CTA into the full 24-card interactive lab on CyberSkills Academy
         const cta = el('div', { class: 'cs-academy-cta' });
@@ -1221,7 +1270,7 @@
         const card = findCard(state.queue[state.pos]);
         const ct = cText(card);
         if (!currentPicked && ['1', '2', '3'].includes(e.key)) {
-            const opt = ct.options[Number(e.key) - 1];
+            const opt = getOrderedOptions(card, ct.options)[Number(e.key) - 1];
             if (opt) handlePick(card, opt.val, Boolean(state.isRetryRun));
         } else if (currentPicked && (e.key === 'ArrowRight' || (e.key === 'Enter' && target.tagName !== 'BUTTON'))) {
             advanceCard();
