@@ -234,6 +234,8 @@
     const saveCloudBtn = document.getElementById('cs-save-cloud-btn');
     const saveCloudLabel = document.getElementById('cs-save-cloud-label');
     const saveStatus = document.getElementById('cs-save-status');
+    const translateSelect = document.getElementById('cs-translate-select');
+    const translateBtn = document.getElementById('cs-translate-btn');
     const shareLabel = document.getElementById('cs-share-label');
     const askAegisBtn = document.getElementById('cs-ask-aegis-btn');
     const resetBtn = document.getElementById('cs-reset-btn');
@@ -425,6 +427,16 @@
             state.name = nameInput.value.trim().slice(0, 60);
             saveState();
         });
+    }
+
+    if (translateSelect && translateBtn) {
+        const updateTranslateHref = () => {
+            const tl = String(translateSelect.value || 'mr').replace(/[^a-zA-Z-]/g, '') || 'mr';
+            const targetUrl = encodeURIComponent('https://chinmaydhok.com/cyber-safety');
+            translateBtn.href = `https://translate.google.com/translate?sl=en&tl=${encodeURIComponent(tl)}&u=${targetUrl}`;
+        };
+        translateSelect.addEventListener('change', updateTranslateHref);
+        updateTranslateHref();
     }
 
     if (printBtn) {
