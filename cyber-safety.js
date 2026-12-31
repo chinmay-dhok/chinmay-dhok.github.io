@@ -230,6 +230,10 @@
     const shareBtn = document.getElementById('cs-share-btn');
     const printBtn = document.getElementById('cs-print-btn');
     const nameInput = document.getElementById('cs-participant-name');
+    const optinCheck = document.getElementById('cs-optin-save');
+    const saveCloudBtn = document.getElementById('cs-save-cloud-btn');
+    const saveCloudLabel = document.getElementById('cs-save-cloud-label');
+    const saveStatus = document.getElementById('cs-save-status');
     const shareLabel = document.getElementById('cs-share-label');
     const askAegisBtn = document.getElementById('cs-ask-aegis-btn');
     const resetBtn = document.getElementById('cs-reset-btn');
@@ -425,6 +429,54 @@
 
     if (printBtn) {
         printBtn.addEventListener('click', () => window.print());
+    }
+
+    if (saveCloudBtn && saveStatus) {
+        saveCloudBtn.addEventListener('click', async () => {
+            if (!optinCheck || !optinCheck.checked) {
+                saveStatus.hidden = false;
+                saveStatus.textContent = 'Check the opt-in box above if you want to save your score (totally optional).';
+                return;
+            }
+            const { answeredCount, overall, pillarStats } = computeSummary();
+            if (answeredCount < 1 || overall === null) {
+                saveStatus.hidden = false;
+                saveStatus.textContent = 'Answer at least 1 habit check first, then click Save Result.';
+                return;
+            }
+            const tier = tierForScore(overall, answeredCount);
+            const pillarScores = {};
+            pillarStats.forEach((ps) => {
+                if (typeof ps.avg === 'number') pillarScores[ps.id] = Math.round(ps.avg);
+            });
+            saveCloudBtn.disabled = true;
+            if (saveCloudLabel) saveCloudLabel.textContent = 'Saving…';
+            saveStatus.hidden = false;
+            saveStatus.textContent = 'Saving opted-in result…';
+            try {
+                const res = await fetch('https://analytics.chinmaydhok.com/cyber-safety-save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        consent: true,
+                        display_name: (state.name || '').trim().slice(0, 60),
+                        score: Math.round(overall),
+                        tier: tier.label,
+                        answered_count: answeredCount,
+                        pillar_scores: pillarScores
+                    })
+                });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || !body.ok) throw new Error(body.error || `HTTP ${res.status}`);
+                saveStatus.textContent = 'Saved! Stored in a separate table (zero IP/email/cookies) and auto-deleted after 90 days.';
+                if (saveCloudLabel) saveCloudLabel.textContent = 'Saved ✓';
+            } catch (err) {
+                saveStatus.textContent = `Could not save right now (${err.message || 'network error'}). Your score stays saved locally in this browser.`;
+                if (saveCloudLabel) saveCloudLabel.textContent = 'Save Result (Optional)';
+            } finally {
+                saveCloudBtn.disabled = false;
+            }
+        });
     }
 
     if (shareBtn && shareLabel) {
