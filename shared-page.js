@@ -382,8 +382,12 @@
                 e.preventDefault();
                 items[items.length - 1].focus();
             } else if (e.key === 'Tab') {
-                e.preventDefault();
-                setOpen(false, true);
+                if (e.shiftKey) {
+                    e.preventDefault();
+                    setOpen(false, true);
+                } else {
+                    setOpen(false, false);
+                }
             } else if (e.key === 'Escape') {
                 e.preventDefault();
                 setOpen(false, true);
@@ -396,6 +400,42 @@
             if (e.key === 'Escape' && !menu.hidden) setOpen(false, true);
         });
     }
+
+    // Normalize target="_blank" on mobile/PWA/Android so links stay inside the active window
+    const isMobileOrAppNow = () =>
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true ||
+        window.matchMedia('(max-width: 860px)').matches ||
+        /ChinmayOSAndroid/i.test(navigator.userAgent);
+    const stripBlank = (root = document) => {
+        if (!isMobileOrAppNow() || !root.querySelectorAll) return;
+        root.querySelectorAll('a[target="_blank"]').forEach((a) => {
+            a.removeAttribute('target');
+            if (!a.getAttribute('rel')) a.setAttribute('rel', 'noopener noreferrer');
+        });
+    };
+    stripBlank(document);
+    if ('MutationObserver' in window && document.body) {
+        new MutationObserver((records) => {
+            if (!isMobileOrAppNow()) return;
+            for (const rec of records) {
+                for (const n of rec.addedNodes) {
+                    if (n.nodeType !== 1) continue;
+                    if (n.tagName === 'A' && n.getAttribute('target') === '_blank') {
+                        n.removeAttribute('target');
+                        if (!n.getAttribute('rel')) n.setAttribute('rel', 'noopener noreferrer');
+                    } else {
+                        stripBlank(n);
+                    }
+                }
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+    document.addEventListener('click', (e) => {
+        if (!isMobileOrAppNow()) return;
+        const a = e.target && e.target.closest ? e.target.closest('a[target="_blank"]') : null;
+        if (a) a.removeAttribute('target');
+    }, true);
 
     const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandaloneApp && !document.getElementById('eco-dock')) {

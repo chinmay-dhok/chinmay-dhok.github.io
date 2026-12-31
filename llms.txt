@@ -3,6 +3,8 @@
 
 ## Primary Pages
 - Home & Portfolio Console: https://chinmaydhok.com/
+- Chinmay Ecosystem OS Launcher: https://app.chinmaydhok.com/
+- Live Ecosystem Status & Uptime (24/7): https://status.chinmaydhok.com/
 - Strategic Security & AI Playbook: https://chinmaydhok.com/strategic-playbook
 - Job Prep Studio (DNS/DMARC Lookup): https://chinmaydhok.com/job-prep
 - Executive Cover Letter: https://chinmaydhok.com/cover-letter
