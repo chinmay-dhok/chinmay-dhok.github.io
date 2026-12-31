@@ -154,14 +154,15 @@
     const loadState = () => {
         try {
             const raw = localStorage.getItem(STORAGE_SLOT);
-            if (!raw) return { answers: {}, fixed: {} };
+            if (!raw) return { name: '', answers: {}, fixed: {} };
             const parsed = JSON.parse(raw);
             return {
+                name: typeof parsed?.name === 'string' ? parsed.name.slice(0, 60) : '',
                 answers: isPlainObj(parsed?.answers) ? parsed.answers : {},
                 fixed: isPlainObj(parsed?.fixed) ? parsed.fixed : {}
             };
         } catch {
-            return { answers: {}, fixed: {} };
+            return { name: '', answers: {}, fixed: {} };
         }
     };
 
@@ -227,6 +228,8 @@
     const fixListEl = document.getElementById('cs-fix-list');
     const fixCountEl = document.getElementById('cs-fix-count');
     const shareBtn = document.getElementById('cs-share-btn');
+    const printBtn = document.getElementById('cs-print-btn');
+    const nameInput = document.getElementById('cs-participant-name');
     const shareLabel = document.getElementById('cs-share-label');
     const askAegisBtn = document.getElementById('cs-ask-aegis-btn');
     const resetBtn = document.getElementById('cs-reset-btn');
@@ -412,15 +415,29 @@
         });
     };
 
+    if (nameInput) {
+        nameInput.value = state.name || '';
+        nameInput.addEventListener('input', () => {
+            state.name = nameInput.value.trim().slice(0, 60);
+            saveState();
+        });
+    }
+
+    if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+    }
+
     if (shareBtn && shareLabel) {
         shareBtn.addEventListener('click', async () => {
             const { answeredCount, overall } = computeSummary();
             const tier = tierForScore(overall || 0, answeredCount);
+            const cleanName = (state.name || '').trim();
+            const namePrefix = cleanName ? `${cleanName} — ` : '';
             const scoreLine = answeredCount === ALL_QUESTIONS.length && overall !== null
-                ? `My Everyday Cyber Safety Score: ${overall}/100 (${tier.label})`
+                ? `${namePrefix}Everyday Cyber Safety Score: ${overall}/100 (${tier.label})`
                 : (answeredCount > 0
-                    ? `Everyday Cyber Safety Check (${answeredCount}/${ALL_QUESTIONS.length} habits checked so far)`
-                    : 'Free 90-second Everyday Cyber Safety Check (100% private)');
+                    ? `${namePrefix}Everyday Cyber Safety Check (${answeredCount}/${ALL_QUESTIONS.length} habits checked so far)`
+                    : `${namePrefix}Free 90-second Everyday Cyber Safety Check (100% private)`);
             const msg = [
                 scoreLine,
                 '',
@@ -452,7 +469,8 @@
 
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-            state = { answers: {}, fixed: {} };
+            state = { name: '', answers: {}, fixed: {} };
+            if (nameInput) nameInput.value = '';
             saveState();
             syncQuestionSelections();
             renderScoreAndFixes();
