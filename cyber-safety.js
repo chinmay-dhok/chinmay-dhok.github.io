@@ -1,5 +1,6 @@
 /* ==========================================================================
    Everyday Cyber Safety Check — 100% Client-Side, Strict CSP, Zero Tracking
+   Guided Quiz + All-12 Checklist + Spot-the-Scam + Downloadable PNG Card
    Stores only optional progress & fixed flags under localStorage cd_cyber_safety_v1
    ========================================================================== */
 (() => {
@@ -7,6 +8,7 @@
 
     const STORAGE_SLOT = 'cd_cyber_safety_v1';
     const CIRCUMFERENCE = 2 * Math.PI * 64; // 402.12
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const PILLARS = [
         {
@@ -16,6 +18,7 @@
             sub: 'Stop instant payment traps & unauthorized card charges',
             icon: 'account_balance_wallet',
             color: 'var(--c-code)',
+            hex: '#81c995',
             questions: [
                 {
                     id: 'upi-pin',
@@ -47,6 +50,7 @@
             sub: 'Prevent account takeovers, impersonation & hacked-friend links',
             icon: 'chat',
             color: 'var(--c-cloud)',
+            hex: '#8ab4f8',
             questions: [
                 {
                     id: 'wa-pin',
@@ -78,6 +82,7 @@
             sub: 'Protect your master email key and lock down your phone/laptop',
             icon: 'passkey',
             color: 'var(--c-ai)',
+            hex: '#c58af9',
             questions: [
                 {
                     id: 'email-2fa',
@@ -109,6 +114,7 @@
             sub: 'Spot high-pressure video calls, voice clones & malicious apps',
             icon: 'shield_lock',
             color: 'var(--c-app)',
+            hex: '#f28b82',
             questions: [
                 {
                     id: 'digital-arrest',
@@ -135,7 +141,47 @@
         }
     ];
 
-    const ALL_QUESTIONS = PILLARS.flatMap((p) => p.questions.map((q) => ({ ...q, pillarId: p.id, pillarTitle: p.shortLabel, color: p.color })));
+    const EN_SCAMS = [
+        {
+            id: 'upi-cashback',
+            channel: 'SMS / WhatsApp',
+            sender: '+91 98XX-XX4120',
+            title: '₹4,500 Cashback Collect Request',
+            message: 'Congrats! You won ₹4,500 cashback. Tap the link and enter your UPI PIN right now to receive the money directly in your bank.',
+            answer: 'scam',
+            explain: 'You NEVER enter your UPI PIN to receive money. A UPI PIN only authorizes money leaving your account.',
+            flags: ['PIN to receive', 'Prize urgency', 'Unknown sender']
+        },
+        {
+            id: 'digital-arrest',
+            channel: 'Video Call',
+            sender: 'Unknown · "Crime Branch"',
+            title: 'Fake "Digital Arrest" Threat',
+            message: 'A suspicious parcel linked to your ID was seized. Stay on this video call and transfer ₹50,000 as a refundable verification deposit.',
+            answer: 'scam',
+            explain: 'Real police, CBI, or customs never conduct arrests over WhatsApp/Skype or demand verification transfers.',
+            flags: ['Fear & urgency', 'Video arrest', 'Money transfer demand']
+        },
+        {
+            id: 'real-bank-alert',
+            channel: 'Official Bank SMS',
+            sender: 'AX-HDFCBK',
+            title: 'Card Spend Transaction Alert',
+            message: 'Alert: Rs 1,200 spent on card XX4821. Not you? Block immediately inside your official bank app or call the number on the back of your card. Do NOT share OTP.',
+            answer: 'safe',
+            explain: 'No suspicious link, no OTP request, and no pressure — it directs you to your own official app and card helpline.',
+            flags: ['No link', 'No OTP ask', 'Official app advice']
+        }
+    ];
+
+    const ALL_QUESTIONS = PILLARS.flatMap((p) => p.questions.map((q) => ({
+        ...q,
+        pillarId: p.id,
+        pillarTitle: p.shortLabel,
+        pillarIcon: p.icon,
+        color: p.color,
+        hex: p.hex
+    })));
 
     const el = (tag, attrs = {}, text) => {
         const node = document.createElement(tag);
@@ -154,16 +200,20 @@
     const loadState = () => {
         try {
             const raw = localStorage.getItem(STORAGE_SLOT);
-            if (!raw) return { lang: 'en', name: '', answers: {}, fixed: {} };
+            if (!raw) return { lang: 'en', mode: 'guided', currentIdx: 0, name: '', answers: {}, fixed: {}, scamAnswers: {} };
             const parsed = JSON.parse(raw);
+            const idx = Number.isInteger(parsed?.currentIdx) ? Math.min(Math.max(parsed.currentIdx, 0), ALL_QUESTIONS.length - 1) : 0;
             return {
                 lang: (parsed?.lang === 'mr' || parsed?.lang === 'hi') ? parsed.lang : 'en',
+                mode: parsed?.mode === 'list' ? 'list' : 'guided',
+                currentIdx: idx,
                 name: typeof parsed?.name === 'string' ? parsed.name.slice(0, 60) : '',
                 answers: isPlainObj(parsed?.answers) ? parsed.answers : {},
-                fixed: isPlainObj(parsed?.fixed) ? parsed.fixed : {}
+                fixed: isPlainObj(parsed?.fixed) ? parsed.fixed : {},
+                scamAnswers: isPlainObj(parsed?.scamAnswers) ? parsed.scamAnswers : {}
             };
         } catch {
-            return { lang: 'en', name: '', answers: {}, fixed: {} };
+            return { lang: 'en', mode: 'guided', currentIdx: 0, name: '', answers: {}, fixed: {}, scamAnswers: {} };
         }
     };
 
@@ -174,6 +224,9 @@
     };
 
     let state = loadState();
+    let displayedScore = null;
+    let scoreRaf = null;
+    let lastCompleteState = false;
 
     const t = () => (state.lang !== 'en' && window.CS_I18N && window.CS_I18N[state.lang]) || null;
     const pText = (pillar) => {
@@ -183,6 +236,10 @@
     const qText = (q) => {
         const dict = t();
         return (dict && dict.questions && dict.questions[q.id]) || { title: q.title, detail: q.detail, fix: q.fix, path: q.path };
+    };
+    const getScams = () => {
+        const dict = t();
+        return (dict && Array.isArray(dict.scams) && dict.scams.length) ? dict.scams : EN_SCAMS;
     };
 
     const effectiveValue = (qId) => {
@@ -211,6 +268,7 @@
                 id: p.id,
                 label: pText(p).short,
                 color: p.color,
+                hex: p.hex,
                 answered: pCount,
                 total: p.questions.length,
                 pct: pCount ? Math.round(pSum / pCount) : null
@@ -222,15 +280,19 @@
 
     const tierForScore = (score, count) => {
         const d = t();
-        if (!count) return { label: d ? d.startChecking : 'Start checking', color: 'var(--primary)' };
-        if (count < ALL_QUESTIONS.length) return { label: d ? d.inProgress(count, ALL_QUESTIONS.length) : `In progress (${count}/${ALL_QUESTIONS.length})`, color: 'var(--primary)' };
-        if (score >= 85) return { label: d ? d.tierGuardian : 'Cyber-Ready Guardian', color: 'var(--c-code)' };
-        if (score >= 65) return { label: d ? d.tierSolid : 'Solid Foundation', color: 'var(--c-cloud)' };
-        if (score >= 40) return { label: d ? d.tierQuick : 'Quick Wins Waiting', color: 'var(--c-grc)' };
-        return { label: d ? d.tierTuneUp : 'Priority Tune-Up', color: 'var(--c-app)' };
+        if (!count) return { label: d ? d.startChecking : 'Start checking', color: 'var(--primary)', hex: '#8ab4f8' };
+        if (count < ALL_QUESTIONS.length) return { label: d ? d.inProgress(count, ALL_QUESTIONS.length) : `In progress (${count}/${ALL_QUESTIONS.length})`, color: 'var(--primary)', hex: '#8ab4f8' };
+        if (score >= 85) return { label: d ? d.tierGuardian : 'Cyber-Ready Guardian', color: 'var(--c-code)', hex: '#81c995' };
+        if (score >= 65) return { label: d ? d.tierSolid : 'Solid Foundation', color: 'var(--c-cloud)', hex: '#8ab4f8' };
+        if (score >= 40) return { label: d ? d.tierQuick : 'Quick Wins Waiting', color: 'var(--c-grc)', hex: '#fdd663' };
+        return { label: d ? d.tierTuneUp : 'Priority Tune-Up', color: 'var(--c-app)', hex: '#f28b82' };
     };
 
+    const guidedContainer = document.getElementById('cs-guided-container');
     const pillarsContainer = document.getElementById('cs-pillars-container');
+    const modeGuidedBtn = document.getElementById('cs-mode-guided');
+    const modeListBtn = document.getElementById('cs-mode-list');
+    const keyHintEl = document.getElementById('cs-key-hint');
     const scoreValueEl = document.getElementById('cs-score-value');
     const scoreSubEl = document.getElementById('cs-score-sub');
     const tierLabelEl = document.getElementById('cs-tier-label');
@@ -239,6 +301,11 @@
     const pillarBarsEl = document.getElementById('cs-pillar-bars');
     const fixListEl = document.getElementById('cs-fix-list');
     const fixCountEl = document.getElementById('cs-fix-count');
+    const scamGridEl = document.getElementById('cs-scam-grid');
+    const scamScoreEl = document.getElementById('cs-scam-score');
+    const scamResetBtn = document.getElementById('cs-scam-reset');
+    const downloadCardBtn = document.getElementById('cs-download-card-btn');
+    const downloadLabel = document.getElementById('cs-download-label');
     const shareBtn = document.getElementById('cs-share-btn');
     const printBtn = document.getElementById('cs-print-btn');
     const nameInput = document.getElementById('cs-participant-name');
@@ -250,18 +317,242 @@
     const askAegisBtn = document.getElementById('cs-ask-aegis-btn');
     const resetBtn = document.getElementById('cs-reset-btn');
 
+    const animateScoreNumber = (target) => {
+        if (!scoreValueEl) return;
+        if (scoreRaf) {
+            window.cancelAnimationFrame(scoreRaf);
+            scoreRaf = null;
+        }
+        if (target === null) {
+            displayedScore = null;
+            scoreValueEl.textContent = '—';
+            return;
+        }
+        if (REDUCED_MOTION || displayedScore === null || displayedScore === target) {
+            displayedScore = target;
+            scoreValueEl.textContent = String(target);
+            return;
+        }
+        const from = displayedScore;
+        const delta = target - from;
+        const start = performance.now();
+        const duration = 320;
+        const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(from + delta * eased);
+            scoreValueEl.textContent = String(val);
+            if (p < 1) {
+                scoreRaf = window.requestAnimationFrame(tick);
+            } else {
+                displayedScore = target;
+                scoreRaf = null;
+            }
+        };
+        scoreRaf = window.requestAnimationFrame(tick);
+    };
+
+    const setMode = (nextMode, shouldSave = true) => {
+        state.mode = nextMode === 'list' ? 'list' : 'guided';
+        if (shouldSave) saveState();
+        const isGuided = state.mode === 'guided';
+        if (modeGuidedBtn) {
+            modeGuidedBtn.classList.toggle('is-active', isGuided);
+            modeGuidedBtn.setAttribute('aria-selected', String(isGuided));
+        }
+        if (modeListBtn) {
+            modeListBtn.classList.toggle('is-active', !isGuided);
+            modeListBtn.setAttribute('aria-selected', String(!isGuided));
+        }
+        if (guidedContainer) guidedContainer.hidden = !isGuided;
+        if (pillarsContainer) pillarsContainer.hidden = isGuided;
+        if (keyHintEl) keyHintEl.hidden = !isGuided;
+        if (isGuided) renderGuided();
+        else syncQuestionSelections();
+    };
+
+    const renderGuided = () => {
+        if (!guidedContainer) return;
+        const d = t();
+        const q = ALL_QUESTIONS[state.currentIdx] || ALL_QUESTIONS[0];
+        const pillarObj = PILLARS.find((p) => p.id === q.pillarId) || PILLARS[0];
+        const pt = pText(pillarObj);
+        const qt = qText(q);
+        const curVal = effectiveValue(q.id);
+        const { answeredCount, overall } = computeSummary();
+        const pctWidth = Math.round((answeredCount / ALL_QUESTIONS.length) * 100);
+
+        const card = el('article', { class: `cs-guided-card cs-pillar-${q.pillarId}` });
+
+        const progressWrap = el('div', { class: 'cs-guided-progress' });
+        const meta = el('div', { class: 'cs-guided-meta' });
+        const pillarTag = el('span', { class: 'cs-guided-pillar' });
+        pillarTag.append(
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, pillarObj.icon),
+            el('span', {}, pt.short)
+        );
+        const stepLabel = d ? d.stepOf(state.currentIdx + 1, ALL_QUESTIONS.length) : `Step ${state.currentIdx + 1} of ${ALL_QUESTIONS.length}`;
+        meta.append(pillarTag, el('span', { class: 'cs-guided-step' }, stepLabel));
+
+        const bar = el('div', { class: 'cs-guided-bar', 'aria-hidden': 'true' });
+        const fill = el('div', { class: 'cs-guided-fill' });
+        fill.style.width = `${pctWidth}%`;
+        bar.appendChild(fill);
+
+        const dots = el('div', { class: 'cs-guided-dots', role: 'group', 'aria-label': 'Jump to question' });
+        ALL_QUESTIONS.forEach((item, idx) => {
+            const val = effectiveValue(item.id);
+            const classes = ['cs-step-dot'];
+            if (idx === state.currentIdx) classes.push('is-current');
+            else if (val) classes.push(`is-${val}`);
+            const dot = el('button', {
+                type: 'button',
+                class: classes.join(' '),
+                'aria-label': `${idx + 1}: ${qText(item).title}`,
+                'aria-current': idx === state.currentIdx ? 'step' : false
+            });
+            dot.addEventListener('click', () => {
+                state.currentIdx = idx;
+                saveState();
+                renderGuided();
+            });
+            dots.appendChild(dot);
+        });
+
+        progressWrap.append(meta, bar, dots);
+
+        const body = el('div', { class: 'cs-guided-body' });
+        body.append(
+            el('h2', { class: 'cs-guided-title' }, qt.title),
+            el('p', { class: 'cs-guided-detail' }, qt.detail)
+        );
+
+        const opts = el('div', { class: 'cs-guided-opts', role: 'group', 'aria-label': qt.title });
+        [
+            { val: 'safe', key: '1', label: d ? d.optSafe : '✅ Protected' },
+            { val: 'partial', key: '2', label: d ? d.optPartial : '⚠️ Not sure / Partly' },
+            { val: 'risk', key: '3', label: d ? d.optRisk : '🔴 Needs a fix' }
+        ].forEach((opt) => {
+            const selected = curVal === opt.val;
+            const btn = el('button', {
+                type: 'button',
+                class: `cs-guided-opt${selected ? ' is-selected' : ''}`,
+                'data-val': opt.val,
+                'aria-pressed': String(selected)
+            });
+            btn.append(el('span', {}, opt.label), el('span', { class: 'cs-guided-key', 'aria-hidden': 'true' }, opt.key));
+            btn.addEventListener('click', () => selectAnswer(q.id, opt.val));
+            opts.appendChild(btn);
+        });
+
+        card.append(progressWrap, body, opts);
+
+        if (curVal) {
+            const fb = el('div', { class: `cs-feedback-box is-${curVal}`, role: 'status', 'aria-live': 'polite' });
+            const fbHead = el('div', { class: 'cs-feedback-head' });
+            fbHead.append(
+                el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, curVal === 'safe' ? 'verified' : 'tips_and_updates'),
+                el('span', {}, curVal === 'safe' ? (d ? d.greatHabit : 'Great habit! You are protected here.') : (d ? d.quickTipTitle : 'Quick 2-minute fix:'))
+            );
+            fb.appendChild(fbHead);
+            if (curVal === 'safe') {
+                fb.appendChild(el('p', {}, qt.path));
+            } else {
+                fb.append(el('p', {}, qt.fix), el('span', { class: 'cs-fix-path' }, qt.path));
+            }
+            card.appendChild(fb);
+        }
+
+        const nav = el('div', { class: 'cs-guided-nav' });
+        const prevBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm', disabled: state.currentIdx === 0 });
+        prevBtn.append(
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'arrow_back'),
+            el('span', {}, d ? d.prevBtn : 'Previous')
+        );
+        prevBtn.addEventListener('click', () => {
+            if (state.currentIdx > 0) {
+                state.currentIdx -= 1;
+                saveState();
+                renderGuided();
+            }
+        });
+
+        const isLast = state.currentIdx === ALL_QUESTIONS.length - 1;
+        const nextBtn = el('button', { type: 'button', class: 'btn btn-primary btn-sm' });
+        nextBtn.append(
+            el('span', {}, isLast ? (d ? d.finishBtn : 'View Fix Checklist') : (d ? d.nextBtn : 'Next Question')),
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, isLast ? 'checklist' : 'arrow_forward')
+        );
+        nextBtn.addEventListener('click', () => {
+            if (!isLast) {
+                state.currentIdx += 1;
+                saveState();
+                renderGuided();
+            } else {
+                const target = document.getElementById('cs-fix-section');
+                if (target) target.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+            }
+        });
+
+        nav.append(prevBtn, nextBtn);
+        card.appendChild(nav);
+
+        const nodes = [card];
+
+        if (answeredCount === ALL_QUESTIONS.length && overall !== null) {
+            const gapsLeft = ALL_QUESTIONS.filter((item) => (state.answers[item.id] === 'risk' || state.answers[item.id] === 'partial') && !state.fixed[item.id]).length;
+            const banner = el('div', { class: 'cs-complete-banner' });
+            const copyWrap = el('div', { class: 'cs-complete-copy' });
+            const copyText = el('div');
+            copyText.append(
+                el('h3', {}, d ? d.completeTitle(overall) : `All 12 checked! Your score is ${overall}/100`),
+                el('p', {}, d ? d.completeSub(gapsLeft) : (gapsLeft ? `${gapsLeft} quick fix${gapsLeft === 1 ? '' : 'es'} waiting below.` : 'Awesome — all 12 everyday habits are protected!'))
+            );
+            copyWrap.append(el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'verified_user'), copyText);
+            const actions = el('div', { class: 'cs-complete-actions' });
+            const reviewBtn = el('button', { type: 'button', class: 'btn btn-secondary btn-sm' }, d ? d.reviewAllBtn : 'Review All 12');
+            reviewBtn.addEventListener('click', () => setMode('list'));
+            const jumpFixesBtn = el('a', { class: 'btn btn-primary btn-sm', href: '#cs-fix-section' }, d ? d.jumpFixesBtn : 'Fix Checklist');
+            actions.append(reviewBtn, jumpFixesBtn);
+            banner.append(copyWrap, actions);
+            nodes.push(banner);
+        }
+
+        guidedContainer.replaceChildren(...nodes);
+    };
+
+    const selectAnswer = (qId, val) => {
+        state.answers[qId] = val;
+        if (val !== 'safe') delete state.fixed[qId];
+        saveState();
+        syncQuestionSelections();
+        if (state.mode === 'guided') renderGuided();
+        renderScoreAndFixes();
+    };
+
     const renderScoreAndFixes = () => {
         const { answeredCount, overall, pillarStats } = computeSummary();
         const tier = tierForScore(overall || 0, answeredCount);
-
         const d = t();
+
         if (progressPillEl) progressPillEl.textContent = `${answeredCount} / ${ALL_QUESTIONS.length} ${d ? d.checkedWord : 'checked'}`;
         if (tierLabelEl) {
             tierLabelEl.textContent = tier.label;
             tierLabelEl.style.color = answeredCount ? tier.color : '';
+            const justCompleted = answeredCount === ALL_QUESTIONS.length && !lastCompleteState;
+            lastCompleteState = answeredCount === ALL_QUESTIONS.length;
+            if (justCompleted && !REDUCED_MOTION) {
+                tierLabelEl.classList.remove('cs-tier-pulse');
+                void tierLabelEl.offsetWidth;
+                tierLabelEl.classList.add('cs-tier-pulse');
+            }
         }
-        if (scoreValueEl) scoreValueEl.textContent = overall !== null ? String(overall) : '—';
-        if (scoreSubEl) scoreSubEl.textContent = overall !== null ? (answeredCount < ALL_QUESTIONS.length ? (d ? d.scoreSoFar : 'score so far') : (d ? d.scoreOutOf : 'out of 100')) : (d ? d.scoreOutOf : 'out of 100');
+        animateScoreNumber(overall);
+        if (scoreSubEl) {
+            scoreSubEl.textContent = overall !== null
+                ? (answeredCount < ALL_QUESTIONS.length ? (d ? d.scoreSoFar : 'score so far') : (d ? d.scoreOutOf : 'out of 100'))
+                : (d ? d.scoreOutOf : 'out of 100');
+        }
         if (gaugeFillEl) {
             const pct = overall !== null ? overall / 100 : 0;
             gaugeFillEl.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
@@ -288,13 +579,11 @@
             );
         }
 
-        // Update pillar header badges
         pillarStats.forEach((ps) => {
             const badge = document.getElementById(`cs-badge-${ps.id}`);
             if (badge) badge.textContent = ps.pct !== null ? `${ps.pct}% · ${ps.answered}/${ps.total}` : `${ps.answered}/${ps.total}`;
         });
 
-        // Personalized 2-minute fix checklist (items originally marked partial or risk)
         if (fixListEl && fixCountEl) {
             const gaps = ALL_QUESTIONS.filter((q) => state.answers[q.id] === 'risk' || state.answers[q.id] === 'partial');
             const remaining = gaps.filter((q) => !state.fixed[q.id]).length;
@@ -317,7 +606,6 @@
                 fixListEl.replaceChildren(empty);
             } else {
                 fixCountEl.textContent = remaining ? (d ? d.fixLeft(remaining) : `${remaining} quick fix${remaining === 1 ? '' : 'es'} left`) : (d ? d.fixAllDone : 'All fixes completed!');
-                // Sort unfixed risks first, then partials, then fixed items
                 const sorted = gaps.slice().sort((a, b) => {
                     const fa = state.fixed[a.id] ? 2 : (state.answers[a.id] === 'risk' ? 0 : 1);
                     const fb = state.fixed[b.id] ? 2 : (state.answers[b.id] === 'risk' ? 0 : 1);
@@ -349,6 +637,7 @@
                             else state.fixed[q.id] = true;
                             saveState();
                             syncQuestionSelections();
+                            if (state.mode === 'guided') renderGuided();
                             renderScoreAndFixes();
                         });
                         card.append(sev, body, btn);
@@ -362,9 +651,9 @@
     const renderQuestions = () => {
         if (!pillarsContainer) return;
         let qCounter = 0;
+        const d = t();
         const nodes = PILLARS.map((pillar) => {
-            const group = el('section', { id: `pillar-${pillar.id}`, class: 'cs-pillar-group' });
-            group.style.setProperty('--cs-accent', pillar.color);
+            const group = el('section', { id: `pillar-${pillar.id}`, class: `cs-pillar-group cs-pillar-${pillar.id}` });
 
             const head = el('div', { class: 'cs-pillar-group-head' });
             const headLeft = el('div', { class: 'cs-pillar-head-left' });
@@ -377,7 +666,6 @@
             head.append(headLeft, el('span', { id: `cs-badge-${pillar.id}`, class: 'cs-pillar-badge' }, `0/${pillar.questions.length}`));
 
             const qList = el('div', { class: 'cs-q-list' });
-            const d = t();
             pillar.questions.forEach((q) => {
                 qCounter += 1;
                 const qt = qText(q);
@@ -406,13 +694,7 @@
                         },
                         opt.label
                     );
-                    btn.addEventListener('click', () => {
-                        state.answers[q.id] = opt.val;
-                        if (opt.val !== 'safe') delete state.fixed[q.id];
-                        saveState();
-                        syncQuestionSelections();
-                        renderScoreAndFixes();
-                    });
+                    btn.addEventListener('click', () => selectAnswer(q.id, opt.val));
                     opts.appendChild(btn);
                 });
 
@@ -427,6 +709,78 @@
         pillarsContainer.replaceChildren(...nodes);
     };
 
+    const renderScams = () => {
+        if (!scamGridEl) return;
+        const d = t();
+        const items = getScams();
+        let correctCount = 0;
+
+        const cards = items.map((scam) => {
+            const guess = state.scamAnswers[scam.id] || null;
+            const isCorrect = guess && guess === scam.answer;
+            if (isCorrect) correctCount += 1;
+
+            const classes = ['cs-scam-card'];
+            if (guess) classes.push(isCorrect ? 'is-correct' : 'is-wrong');
+            const card = el('article', { class: classes.join(' ') });
+
+            const top = el('div', { class: 'cs-scam-top' });
+            const chan = el('span', { class: 'cs-scam-channel' });
+            chan.append(
+                el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, scam.id === 'digital-arrest' ? 'videocam' : 'sms'),
+                el('span', {}, scam.channel)
+            );
+            top.append(chan, el('span', { class: 'cs-scam-sender' }, scam.sender));
+
+            const title = el('h3', { class: 'cs-scam-title' }, scam.title);
+            const bubble = el('p', { class: 'cs-scam-bubble' }, scam.message);
+
+            const actions = el('div', { class: 'cs-scam-actions', role: 'group', 'aria-label': scam.title });
+            [
+                { guess: 'scam', label: d ? d.scamBtnScam : '🚨 Scam' },
+                { guess: 'safe', label: d ? d.scamBtnSafe : '✅ Safe' }
+            ].forEach((opt) => {
+                const selected = guess === opt.guess;
+                const btn = el('button', {
+                    type: 'button',
+                    class: `cs-scam-btn${selected ? ' is-selected' : ''}`,
+                    'data-guess': opt.guess,
+                    'aria-pressed': String(selected)
+                }, opt.label);
+                btn.addEventListener('click', () => {
+                    state.scamAnswers[scam.id] = opt.guess;
+                    saveState();
+                    renderScams();
+                });
+                actions.appendChild(btn);
+            });
+
+            card.append(top, title, bubble, actions);
+
+            if (guess) {
+                const verdict = el('div', { class: 'cs-scam-verdict', role: 'status', 'aria-live': 'polite' });
+                const actualText = scam.answer === 'scam'
+                    ? (d ? d.scamActualScam : 'This is a scam')
+                    : (d ? d.scamActualSafe : 'This is a safe official alert');
+                const lead = isCorrect
+                    ? (d ? `${d.scamCorrect} · ${actualText}` : `Right call! · ${actualText}`)
+                    : (d ? `${d.scamOops} · ${actualText}` : `Good catch to learn · ${actualText}`);
+                verdict.append(el('strong', {}, lead), el('p', {}, scam.explain));
+                const flagsWrap = el('div', { class: 'cs-scam-flags' });
+                (scam.flags || []).forEach((f) => flagsWrap.appendChild(el('span', { class: 'cs-scam-flag' }, f)));
+                verdict.appendChild(flagsWrap);
+                card.appendChild(verdict);
+            }
+
+            return card;
+        });
+
+        scamGridEl.replaceChildren(...cards);
+        if (scamScoreEl) {
+            scamScoreEl.textContent = d ? d.scamSpotted(correctCount, items.length) : `${correctCount} / ${items.length} spotted`;
+        }
+    };
+
     const syncQuestionSelections = () => {
         if (!pillarsContainer) return;
         pillarsContainer.querySelectorAll('.cs-opt-btn').forEach((btn) => {
@@ -436,6 +790,156 @@
             btn.classList.toggle('is-selected', selected);
             btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
+    };
+
+    const downloadShieldCard = () => {
+        const d = t();
+        const { answeredCount, overall, pillarStats } = computeSummary();
+        const tier = tierForScore(overall || 0, answeredCount);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Obsidian background
+        ctx.fillStyle = '#0a0b0d';
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        // Top 4-stop spectrum bar
+        const grad = ctx.createLinearGradient(0, 0, 1080, 0);
+        grad.addColorStop(0, '#ea4335');
+        grad.addColorStop(0.3, '#d93b7a');
+        grad.addColorStop(0.64, '#8b3fe6');
+        grad.addColorStop(1, '#4285f4');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 12);
+
+        // Inner card frame
+        ctx.fillStyle = '#15181d';
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(64, 72, 952, 936, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        // Header text
+        const fontStack = "'Google Sans', 'Roboto', system-ui, sans-serif";
+        ctx.fillStyle = '#8ab4f8';
+        ctx.font = `600 22px monospace`;
+        ctx.fillText('CHINMAYDHOK.COM · CYBER SAFETY', 120, 152);
+
+        ctx.fillStyle = '#f2f3f5';
+        ctx.font = `700 46px ${fontStack}`;
+        const cleanName = (state.name || '').trim();
+        ctx.fillText(cleanName ? `${cleanName}` : 'Everyday Cyber Safety', 120, 214);
+
+        ctx.fillStyle = '#a3a9b2';
+        ctx.font = `400 26px ${fontStack}`;
+        ctx.fillText(d ? d.cardSubtitle : 'Personal Cyber Safety Shield Card', 120, 256);
+
+        // Score Gauge Ring
+        const cx = 250;
+        const cy = 445;
+        const r = 112;
+        ctx.lineWidth = 22;
+        ctx.strokeStyle = '#1b1f25';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const scoreVal = overall !== null ? overall : 0;
+        const frac = overall !== null ? Math.max(0.02, scoreVal / 100) : 0;
+        if (frac > 0) {
+            ctx.strokeStyle = tier.hex || '#8ab4f8';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+            ctx.stroke();
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f2f3f5';
+        ctx.font = `700 72px ${fontStack}`;
+        ctx.fillText(overall !== null ? String(overall) : '—', cx, cy + 16);
+        ctx.fillStyle = '#8e96a3';
+        ctx.font = `500 22px monospace`;
+        ctx.fillText(`${answeredCount}/${ALL_QUESTIONS.length}`, cx, cy + 54);
+        ctx.textAlign = 'left';
+
+        // Tier label
+        ctx.fillStyle = tier.hex || '#8ab4f8';
+        ctx.font = `700 34px ${fontStack}`;
+        ctx.fillText(tier.label, 420, 354);
+
+        // 4 Pillar bars
+        pillarStats.forEach((ps, idx) => {
+            const y = 408 + idx * 54;
+            ctx.fillStyle = '#f2f3f5';
+            ctx.font = `600 22px ${fontStack}`;
+            ctx.fillText(ps.label, 420, y);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#a3a9b2';
+            ctx.font = `600 20px monospace`;
+            ctx.fillText(ps.pct !== null ? `${ps.pct}%` : `${ps.answered}/${ps.total}`, 952, y);
+            ctx.textAlign = 'left';
+
+            ctx.fillStyle = '#1b1f25';
+            ctx.beginPath();
+            ctx.roundRect(420, y + 12, 532, 14, 7);
+            ctx.fill();
+
+            const barW = Math.round(((ps.pct !== null ? ps.pct : 0) / 100) * 532);
+            if (barW > 0) {
+                ctx.fillStyle = ps.hex || '#8ab4f8';
+                ctx.beginPath();
+                ctx.roundRect(420, y + 12, barW, 14, 7);
+                ctx.fill();
+            }
+        });
+
+        // Divider + 3 Golden Rules
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(120, 668);
+        ctx.lineTo(952, 668);
+        ctx.stroke();
+
+        ctx.fillStyle = '#8ab4f8';
+        ctx.font = `600 22px monospace`;
+        ctx.fillText(d ? d.cardRulesTitle : '3 GOLDEN RULES FOR FAMILY', 120, 720);
+
+        ctx.fillStyle = '#f2f3f5';
+        ctx.font = `500 26px ${fontStack}`;
+        ctx.fillText(d ? d.cardRule1 : '1. Never enter your UPI PIN to receive money.', 120, 774);
+        ctx.fillText(d ? d.cardRule2 : '2. Enable 2-Step Verification on WhatsApp & Email.', 120, 822);
+        ctx.fillText(d ? d.cardRule3 : '3. Hang up on "Digital Arrest" or urgent OTP calls.', 120, 870);
+
+        // Footer
+        ctx.fillStyle = '#8e96a3';
+        ctx.font = `500 21px monospace`;
+        const dateStr = new Date().toISOString().slice(0, 10);
+        ctx.fillText(d ? d.cardFooter : 'Free 90s Check: chinmaydhok.com/cyber-safety', 120, 950);
+        ctx.textAlign = 'right';
+        ctx.fillText(dateStr, 952, 950);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = el('a', { href: dataUrl, download: 'cyber-safety-card.png' });
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        if (downloadLabel) {
+            const orig = d ? d.downloadBtn : 'Download Shield Card (PNG)';
+            downloadLabel.textContent = d ? d.downloadedBtn : 'PNG Downloaded ✓';
+            window.setTimeout(() => {
+                const cur = t();
+                downloadLabel.textContent = cur ? cur.downloadBtn : orig;
+            }, 2400);
+        }
     };
 
     if (nameInput) {
@@ -462,15 +966,24 @@
         'cs-name-opt': '(optional — not mandatory)',
         'cs-optin-text': 'Opt in to save my score & optional name to Chinmay’s private Cyber Safety log (no IP/email/cookies · auto-deleted after 90 days).',
         'cs-save-cloud-label': 'Save Result (Optional)',
+        'cs-download-label': 'Download Shield Card (PNG)',
         'cs-share-label': 'Copy Family Safety Card',
         'cs-print-label': 'Save / Print Card',
         'cs-ask-label': 'Ask Aegis about a message',
         'cs-reset-btn': 'Reset check',
         'cs-privacy-strong': '100% private:',
         'cs-privacy-body': 'Answers are calculated inside your browser and saved only in your device’s localStorage so you can come back and tick off fixes.',
+        'cs-mode-guided-label': 'Guided Quiz',
+        'cs-mode-list-label': 'All 12 Checklist',
+        'cs-key-hint': 'Keys: 1–3 answer · ←/→ move',
         'cs-fix-kicker': 'Personalized Action Plan',
         'cs-fix-heading-start': 'Your 2-minute ',
         'cs-fix-heading-accent': 'fix checklist',
+        'cs-scam-kicker': 'Quick Practice · 3 Real Messages',
+        'cs-scam-heading-start': 'Spot the ',
+        'cs-scam-heading-accent': 'scam',
+        'cs-scam-sub': 'Test your instinct on 3 realistic messages families receive every week. Instant red-flag breakdown.',
+        'cs-scam-reset': 'Reset',
         'cs-em-kicker': 'If Something Already Happened',
         'cs-emergency-heading': 'First 15 minutes after a scam',
         'cs-em-badge': 'Act fast · Freeze money first',
@@ -505,15 +1018,24 @@
             'cs-name-opt': d.nameOpt,
             'cs-optin-text': d.optinText,
             'cs-save-cloud-label': d.saveBtn,
+            'cs-download-label': d.downloadBtn,
             'cs-share-label': d.shareBtn,
             'cs-print-label': d.printBtn,
             'cs-ask-label': d.askBtn,
             'cs-reset-btn': d.resetBtn,
             'cs-privacy-strong': d.privacyStrong,
             'cs-privacy-body': d.privacyBody,
+            'cs-mode-guided-label': d.modeGuided,
+            'cs-mode-list-label': d.modeList,
+            'cs-key-hint': d.keyHint,
             'cs-fix-kicker': d.fixKicker,
             'cs-fix-heading-start': d.fixHeadingStart,
             'cs-fix-heading-accent': d.fixHeadingAccent,
+            'cs-scam-kicker': d.scamKicker,
+            'cs-scam-heading-start': d.scamHeadingStart,
+            'cs-scam-heading-accent': d.scamHeadingAccent,
+            'cs-scam-sub': d.scamSub,
+            'cs-scam-reset': d.scamReset,
             'cs-em-kicker': d.emKicker,
             'cs-emergency-heading': d.emHeading,
             'cs-em-badge': d.emBadge,
@@ -547,12 +1069,62 @@
             saveState();
             applyStaticLang();
             renderQuestions();
+            if (state.mode === 'guided') renderGuided();
             renderScoreAndFixes();
+            renderScams();
         });
     });
 
-    if (printBtn) {
-        printBtn.addEventListener('click', () => window.print());
+    if (modeGuidedBtn) modeGuidedBtn.addEventListener('click', () => setMode('guided'));
+    if (modeListBtn) modeListBtn.addEventListener('click', () => setMode('list'));
+
+    document.querySelectorAll('[data-pillar-jump]').forEach((chip) => {
+        chip.addEventListener('click', (e) => {
+            const pId = chip.getAttribute('data-pillar-jump');
+            if (!pId) return;
+            if (state.mode === 'guided') {
+                e.preventDefault();
+                const firstIdx = ALL_QUESTIONS.findIndex((q) => q.pillarId === pId);
+                if (firstIdx >= 0) {
+                    state.currentIdx = firstIdx;
+                    saveState();
+                    renderGuided();
+                    if (guidedContainer) guidedContainer.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'center' });
+                }
+            }
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (state.mode !== 'guided') return;
+        const target = e.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const q = ALL_QUESTIONS[state.currentIdx];
+        if (!q) return;
+        if (e.key === '1') selectAnswer(q.id, 'safe');
+        else if (e.key === '2') selectAnswer(q.id, 'partial');
+        else if (e.key === '3') selectAnswer(q.id, 'risk');
+        else if (e.key === 'ArrowLeft' && state.currentIdx > 0) {
+            state.currentIdx -= 1;
+            saveState();
+            renderGuided();
+        } else if (e.key === 'ArrowRight' && state.currentIdx < ALL_QUESTIONS.length - 1) {
+            state.currentIdx += 1;
+            saveState();
+            renderGuided();
+        }
+    });
+
+    if (downloadCardBtn) downloadCardBtn.addEventListener('click', downloadShieldCard);
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+    if (scamResetBtn) {
+        scamResetBtn.addEventListener('click', () => {
+            state.scamAnswers = {};
+            saveState();
+            renderScams();
+        });
     }
 
     if (saveCloudBtn && saveStatus) {
@@ -574,7 +1146,7 @@
             const tier = tierForScore(overall, answeredCount);
             const pillarScores = {};
             pillarStats.forEach((ps) => {
-                if (typeof ps.avg === 'number') pillarScores[ps.id] = Math.round(ps.avg);
+                if (typeof ps.pct === 'number') pillarScores[ps.id] = Math.round(ps.pct);
             });
             saveCloudBtn.disabled = true;
             if (saveCloudLabel) saveCloudLabel.textContent = d ? d.savingBtn : 'Saving…';
@@ -599,7 +1171,10 @@
                 if (saveCloudLabel) saveCloudLabel.textContent = d ? d.savedBtn : 'Saved ✓';
             } catch (err) {
                 saveStatus.textContent = `Could not save right now (${err.message || 'network error'}). Your score stays saved locally in this browser.`;
-                if (saveCloudLabel) saveCloudLabel.textContent = 'Save Result (Optional)';
+                if (saveCloudLabel) {
+                    const cur = t();
+                    saveCloudLabel.textContent = cur ? cur.saveBtn : 'Save Result (Optional)';
+                }
             } finally {
                 saveCloudBtn.disabled = false;
             }
@@ -608,6 +1183,7 @@
 
     if (shareBtn && shareLabel) {
         shareBtn.addEventListener('click', async () => {
+            const d = t();
             const { answeredCount, overall } = computeSummary();
             const tier = tierForScore(overall || 0, answeredCount);
             const cleanName = (state.name || '').trim();
@@ -629,11 +1205,17 @@
             ].join('\n');
             try {
                 await navigator.clipboard.writeText(msg);
-                shareLabel.textContent = 'Copied! Share on WhatsApp';
-                window.setTimeout(() => { shareLabel.textContent = 'Copy Family Safety Card'; }, 2400);
+                shareLabel.textContent = d ? d.shareCopied : 'Copied! Share on WhatsApp';
+                window.setTimeout(() => {
+                    const cur = t();
+                    shareLabel.textContent = cur ? cur.shareBtn : 'Copy Family Safety Card';
+                }, 2400);
             } catch {
                 shareLabel.textContent = 'Copy link: chinmaydhok.com/cyber-safety';
-                window.setTimeout(() => { shareLabel.textContent = 'Copy Family Safety Card'; }, 3000);
+                window.setTimeout(() => {
+                    const cur = t();
+                    shareLabel.textContent = cur ? cur.shareBtn : 'Copy Family Safety Card';
+                }, 3000);
             }
         });
     }
@@ -648,15 +1230,29 @@
 
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-            state = { lang: state.lang || 'en', name: '', answers: {}, fixed: {} };
+            state = { lang: state.lang || 'en', mode: state.mode || 'guided', currentIdx: 0, name: '', answers: {}, fixed: {}, scamAnswers: {} };
+            lastCompleteState = false;
             if (nameInput) nameInput.value = '';
+            if (optinCheck) optinCheck.checked = false;
+            if (saveStatus) {
+                saveStatus.hidden = true;
+                saveStatus.textContent = '';
+            }
+            if (saveCloudLabel) {
+                const cur = t();
+                saveCloudLabel.textContent = cur ? cur.saveBtn : 'Save Result (Optional)';
+            }
             saveState();
             syncQuestionSelections();
+            if (state.mode === 'guided') renderGuided();
             renderScoreAndFixes();
+            renderScams();
         });
     }
 
     applyStaticLang();
     renderQuestions();
+    setMode(state.mode, false);
     renderScoreAndFixes();
+    renderScams();
 })();
