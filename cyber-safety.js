@@ -18,6 +18,70 @@
         scams: { label: 'Scam & AI Shield', icon: 'shield_lock', color: 'var(--c-app)', hex: '#f28b82' }
     };
 
+    // Verified official advisories & reports (PIB/MHA I4C, RBI, FBI IC3 2024, CISA)
+    const OFFICIAL_INCIDENTS = {
+        'upi-pin': {
+            fact: 'MHA I4C & RBI warn that UPI PIN entry always authorizes money leaving your account — collect/refund traps are among India’s most reported payment frauds.',
+            label: 'cybercrime.gov.in ↗',
+            url: 'https://cybercrime.gov.in'
+        },
+        'wa-pin': {
+            fact: 'MHA I4C/PIB advisories document hijackers using compromised WhatsApp accounts to impersonate victims and request urgent transfers from family and finance teams.',
+            label: 'cybercrime.gov.in ↗',
+            url: 'https://cybercrime.gov.in'
+        },
+        'kyc-calls': {
+            fact: 'Over 5 years, Indian authorities logged 66 lakh+ cybercrime complaints (~₹55,000 crore in losses); RBI & I4C stress banks never ask for OTPs or screen sharing.',
+            label: 'RBI Official ↗',
+            url: 'https://www.rbi.org.in'
+        },
+        'card-limits': {
+            fact: 'RBI security controls pair instant alerts with user-set domestic/international card limits to contain unauthorized charges quickly.',
+            label: 'RBI Official ↗',
+            url: 'https://www.rbi.org.in'
+        },
+        'digital-arrest': {
+            fact: 'MHA I4C, CBI & RBI have repeatedly warned that “digital arrest” has no basis in law — authorities blocked thousands of spoofed Skype IDs & WhatsApp accounts.',
+            label: 'MHA / I4C 1930 ↗',
+            url: 'https://cybercrime.gov.in'
+        },
+        'email-2fa': {
+            fact: 'FBI IC3 2024 reported $2.77B+ in Business Email Compromise losses alone and $16.6B total cybercrime losses (+33% YoY). CISA recommends Passkeys / FIDO2 MFA.',
+            label: 'FBI IC3 ↗',
+            url: 'https://www.ic3.gov'
+        },
+        'friend-links': {
+            fact: 'FBI IC3 2024 ranked phishing & spoofing #1 with 193,407 complaints — attackers routinely exploit hijacked accounts and fake login links.',
+            label: 'FBI IC3 ↗',
+            url: 'https://www.ic3.gov'
+        },
+        'social-privacy': {
+            fact: 'FBI IC3 2024 reported investment fraud as the highest-loss category globally at $6.57B+, frequently initiated through unsolicited chat groups.',
+            label: 'FBI IC3 ↗',
+            url: 'https://www.ic3.gov'
+        },
+        'ai-voice': {
+            fact: 'PIB & financial regulators warn fraudsters clone voices from short social clips to fake family or boss emergencies and pressure instant UPI transfers.',
+            label: 'cybercrime.gov.in ↗',
+            url: 'https://cybercrime.gov.in'
+        },
+        'unique-pw': {
+            fact: 'FBI IC3 2024 logged 64,882 personal data breach complaints ($1.45B in losses) — reused passwords turn one leaked site into multiple takeovers.',
+            label: 'FBI IC3 ↗',
+            url: 'https://www.ic3.gov'
+        },
+        'apk-wifi': {
+            fact: 'CERT-In & PIB/I4C warn malicious .apk files disguised as wedding invites, e-challans, and bills secretly intercept SMS OTPs and hijack banking & WhatsApp apps.',
+            label: 'cybercrime.gov.in ↗',
+            url: 'https://cybercrime.gov.in'
+        },
+        'device-lock': {
+            fact: 'CISA advises keeping OS auto-updates, strong locks, and phishing-resistant MFA active to close exploited mobile flaws before attackers strike.',
+            label: 'CISA Official ↗',
+            url: 'https://www.cisa.gov'
+        }
+    };
+
     const CARDS = [
         {
             id: 'upi-pin',
@@ -695,6 +759,17 @@
                     fb.appendChild(rq);
                 }
             }
+
+            const src = OFFICIAL_INCIDENTS[card.id];
+            if (src) {
+                const sn = el('div', { class: 'cs-source-note' });
+                sn.append(
+                    el('strong', {}, `${dict ? dict.officialSourceLabel : 'Official source:'} `),
+                    document.createTextNode(`${src.fact} `),
+                    el('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer' }, src.label)
+                );
+                fb.appendChild(sn);
+            }
             article.appendChild(fb);
         }
 
@@ -871,7 +946,25 @@
                 shLabel.textContent = 'chinmaydhok.com/cyber-safety';
             }
         });
-        primary.append(dlBtn, shBtn);
+        const retakeBtn = el('button', { type: 'button', class: 'btn btn-secondary' });
+        retakeBtn.append(
+            el('span', { class: 'material-symbols-rounded notranslate', translate: 'no', 'aria-hidden': 'true' }, 'replay'),
+            el('span', {}, dict ? dict.retakeBtn : 'Retake Test')
+        );
+        retakeBtn.addEventListener('click', () => {
+            const keepLang = state.lang;
+            state = freshState(keepLang);
+            listOpen = false;
+            hintOpen = false;
+            currentPicked = null;
+            optinChecked = false;
+            saveFeedback = '';
+            saveState();
+            render();
+            const sec = document.getElementById('cs-test-section');
+            if (sec) sec.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+        });
+        primary.append(dlBtn, shBtn, retakeBtn);
 
         inner.append(hero, bars, primary);
 
@@ -1006,6 +1099,23 @@
         mBody.append(nLbl, nInput, optLbl, mActions, statusEl);
         details.appendChild(mBody);
         inner.appendChild(details);
+
+        // Funnel CTA into the full 24-card interactive lab on CyberSkills Academy
+        const cta = el('div', { class: 'cs-academy-cta' });
+        const ctaCopy = el('div', { class: 'cs-academy-copy' });
+        ctaCopy.append(
+            el('p', { class: 'cs-kicker' }, dict ? dict.academyKicker : 'Next Step · Go Deeper'),
+            el('strong', {}, dict ? dict.academyTitle : 'Ready for the full 24-card interactive lab?'),
+            el('span', {}, dict ? dict.academyDesc : 'Practice deeper real-world scenarios, official case studies & hands-on security labs inside CyberSkills Academy (invite-only early access).')
+        );
+        const ctaBtn = el('a', {
+            class: 'btn btn-primary btn-sm',
+            href: 'https://learning.chinmaydhok.com/awareness/',
+            target: '_blank',
+            rel: 'noopener noreferrer'
+        }, dict ? dict.academyBtn : 'Explore CyberSkills Academy ↗');
+        cta.append(ctaCopy, ctaBtn);
+        inner.appendChild(cta);
 
         wrap.appendChild(inner);
         resultsView.replaceChildren(wrap);
