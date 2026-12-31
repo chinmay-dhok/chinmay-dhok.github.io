@@ -778,15 +778,12 @@
     });
 
     // ----------------------------------------------------------------------
-    // 12. Filterable 2-Column Click-to-Expand Projects Directory (5 + 5)
+    // 12. Filterable Selected Work — Spotlight Cards + Hairline Index
     // ----------------------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectItems = document.querySelectorAll('.project-item');
-    const projectsSplitDir = document.getElementById('projects-split-dir');
-    const liveAppsCol = document.getElementById('live-apps-col');
-    const liveAppsSubcount = document.getElementById('live-apps-subcount');
-    const toolkitsDirectory = document.getElementById('toolkits-directory');
-    const toolkitsSubcount = document.getElementById('toolkits-subcount');
+    const swSpotlightGrid = document.getElementById('sw-spotlight-grid');
+    const swIndexWrap = document.getElementById('sw-index-wrap');
     const projectsCount = document.getElementById('projects-count');
 
     const updateProjectCount = (visible) => {
@@ -803,8 +800,8 @@
             });
 
             let visible = 0;
-            let visibleLive = 0;
-            let visibleToolkits = 0;
+            let visibleSpotlight = 0;
+            let visibleIndex = 0;
             projectItems.forEach((item) => {
                 const cats = (item.dataset.categories || '').split(/\s+/);
                 const matches = filter === 'all' || cats.includes(filter);
@@ -817,18 +814,12 @@
                         item.classList.add('is-entering');
                     }
                     visible += 1;
-                    if (liveAppsCol && liveAppsCol.contains(item)) visibleLive += 1;
-                    if (toolkitsDirectory && toolkitsDirectory.contains(item)) visibleToolkits += 1;
+                    if (swSpotlightGrid && swSpotlightGrid.contains(item)) visibleSpotlight += 1;
+                    if (swIndexWrap && swIndexWrap.contains(item)) visibleIndex += 1;
                 }
             });
-            if (liveAppsCol) liveAppsCol.hidden = visibleLive === 0;
-            if (toolkitsDirectory) toolkitsDirectory.hidden = visibleToolkits === 0;
-            if (liveAppsSubcount) liveAppsSubcount.textContent = String(visibleLive);
-            if (toolkitsSubcount) toolkitsSubcount.textContent = String(visibleToolkits);
-            if (projectsSplitDir) {
-                const shownCols = (visibleLive > 0 ? 1 : 0) + (visibleToolkits > 0 ? 1 : 0);
-                projectsSplitDir.classList.toggle('is-single-col', shownCols === 1);
-            }
+            if (swSpotlightGrid) swSpotlightGrid.hidden = visibleSpotlight === 0;
+            if (swIndexWrap) swIndexWrap.hidden = visibleIndex === 0;
             updateProjectCount(visible);
             scheduleMeasure();
         });

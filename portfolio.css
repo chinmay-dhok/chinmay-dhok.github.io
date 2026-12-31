@@ -6092,3 +6092,306 @@ body.has-eco-dock .secbot-fab {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================================
+   Selected Work — Editorial Spotlight + Flat Hairline Index (Design System v3.1)
+   Zero tinted icon boxes · Zero mid-word ellipses · Direct 1-click links
+   ========================================================================== */
+.sw-spotlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+}
+
+.sw-spotlight-grid[hidden],
+.sw-index-wrap[hidden],
+.sw-card.is-hidden,
+.sw-row.is-hidden {
+    display: none !important;
+}
+
+.sw-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+    padding: 1.15rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface, var(--bg-band-card));
+    transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1), transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sw-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.sw-preview {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    padding: 0.8rem 0.85rem;
+    display: grid;
+    gap: 0.62rem;
+}
+
+.sw-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sw-preview-bars {
+    display: grid;
+    gap: 0.36rem;
+}
+
+.sw-bar {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-strong, rgba(255, 255, 255, 0.16));
+}
+
+.sw-bar-lg { width: 76%; }
+.sw-bar-md { width: 56%; opacity: 0.72; }
+.sw-bar-sm { width: 42%; opacity: 0.56; }
+
+.sw-preview-cells {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.sw-preview-cells-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sw-preview-cells span {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface, var(--bg-band-card));
+    padding: 0.38rem 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.sw-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.sw-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.sw-card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 650;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--text);
+}
+
+.sw-card-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.54;
+    color: var(--text-secondary);
+}
+
+.sw-card-foot {
+    margin-top: auto;
+    padding-top: 0.78rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.sw-link-primary {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.sw-link-primary:hover {
+    text-decoration: underline;
+}
+
+.sw-link-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.sw-link-secondary:hover {
+    color: var(--text);
+}
+
+/* Flat Architectural Hairline Index */
+.sw-index-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.sw-index-head,
+.sw-row {
+    display: grid;
+    grid-template-columns: 44px minmax(200px, 250px) minmax(0, 1fr) 132px 84px;
+    gap: 1.15rem;
+    align-items: baseline;
+}
+
+.sw-index-head {
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.sw-align-right {
+    text-align: right;
+}
+
+.sw-row {
+    padding: 0.95rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sw-row:last-child {
+    border-bottom: none;
+}
+
+.sw-row:hover {
+    background: var(--surface, rgba(255, 255, 255, 0.03));
+}
+
+.sw-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+.sw-row-title {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.sw-row-title a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.sw-row-title a:hover {
+    color: var(--primary);
+}
+
+.sw-row-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.sw-row-cat {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.sw-row-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.sw-row-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+    .sw-spotlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sw-index-head {
+        display: none;
+    }
+    .sw-row {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        gap: 0.3rem 0.75rem;
+    }
+    .sw-row-desc {
+        grid-column: 2 / -1;
+    }
+    .sw-row-cat {
+        grid-column: 2 / -1;
+        order: 3;
+    }
+    .sw-row-link {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .sw-spotlight-grid {
+        grid-template-columns: 1fr;
+    }
+    .sw-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 0.9rem 0.25rem;
+    }
+    .sw-num {
+        display: none;
+    }
+    .sw-row-desc,
+    .sw-row-cat {
+        grid-column: 1 / -1;
+    }
+    .sw-row-link {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sw-card,
+    .sw-row {
+        transition: none;
+    }
+}
