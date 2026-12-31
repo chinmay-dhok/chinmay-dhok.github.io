@@ -673,7 +673,13 @@ export async function onRequest(context) {
       reply,
       actions: sanitizeActions(parsed.actions),
       followUps: Array.isArray(parsed.followUps)
-        ? parsed.followUps.map((s) => String(s || '').trim().slice(0, 42)).filter(Boolean).slice(0, 2)
+        ? parsed.followUps.map((s) => {
+            const clean = String(s || '').trim();
+            if (clean.length <= 68) return clean;
+            const cut = clean.slice(0, 68);
+            const sp = cut.lastIndexOf(' ');
+            return sp > 24 ? cut.slice(0, sp).trim() : cut.trim();
+          }).filter(Boolean).slice(0, 2)
         : [],
       mood: parsed.mood === 'focus' ? 'focus' : 'happy',
       budget: {
