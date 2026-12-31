@@ -4,6 +4,10 @@
    Used by: strategic-playbook, cover-letter, gemini-spark, sparks/*, parents
    ========================================================================== */
 
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+}
+
 :root {
     --bg: #0a0b0d;
     --bg-elevated: #111317;
@@ -13,12 +17,12 @@
 
     --text: #f2f3f5;
     --text-secondary: #a3a9b2;
-    --text-muted: #7d8590;
+    --text-muted: #8e96a3;
 
     --primary: #8ab4f8;
     --primary-bright: #4285f4;
-    --accent-solid: #4285f4;
-    --accent-solid-hover: #5b97f6;
+    --accent-solid: #0b57d0;
+    --accent-solid-hover: #185abc;
     --primary-soft: rgba(138, 180, 248, 0.14);
     --cta-ink: #ffffff;
     --ghost-border: rgba(255, 255, 255, 0.72);
@@ -64,13 +68,13 @@
     --surface-subtle: rgba(0, 0, 0, 0.04);
 
     --text: #1e1e1e;
-    --text-secondary: #5f5f5f;
-    --text-muted: #6e7278;
+    --text-secondary: #555961;
+    --text-muted: #5c6066;
 
-    --primary: #1a73e8;
-    --primary-bright: #1a73e8;
-    --accent-solid: #1a73e8;
-    --accent-solid-hover: #1557b0;
+    --primary: #0b57d0;
+    --primary-bright: #0b57d0;
+    --accent-solid: #0b57d0;
+    --accent-solid-hover: #0842a0;
     --primary-soft: #e8f0fe;
     --cta-ink: #ffffff;
     --ghost-border: #1e1e1e;
@@ -157,14 +161,19 @@ img { display: block; max-width: 100%; }
     left: -9999px;
     top: 1rem;
     z-index: 3000;
-    background: var(--primary);
-    color: var(--cta-ink);
+    background: var(--accent-solid);
+    color: #ffffff;
     padding: 0.6rem 1rem;
     border-radius: var(--r-full);
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
 }
 .skip-link:focus { left: 1rem; }
+
+@media (pointer: coarse), (max-width: 640px) {
+    .back-link, .icon-btn, .eco-switcher-btn { min-height: 40px; }
+    .icon-btn, .eco-switcher-btn { min-width: 40px; }
+}
 
 .container {
     width: 100%;

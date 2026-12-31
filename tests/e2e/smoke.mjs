@@ -199,10 +199,15 @@ try {
     await page.keyboard.press('Home');
     assert((await activeLabel()) === (await itemText(0)), 'Home did not move focus to item 0');
 
+    await page.keyboard.press('Escape');
+    assert(await menu.evaluate((el) => el.hidden), 'Escape did not close #eco-switcher-menu');
+    const focusedId = await page.evaluate(() => document.activeElement?.id || '');
+    assert(focusedId === 'eco-switcher-btn', `Expected focus restored to #eco-switcher-btn after Escape, got "${focusedId}"`);
+
+    await page.click('#eco-switcher-btn');
+    await page.waitForTimeout(40);
     await page.keyboard.press('Tab');
     assert(await menu.evaluate((el) => el.hidden), 'Tab did not close #eco-switcher-menu');
-    const focusedId = await page.evaluate(() => document.activeElement?.id || '');
-    assert(focusedId === 'eco-switcher-btn', `Expected focus restored to #eco-switcher-btn after Tab, got "${focusedId}"`);
     await ctx.close();
   });
 } finally {
