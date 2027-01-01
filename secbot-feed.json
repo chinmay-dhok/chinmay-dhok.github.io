@@ -1,18 +1,18 @@
 {
-  "updated_at": "2027-01-01T06:58:44Z",
+  "updated_at": "2027-01-01T19:54:18Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
-      "detail": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security…",
-      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "detail": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work,…",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
-      "detail": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks…",
-      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "detail": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to…",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "cta": "Read Report"
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "tag": "LIVE · SANS ISC",
-      "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
-      "detail": "As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college…",
-      "url": "https://isc.sans.edu/diary/rss/33664",
+      "title": "Another site impersonating a legitimate software company to distribute malware, (Fri,…",
+      "detail": "Introduction",
+      "url": "https://isc.sans.edu/diary/rss/33666",
       "cta": "Open Diary"
     },
     {
@@ -45,16 +45,16 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
-      "detail": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them…",
-      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "detail": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after…",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-      "detail": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of…",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "detail": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks…",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
       "cta": "Read Report"
     },
     {
@@ -66,9 +66,9 @@
     },
     {
       "tag": "LIVE · SANS ISC",
-      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
-      "detail": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!",
-      "url": "https://isc.sans.edu/diary/rss/33662",
+      "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+      "detail": "As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college…",
+      "url": "https://isc.sans.edu/diary/rss/33664",
       "cta": "Open Diary"
     }
   ],
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Claude Sift Beacon Evidence",
-      "detail": "Front-page engineering & AI discussion (814 pts · 601 comments on HN).",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "detail": "Front-page engineering & AI discussion (1040 pts · 261 comments on HN).",
+      "url": "https://river.ai/river-1-base",
       "cta": "Open Story"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "River-1-Base: 2.66T-parameter open-weight model",
-      "detail": "Front-page engineering & AI discussion (774 pts · 186 comments on HN).",
-      "url": "https://river.ai/river-1-base",
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "detail": "Front-page engineering & AI discussion (362 pts · 306 comments on HN).",
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Ask HN: Good alternatives to Claude?",
-      "detail": "Front-page engineering & AI discussion (274 pts · 167 comments on HN).",
-      "url": "https://news.ycombinator.com/item?id=51139409",
+      "title": "The frustrations of Show HN in the AI age",
+      "detail": "Front-page engineering & AI discussion (183 pts · 126 comments on HN).",
+      "url": "https://timjansen.id/p/feed/post/21",
       "cta": "Open Story"
     }
   ]
