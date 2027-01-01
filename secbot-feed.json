@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-31T19:53:03Z",
+  "updated_at": "2027-01-01T06:58:44Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-      "detail": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in…",
-      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "detail": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security…",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-      "detail": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of…",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "detail": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks…",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
       "cta": "Read Report"
     },
     {
@@ -45,16 +45,16 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily…",
-      "detail": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to…",
-      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "detail": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them…",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
       "cta": "Read THN"
     },
     {
       "tag": "LIVE · BLEEPINGCOMPUTER",
-      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-      "detail": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "detail": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of…",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
       "cta": "Read Report"
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
-      "detail": "Front-page engineering & AI discussion (457 pts · 460 comments on HN).",
-      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+      "title": "Claude Sift Beacon Evidence",
+      "detail": "Front-page engineering & AI discussion (814 pts · 601 comments on HN).",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
       "cta": "Open Story"
     },
     {
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
-      "detail": "Front-page engineering & AI discussion (230 pts · 72 comments on HN).",
-      "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "detail": "Front-page engineering & AI discussion (774 pts · 186 comments on HN).",
+      "url": "https://river.ai/river-1-base",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Claude Sift Beacon Evidence",
-      "detail": "Front-page engineering & AI discussion (210 pts · 458 comments on HN).",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "title": "Ask HN: Good alternatives to Claude?",
+      "detail": "Front-page engineering & AI discussion (274 pts · 167 comments on HN).",
+      "url": "https://news.ycombinator.com/item?id=51139409",
       "cta": "Open Story"
     }
   ]
