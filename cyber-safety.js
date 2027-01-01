@@ -431,6 +431,23 @@
     let optinChecked = false;
     let saveFeedback = '';
 
+    // Anonymous privacy-first Cyber Safety funnel counter (zero PII, respects DNT/GPC, once per session)
+    const trackFunnel = (eventType) => {
+        try {
+            if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+            const key = `cs_evt_${eventType}`;
+            if (sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, '1');
+            const device = window.matchMedia('(max-width: 768px)').matches ? 'mobile' : 'desktop';
+            fetch('https://analytics.chinmaydhok.com/event', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true,
+                body: JSON.stringify({ event_type: eventType, path: '/cyber-safety', device })
+            }).catch(() => {});
+        } catch {}
+    };
+
     const d = () => (state.lang !== 'en' && window.CS_I18N && window.CS_I18N[state.lang]) || null;
     const pLabel = (pid) => {
         const dict = d();
@@ -666,6 +683,7 @@
         document.body.appendChild(link);
         link.click();
         link.remove();
+        trackFunnel('cs_card_shared');
 
         if (btnLabelEl) {
             btnLabelEl.textContent = dict ? dict.downloadedBtn : 'PNG Downloaded ✓';
@@ -869,8 +887,11 @@
 
     const handlePick = (card, val, isRetrySlot) => {
         if (currentPicked) return;
+        const wasFirst = Object.keys(state.answers).length === 0;
         currentPicked = val;
         state.answers[card.id] = val;
+        if (wasFirst) trackFunnel('cs_started');
+        if (Object.keys(state.answers).length >= CARDS.length) trackFunnel('cs_completed');
         if (val === 'safe') {
             if (isRetrySlot) state.retriedWon[card.id] = true;
             delete state.fixed[card.id];
@@ -1010,6 +1031,7 @@
             ].join('\n');
             try {
                 await navigator.clipboard.writeText(msg);
+                trackFunnel('cs_card_shared');
                 shLabel.textContent = dict ? dict.shareCopied : 'Copied! Share on WhatsApp';
                 window.setTimeout(() => {
                     const cur = d();

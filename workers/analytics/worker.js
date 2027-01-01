@@ -1,5 +1,15 @@
 const ALLOWED_ORIGINS = new Set(['https://chinmaydhok.com', 'https://www.chinmaydhok.com']);
-const ALLOWED_TYPES = new Set(['pageview', 'resume_download', 'project_click', 'secbot_patch', 'pwa_launch_standalone', 'pwa_install']);
+const ALLOWED_TYPES = new Set([
+  'pageview',
+  'resume_download',
+  'project_click',
+  'secbot_patch',
+  'pwa_launch_standalone',
+  'pwa_install',
+  'cs_started',
+  'cs_completed',
+  'cs_card_shared',
+]);
 const MAX_EVENT_BYTES = 4096;
 const enc = new TextEncoder();
 
