@@ -1119,6 +1119,8 @@ button.secbot-action-link {
     font-family: var(--sb-font);
     font-size: 0.71rem;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition: background-color 150ms ease;
 }

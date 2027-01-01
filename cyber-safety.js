@@ -391,13 +391,14 @@
             if (!raw) return freshState('en');
             const p = JSON.parse(raw);
             const validIds = new Set(CARDS.map((c) => c.id));
-            const q = Array.isArray(p?.queue) && p.queue.length >= 1 && p.queue.length <= CARDS.length && p.queue.every((id) => validIds.has(id))
+            const q = Array.isArray(p?.queue) && p.queue.length >= 1 && p.queue.length <= CARDS.length && new Set(p.queue).size === p.queue.length && p.queue.every((id) => validIds.has(id))
                 ? p.queue
                 : defaultQueue();
             const pos = Number.isInteger(p?.pos) ? Math.min(Math.max(p.pos, 0), q.length) : 0;
             const optOrd = isPlainObj(p?.optionOrder) ? p.optionOrder : buildOptionOrder();
+            const isValidPerm3 = (arr) => Array.isArray(arr) && arr.length === 3 && new Set(arr).size === 3 && arr.every((v) => v === 0 || v === 1 || v === 2);
             CARDS.forEach((c) => {
-                if (!Array.isArray(optOrd[c.id]) || optOrd[c.id].length !== 3) optOrd[c.id] = cryptoShuffle([0, 1, 2]);
+                if (!isValidPerm3(optOrd[c.id])) optOrd[c.id] = cryptoShuffle([0, 1, 2]);
             });
             return {
                 lang: (p?.lang === 'mr' || p?.lang === 'hi') ? p.lang : 'en',
