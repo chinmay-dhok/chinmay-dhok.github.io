@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T19:54:18Z",
+  "updated_at": "2027-01-02T06:24:36Z",
   "threats": [
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
-      "detail": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work,…",
-      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User…",
+      "detail": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web…",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
       "cta": "Read THN"
     },
     {
@@ -45,9 +45,9 @@
     },
     {
       "tag": "LIVE · THE HACKER NEWS",
-      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
-      "detail": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after…",
-      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "detail": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work,…",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "cta": "Read THN"
     },
     {
@@ -90,7 +90,7 @@
     {
       "tag": "LIVE · HACKER NEWS",
       "title": "River-1-Base: 2.66T-parameter open-weight model",
-      "detail": "Front-page engineering & AI discussion (1040 pts · 261 comments on HN).",
+      "detail": "Front-page engineering & AI discussion (1096 pts · 267 comments on HN).",
       "url": "https://river.ai/river-1-base",
       "cta": "Open Story"
     },
@@ -110,16 +110,16 @@
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
-      "detail": "Front-page engineering & AI discussion (362 pts · 306 comments on HN).",
-      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "detail": "Front-page engineering & AI discussion (491 pts · 987 comments on HN).",
+      "url": "https://news.ycombinator.com/item?id=51146328",
       "cta": "Open Story"
     },
     {
       "tag": "LIVE · HACKER NEWS",
-      "title": "The frustrations of Show HN in the AI age",
-      "detail": "Front-page engineering & AI discussion (183 pts · 126 comments on HN).",
-      "url": "https://timjansen.id/p/feed/post/21",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "detail": "Front-page engineering & AI discussion (446 pts · 409 comments on HN).",
+      "url": "https://news.ycombinator.com/item?id=51147014",
       "cta": "Open Story"
     }
   ]
